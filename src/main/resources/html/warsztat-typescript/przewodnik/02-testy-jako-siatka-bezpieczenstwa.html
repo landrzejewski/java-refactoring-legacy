@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przewodnik: Moduł 2. Testy jako siatka bezpieczeństwa - warsztat CineLegacy (TypeScript): przewodnik prowadzącego (TypeScript)</title>
+<style>:root{--bg:#fbfbfa;--fg:#1d1f23;--muted:#5f6670;--line:#e3e5e8;--card:#ffffff;--accent:#2457c5;--accent-bg:#eef3fd;
+--code-bg:#f4f5f7;--note-bg:#fff7e6;--note-line:#e6a700;--th:#f1f3f6;
+--k:#b3246b;--s:#1a7f37;--c:#6e7781;--n:#0550ae;--t:#8250df;--f:#6639ba;--a:#953800;
+--kind:#2457c5}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#e6e8eb;--muted:#9aa3ad;--line:#2c3036;--card:#1c1f23;--accent:#7aa7ff;--accent-bg:#1e2a40;
+--code-bg:#1f2328;--note-bg:#2b2412;--note-line:#c99400;--th:#23272d;
+--k:#ff7b9c;--s:#7ee2a0;--c:#8b949e;--n:#79c0ff;--t:#d2a8ff;--f:#d2a8ff;--a:#ffa657}}
+body.zadania{--kind:#1a7f37} body.warsztat{--kind:#c2570c} body.warsztat-zadania{--kind:#0f7b7b} body.rozwiazania{--kind:#b3246b} body.przyklady{--kind:#2457c5}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px 24px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);border-top:3px solid var(--kind)}
+.topbar a{color:var(--fg);text-decoration:none}
+.home{font-weight:600}
+.tabs{display:flex;gap:4px}
+.tab{padding:4px 12px;border-radius:999px;font-size:15px;color:var(--muted)!important}
+.tab:hover{background:var(--code-bg)}
+.tab.active{background:var(--accent-bg);color:var(--accent)!important;font-weight:600}
+.pager{margin-left:auto;display:flex;gap:14px;font-size:15px}
+.pager a{color:var(--muted)}.pager a:hover{color:var(--accent)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;max-width:1280px;margin:0 auto;padding:32px 24px 80px}
+.layout.no-toc{grid-template-columns:minmax(0,1fr);max-width:1000px}
+aside{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px}
+.toc-title{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;font-weight:600}
+.toc ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc li a{display:block;padding:3px 12px;color:var(--muted);text-decoration:none;line-height:1.35}
+.toc li.h3 a{padding-left:24px;font-size:13px}
+.toc li a:hover{color:var(--accent)}
+main{min-width:0;max-width:860px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 1.2rem;letter-spacing:-.01em}
+h2{font-size:1.45rem;margin:2.6rem 0 .8rem;padding-top:.6rem;border-top:1px solid var(--line)}
+h3{font-size:1.18rem;margin:2rem 0 .6rem}
+h4{font-size:1rem;margin:1.5rem 0 .5rem}
+h1 a,h2 a,h3 a,h4 a{color:inherit;text-decoration:none}
+h2 a:hover::after,h3 a:hover::after{content:" #";color:var(--muted)}
+p,ul,ol{margin:.6rem 0 1rem}
+li{margin:.25rem 0}
+li>ul,li>ol{margin:.2rem 0}
+a{color:var(--accent)}
+strong{font-weight:650}
+code{font:0.88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code-bg);padding:.1em .35em;border-radius:4px}
+pre.code{position:relative;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;margin:1rem 0 1.4rem}
+pre.code code{background:none;padding:0;font-size:14px;line-height:1.55}
+pre.code[data-lang]::before{content:attr(data-lang);position:absolute;top:6px;right:10px;font:11px ui-monospace,Menlo,monospace;color:var(--muted);text-transform:uppercase}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.4rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--th);font-weight:600}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1rem 0 1.4rem;padding:10px 16px;background:var(--note-bg);border-left:4px solid var(--note-line);border-radius:0 8px 8px 0}
+blockquote p{margin:.3rem 0}
+hr{border:none;border-top:1px solid var(--line);margin:2rem 0}
+hr+h2{border-top:none;margin-top:1.4rem}
+main p code,main li code,main td code{overflow-wrap:break-word}
+.toc summary{cursor:pointer;list-style:none}.toc summary::-webkit-details-marker{display:none}
+.hljs-keyword,.hljs-selector-tag,.hljs-built_in,.hljs-literal{color:var(--k)}
+.hljs-string,.hljs-regexp,.hljs-addition{color:var(--s)}
+.hljs-comment,.hljs-quote,.hljs-meta{color:var(--c);font-style:italic}
+.hljs-number,.hljs-symbol{color:var(--n)}
+.hljs-type,.hljs-class .hljs-title,.hljs-title.class_{color:var(--t)}
+.hljs-title,.hljs-title.function_,.hljs-section{color:var(--f)}
+.hljs-attr,.hljs-attribute,.hljs-variable,.hljs-params,.hljs-tag{color:var(--a)}
+.hljs-deletion{color:var(--k)}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 16px 60px}
+aside{position:static;max-height:none;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--card)}
+.toc-title{margin:0}.toc details[open] .toc-title{margin-bottom:8px}.toc summary::after{content:" ▾"}
+body{font-size:16px}.topbar{padding:8px 16px}.pager{margin-left:0}h1{font-size:1.6rem}}
+@media print{.topbar,aside{display:none}.layout{display:block;padding:0}main{max-width:none}
+pre.code,.table-wrap,blockquote{break-inside:avoid}body{background:#fff;color:#000;font-size:12pt}}
+.langs{margin-left:auto}.langs+.pager{margin-left:0}
+.langs{margin-left:auto}.langs+.pager{margin-left:0}</style>
+</head>
+<body class="warsztat">
+<header class="topbar"><a class="home" href="../../index.html">Materiały prowadzącego</a><div class="tabs"><a class="tab" href="../../slajdy/refaktoryzacja-kodu-legacy-slajdy.html">Slajdy</a><a class="tab" href="../00-cinelegacy.html">Warsztat CineLegacy</a><a class="tab active" href="02-testy-jako-siatka-bezpieczenstwa.html">Przewodnik</a></div><div class="tabs langs" aria-label="Język"><a class="tab" href="../../warsztat/przewodnik/02-testy-jako-siatka-bezpieczenstwa.html">Java</a><a class="tab" href="../../warsztat-csharp/przewodnik/02-testy-jako-siatka-bezpieczenstwa.html">C#</a><a class="tab active" href="../../warsztat-typescript/przewodnik/02-testy-jako-siatka-bezpieczenstwa.html">TypeScript</a></div><div class="pager"><a href="03-zasady-dobrego-projektowania.html" title="Następny moduł">03 &rarr;</a></div></header>
+<div class="layout">
+<aside><nav class="toc" aria-label="Spis treści"><details open><summary class="toc-title">Na tej stronie</summary><ul><li class="h2"><a href="#jak-prowadzic-pokaz">Jak prowadzić pokaz</a></li><li class="h2"><a href="#mapa-scen">Mapa scen</a></li><li class="h2"><a href="#scena-s01-obiekty-zastepcze-stub-fake-spy-i-mock">Scena s01. Obiekty zastępcze - stub, fake, spy i mock</a></li><li class="h3"><a href="#w-skrocie">W skrócie</a></li><li class="h3"><a href="#co-widzimy">Co widzimy</a></li><li class="h3"><a href="#krok-1-stub-dla-danych-fake-dla-stanu">Krok 1: stub dla danych, fake dla stanu</a></li><li class="h3"><a href="#krok-2-spy-dla-skutku-ubocznego">Krok 2: spy dla skutku ubocznego</a></li><li class="h3"><a href="#krok-3-mock-tylko-tam-gdzie-protokol-jest-kontraktem">Krok 3: mock tylko tam, gdzie protokół jest kontraktem</a></li><li class="h3"><a href="#rozwiazanie-i-uzasadnienie">Rozwiązanie i uzasadnienie</a></li><li class="h3"><a href="#pulapki">Pułapki</a></li><li class="h3"><a href="#pytanie-do-sali">Pytanie do sali</a></li><li class="h2"><a href="#scena-s02-pokrycie-kodu-pelne-linie-pominieta-galaz-i-slabe-asercje">Scena s02. Pokrycie kodu - pełne linie, pominięta gałąź i słabe asercje</a></li><li class="h3"><a href="#w-skrocie-1">W skrócie</a></li><li class="h3"><a href="#co-widzimy-1">Co widzimy</a></li><li class="h3"><a href="#krok-1-asercja-zamiast-samego-wywolania">Krok 1: asercja zamiast samego wywołania</a></li><li class="h3"><a href="#krok-2-druga-strona-kazdego-warunku">Krok 2: druga strona każdego warunku</a></li><li class="h3"><a href="#krok-3-przypadki-z-regul-nie-z-raportu">Krok 3: przypadki z reguł, nie z raportu</a></li><li class="h3"><a href="#rozwiazanie-i-uzasadnienie-1">Rozwiązanie i uzasadnienie</a></li><li class="h3"><a href="#pulapki-1">Pułapki</a></li><li class="h3"><a href="#pytanie-do-sali-1">Pytanie do sali</a></li><li class="h2"><a href="#proponowana-kolejnosc-pokazu">Proponowana kolejność pokazu</a></li></ul></details></nav></aside>
+<main>
+<h1>Moduł 2. Testy jako siatka bezpieczeństwa - warsztat CineLegacy (TypeScript): przewodnik prowadzącego</h1>
+<p>Dwie krótkie sceny odpowiadają na pytanie, skąd wiemy, że testy naprawdę chronią refaktoryzację. Pierwsza dobiera rolę obiektu zastępczego (stub, fake, spy, mock) do tego, co chcemy sprawdzić. Druga pokazuje, dlaczego stuprocentowe pokrycie linii może niczego nie gwarantować. W obu scenach zmienia się kod testów, a kod produkcyjny pozostaje taki sam.</p>
+<p>Dwa pozostałe tematy modułu 2 mają sceny w innych modułach: testy charakteryzujące to m4/s00, a szwy i rozrywanie zależności to m7/s01.</p>
+<p>Kod scen leży w <code>typescript/<wbr>src/<wbr>workshop/<wbr>m2/<wbr></code>, a testy vitest w <code>typescript/<wbr>test/<wbr>workshop/<wbr>m2/<wbr></code>. Tam, gdzie mechanizm TypeScriptu różni się od Javy, scena ma akapit <strong>Różnica względem Javy</strong>.</p>
+<h2 id="jak-prowadzic-pokaz" tabindex="-1"><a class="header-anchor" href="#jak-prowadzic-pokaz"><span>Jak prowadzić pokaz</span></a></h2>
+<pre class="code" data-lang="bash"><code class="hljs">scripts/warsztat.sh --lang ts list m2         <span class="hljs-comment"># sceny modułu i ich kroki</span>
+scripts/warsztat.sh --lang ts <span class="hljs-built_in">test</span> m2/s01     <span class="hljs-comment"># testy jednej sceny</span>
+scripts/warsztat.sh --lang ts diff m2/s01 1 2 <span class="hljs-comment"># co zmienia krok 2 względem kroku 1 (0 = start)</span>
+scripts/warsztat.sh --lang ts next m2/s01     <span class="hljs-comment"># następny krok do start + podsumowanie zmian</span>
+scripts/warsztat.sh prev                      <span class="hljs-comment"># krok wstecz (język i scena zapamiętane)</span>
+scripts/warsztat.sh --lang ts reset m2/s01    <span class="hljs-comment"># przywraca start z repozytorium</span>
+</code></pre>
+<ul>
+<li>Zestaw testów jest tu zwykłą klasą z metodą <code>run</code>, która zwraca listę niespełnionych oczekiwań. Dzięki temu ten sam zestaw można uruchomić na kodzie poprawnym i na wersjach z celowym błędem.</li>
+<li>Najpierw poproś salę o przewidywanie: „który błąd ten test wykryje?”. Dopiero potem uruchom test sceny.</li>
+<li>Plik testowy sceny (<code>S01SuiteQualityTest.test.ts</code>, <code>S02CoverageTest.test.ts</code>) jest „testem testów”: zapisuje, co dany zestaw wykrywa, a co przepuszcza.</li>
+<li>Vitest nie sprawdza typów. Jeśli zmieniasz kod na żywo, uruchom też <code>npm run typecheck</code> w katalogu <code>typescript</code>.</li>
+</ul>
+<h2 id="mapa-scen" tabindex="-1"><a class="header-anchor" href="#mapa-scen"><span>Mapa scen</span></a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scena</th>
+<th>Temat ze slajdów</th>
+<th>Kroki</th>
+<th>Katalog</th>
+<th>Czas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s01</td>
+<td>2.5. Cztery role w jednym teście; 2.5. Za dużo mocków blokuje refaktoryzację</td>
+<td>3</td>
+<td><code>m2/<wbr>s01_testdoubles</code></td>
+<td>~15 min</td>
+</tr>
+<tr>
+<td>s02</td>
+<td>2.6. Pokrycie kodu (Code Coverage): wykonane nie znaczy sprawdzone; 2.6. Pokrycie wskazuje luki, a nie jakość testów</td>
+<td>3</td>
+<td><code>m2/<wbr>s02_coverage</code></td>
+<td>~12 min</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scena-s01-obiekty-zastepcze-stub-fake-spy-i-mock" tabindex="-1"><a class="header-anchor" href="#scena-s01-obiekty-zastepcze-stub-fake-spy-i-mock"><span>Scena s01. Obiekty zastępcze - stub, fake, spy i mock</span></a></h2>
+<p><strong>Temat ze slajdów:</strong> 2.5. Cztery role w jednym teście; 2.5. Za dużo mocków blokuje refaktoryzację
+<strong>Katalog:</strong> <code>typescript/<wbr>src/<wbr>workshop/<wbr>m2/<wbr>s01_testdoubles</code> · <strong>Test:</strong> <code>scripts/<wbr>warsztat.sh --lang ts test m2/<wbr>s01</code>
+<strong>Czas:</strong> ~15 min</p>
+<h3 id="w-skrocie" tabindex="-1"><a class="header-anchor" href="#w-skrocie"><span>W skrócie</span></a></h3>
+<p><strong>Co robimy:</strong> <code>TicketSale</code> sprzedaje bilety i ma czterech współpracowników: cennik, bramkę płatności, repozytorium i wysyłkę potwierdzeń. Zaczynamy od testu, w którym wszyscy są mockami, i krok po kroku dobieramy każdemu właściwą rolę.</p>
+<p><strong>Zasada:</strong> Rolę obiektu zastępczego wyznacza to, do czego służy w teście. <strong>Stub</strong> podaje dane wejściowe. <strong>Fake</strong> to uproszczona, ale działająca implementacja, którą pytamy o stan. <strong>Spy</strong> zapamiętuje wywołania, a test ocenia je na końcu. <strong>Mock</strong> z góry zna oczekiwany przebieg rozmowy i sam go weryfikuje. Domyślnie sprawdzamy wynik i stan; przebieg rozmowy sprawdzamy tylko wtedy, gdy sam jest częścią kontraktu.</p>
+<p><strong>Efekt:</strong> Zestaw z ostatniego kroku zatrzymuje wszystkie trzy błędy i przepuszcza nieszkodliwą refaktoryzację. Zestaw startowy robił odwrotnie: blokował refaktoryzację i nie zauważał złej kwoty.</p>
+<p><strong>Różnica względem Javy:</strong> interfejsy z Javy są w <code>Ports.ts</code> interfejsami TypeScriptu, a fabryka <code>TicketSale.Factory</code> to typ funkcyjny <code>TicketSaleFactory</code>. Obiekt zastępczy nie musi niczego deklarować: wystarczy, że ma właściwy kształt (typowanie strukturalne). Dlatego mock ze startu to cztery literały obiektów, a nie cztery wyrażenia lambda. Argumentów, których test nie czyta, można w ogóle nie wypisywać, więc w <code>start</code> widać wprost, że nikt nie patrzy na kwotę. <code>Sale</code> jest zwykłym obiektem bez metody <code>equals</code>, więc <code>Checks.equal</code> porównuje strukturalnie, funkcją <code>isDeepStrictEqual</code> z <code>node:util</code>.</p>
+<h3 id="co-widzimy" tabindex="-1"><a class="header-anchor" href="#co-widzimy"><span>Co widzimy</span></a></h3>
+<p>Kod produkcyjny jest krótki i w tej scenie się nie zmienia:</p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">sell</span>(<span class="hljs-attr">screeningId</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">tickets</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">card</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">const</span> total = <span class="hljs-variable language_">this</span>.<span class="hljs-property">prices</span>.<span class="hljs-title function_">priceOf</span>(screeningId).<span class="hljs-title function_">times</span>(tickets);
+  <span class="hljs-keyword">const</span> authorization = <span class="hljs-variable language_">this</span>.<span class="hljs-property">payments</span>.<span class="hljs-title function_">charge</span>(card, total);
+  <span class="hljs-keyword">const</span> saleId = <span class="hljs-variable language_">this</span>.<span class="hljs-property">sales</span>.<span class="hljs-title function_">save</span>({ screeningId, tickets, total, authorization });
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">receipts</span>.<span class="hljs-title function_">send</span>(email, <span class="hljs-string">`Sprzedaz <span class="hljs-subst">${saleId}</span>: <span class="hljs-subst">${total.toString()}</span>`</span>);
+  <span class="hljs-keyword">return</span> saleId;
+}
+</code></pre>
+<p><code>Variants</code> zawiera pięć wersji tej klasy: poprawną, poprawną po nieszkodliwej refaktoryzacji (cennik czytany dwa razy) oraz trzy z błędami: zła kwota, brak potwierdzenia, podwójne obciążenie karty. Dobry zestaw testów przepuszcza dwie pierwsze i zatrzymuje trzy ostatnie.</p>
+<p>Test startowy zapisuje nazwy wszystkich wywołań i porównuje ich kolejność:</p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">factory</span>: <span class="hljs-title class_">TicketSaleFactory</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">calls</span>: <span class="hljs-built_in">string</span>[] = [];
+  <span class="hljs-keyword">const</span> sale = <span class="hljs-title function_">factory</span>(
+    {
+      <span class="hljs-attr">priceOf</span>: <span class="hljs-function">() =&gt;</span> {
+        calls.<span class="hljs-title function_">push</span>(<span class="hljs-string">&#x27;priceOf&#x27;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;40.00&#x27;</span>);
+      },
+    },
+    {
+      <span class="hljs-attr">charge</span>: <span class="hljs-function">() =&gt;</span> {
+        calls.<span class="hljs-title function_">push</span>(<span class="hljs-string">&#x27;charge&#x27;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;AUTH-7&#x27;</span>;
+      },
+    },
+    {
+      <span class="hljs-attr">save</span>: <span class="hljs-function">() =&gt;</span> {
+        calls.<span class="hljs-title function_">push</span>(<span class="hljs-string">&#x27;save&#x27;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;S1&#x27;</span>;
+      },
+    },
+    {
+      <span class="hljs-attr">send</span>: <span class="hljs-function">() =&gt;</span> {
+        calls.<span class="hljs-title function_">push</span>(<span class="hljs-string">&#x27;send&#x27;</span>);
+      },
+    },
+  );
+
+  sale.<span class="hljs-title function_">sell</span>(<span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;4111&#x27;</span>, <span class="hljs-string">&#x27;anna@kino.pl&#x27;</span>);
+
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;kolejność wywołań&#x27;</span>, [<span class="hljs-string">&#x27;priceOf&#x27;</span>, <span class="hljs-string">&#x27;charge&#x27;</span>, <span class="hljs-string">&#x27;save&#x27;</span>, <span class="hljs-string">&#x27;send&#x27;</span>], calls);
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p>Zanim uruchomisz test, zapytaj salę, które z pięciu wersji ten zestaw zatrzyma.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Zestaw</th>
+<th>Refaktoryzacja</th>
+<th>Zła kwota</th>
+<th>Brak potwierdzenia</th>
+<th>Podwójne obciążenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>start: same mocki, kolejność wywołań</td>
+<td><strong>fałszywy alarm</strong></td>
+<td>przepuszcza</td>
+<td>wykrywa</td>
+<td>wykrywa</td>
+</tr>
+<tr>
+<td>krok 1: stub i fake</td>
+<td>w porządku</td>
+<td>wykrywa</td>
+<td>przepuszcza</td>
+<td>przepuszcza</td>
+</tr>
+<tr>
+<td>krok 2: dochodzi spy</td>
+<td>w porządku</td>
+<td>wykrywa</td>
+<td>wykrywa</td>
+<td>przepuszcza</td>
+</tr>
+<tr>
+<td>krok 3: dochodzi mock płatności</td>
+<td>w porządku</td>
+<td>wykrywa</td>
+<td>wykrywa</td>
+<td>wykrywa</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="krok-1-stub-dla-danych-fake-dla-stanu" tabindex="-1"><a class="header-anchor" href="#krok-1-stub-dla-danych-fake-dla-stanu"><span>Krok 1: stub dla danych, fake dla stanu</span></a></h3>
+<p><strong>Zmiany:</strong></p>
+<ol>
+<li>Cennik i bramka płatności stają się stubami: zwracają ustalone wartości i niczego nie zapisują. Wystarczy literał obiektu, np. <code>{ priceOf: () =&gt; Money.of(&#x27;40.00&#x27;) }</code>.</li>
+<li>Powstaje <code>InMemorySaleRepository</code>, czyli fake. Naprawdę przechowuje sprzedaż w pamięci i nadaje numery, więc test może zapytać: „co zostało zapisane pod tym numerem?”.</li>
+<li>Znika lista <code>calls</code> i porównanie kolejności. Test sprawdza zapisany obiekt <code>Sale</code>, łącznie z kwotą.</li>
+</ol>
+<p><strong>Przed (<code>SaleSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">factory</span>: <span class="hljs-title class_">TicketSaleFactory</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">calls</span>: <span class="hljs-built_in">string</span>[] = [];
+  <span class="hljs-keyword">const</span> sale = <span class="hljs-title function_">factory</span>(
+    {
+      <span class="hljs-attr">priceOf</span>: <span class="hljs-function">() =&gt;</span> {
+        calls.<span class="hljs-title function_">push</span>(<span class="hljs-string">&#x27;priceOf&#x27;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;40.00&#x27;</span>);
+      },
+    },
+    {
+      <span class="hljs-attr">charge</span>: <span class="hljs-function">() =&gt;</span> {
+        calls.<span class="hljs-title function_">push</span>(<span class="hljs-string">&#x27;charge&#x27;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;AUTH-7&#x27;</span>;
+      },
+    },
+    {
+      <span class="hljs-attr">save</span>: <span class="hljs-function">() =&gt;</span> {
+        calls.<span class="hljs-title function_">push</span>(<span class="hljs-string">&#x27;save&#x27;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;S1&#x27;</span>;
+      },
+    },
+    {
+      <span class="hljs-attr">send</span>: <span class="hljs-function">() =&gt;</span> {
+        calls.<span class="hljs-title function_">push</span>(<span class="hljs-string">&#x27;send&#x27;</span>);
+      },
+    },
+  );
+
+  sale.<span class="hljs-title function_">sell</span>(<span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;4111&#x27;</span>, <span class="hljs-string">&#x27;anna@kino.pl&#x27;</span>);
+
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;kolejność wywołań&#x27;</span>, [<span class="hljs-string">&#x27;priceOf&#x27;</span>, <span class="hljs-string">&#x27;charge&#x27;</span>, <span class="hljs-string">&#x27;save&#x27;</span>, <span class="hljs-string">&#x27;send&#x27;</span>], calls);
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Po (<code>SaleSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">factory</span>: <span class="hljs-title class_">TicketSaleFactory</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">priceStub</span>: <span class="hljs-title class_">PriceList</span> = { <span class="hljs-attr">priceOf</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;40.00&#x27;</span>) };
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">paymentStub</span>: <span class="hljs-title class_">PaymentGateway</span> = { <span class="hljs-attr">charge</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-string">&#x27;AUTH-7&#x27;</span> };
+  <span class="hljs-keyword">const</span> salesFake = <span class="hljs-keyword">new</span> <span class="hljs-title class_">InMemorySaleRepository</span>();
+  <span class="hljs-keyword">const</span> sale = <span class="hljs-title function_">factory</span>(priceStub, paymentStub, salesFake, { <span class="hljs-attr">send</span>: <span class="hljs-function">() =&gt;</span> {} });
+
+  <span class="hljs-keyword">const</span> saleId = sale.<span class="hljs-title function_">sell</span>(<span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;4111&#x27;</span>, <span class="hljs-string">&#x27;anna@kino.pl&#x27;</span>);
+
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;zapisana sprzedaż&#x27;</span>,
+    { <span class="hljs-attr">screeningId</span>: <span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-attr">tickets</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">total</span>: <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;80.00&#x27;</span>), <span class="hljs-attr">authorization</span>: <span class="hljs-string">&#x27;AUTH-7&#x27;</span> }, salesFake.<span class="hljs-title function_">find</span>(saleId));
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Po (nowy plik <code>InMemorySaleRepository.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-comment">/** Fake: prawdziwie działające, tylko uproszczone repozytorium. Test pyta je o stan. */</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">InMemorySaleRepository</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">SaleRepository</span> {
+  <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> sales = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>&lt;<span class="hljs-built_in">string</span>, <span class="hljs-title class_">Sale</span>&gt;();
+
+  <span class="hljs-title function_">save</span>(<span class="hljs-attr">sale</span>: <span class="hljs-title class_">Sale</span>): <span class="hljs-built_in">string</span> {
+    <span class="hljs-keyword">const</span> id = <span class="hljs-string">`S<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.sales.size + <span class="hljs-number">1</span>}</span>`</span>;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">sales</span>.<span class="hljs-title function_">set</span>(id, sale);
+    <span class="hljs-keyword">return</span> id;
+  }
+
+  <span class="hljs-title function_">find</span>(<span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>): <span class="hljs-title class_">Sale</span> | <span class="hljs-literal">undefined</span> {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">sales</span>.<span class="hljs-title function_">get</span>(id);
+  }
+}
+</code></pre>
+<p><strong>Uruchom:</strong> <code>scripts/<wbr>warsztat.sh --lang ts test m2/<wbr>s01</code> - 4 testy zielone.
+<strong>Co powiedzieć:</strong> test przestał opisywać, jak kod pracuje, i zaczął opisywać, co ma powstać. Dlatego nieszkodliwa refaktoryzacja przechodzi, a zła kwota już nie. Nadal nie widzimy skutków, które nie trafiają do repozytorium.
+<strong>Snapshot:</strong> <code>step1/<wbr></code> · <strong>Różnica:</strong> <code>scripts/<wbr>warsztat.sh --lang ts diff m2/<wbr>s01 0 1</code></p>
+<h3 id="krok-2-spy-dla-skutku-ubocznego" tabindex="-1"><a class="header-anchor" href="#krok-2-spy-dla-skutku-ubocznego"><span>Krok 2: spy dla skutku ubocznego</span></a></h3>
+<p><strong>Zmiany:</strong></p>
+<ol>
+<li>Powstaje <code>RecordingReceiptSender</code>, czyli spy. Nie wysyła maili, tylko zapamiętuje adres i treść.</li>
+<li>Test podstawia go zamiast obiektu z pustą funkcją <code>send</code> i na końcu porównuje listę wysłanych potwierdzeń z oczekiwaną.</li>
+</ol>
+<p><strong>Przed (<code>SaleSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">factory</span>: <span class="hljs-title class_">TicketSaleFactory</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">priceStub</span>: <span class="hljs-title class_">PriceList</span> = { <span class="hljs-attr">priceOf</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;40.00&#x27;</span>) };
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">paymentStub</span>: <span class="hljs-title class_">PaymentGateway</span> = { <span class="hljs-attr">charge</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-string">&#x27;AUTH-7&#x27;</span> };
+  <span class="hljs-keyword">const</span> salesFake = <span class="hljs-keyword">new</span> <span class="hljs-title class_">InMemorySaleRepository</span>();
+  <span class="hljs-keyword">const</span> sale = <span class="hljs-title function_">factory</span>(priceStub, paymentStub, salesFake, { <span class="hljs-attr">send</span>: <span class="hljs-function">() =&gt;</span> {} });
+
+  <span class="hljs-keyword">const</span> saleId = sale.<span class="hljs-title function_">sell</span>(<span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;4111&#x27;</span>, <span class="hljs-string">&#x27;anna@kino.pl&#x27;</span>);
+
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;zapisana sprzedaż&#x27;</span>,
+    { <span class="hljs-attr">screeningId</span>: <span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-attr">tickets</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">total</span>: <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;80.00&#x27;</span>), <span class="hljs-attr">authorization</span>: <span class="hljs-string">&#x27;AUTH-7&#x27;</span> }, salesFake.<span class="hljs-title function_">find</span>(saleId));
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Po (<code>SaleSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">factory</span>: <span class="hljs-title class_">TicketSaleFactory</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">priceStub</span>: <span class="hljs-title class_">PriceList</span> = { <span class="hljs-attr">priceOf</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;40.00&#x27;</span>) };
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">paymentStub</span>: <span class="hljs-title class_">PaymentGateway</span> = { <span class="hljs-attr">charge</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-string">&#x27;AUTH-7&#x27;</span> };
+  <span class="hljs-keyword">const</span> salesFake = <span class="hljs-keyword">new</span> <span class="hljs-title class_">InMemorySaleRepository</span>();
+  <span class="hljs-keyword">const</span> receiptSpy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">RecordingReceiptSender</span>();
+  <span class="hljs-keyword">const</span> sale = <span class="hljs-title function_">factory</span>(priceStub, paymentStub, salesFake, receiptSpy);
+
+  <span class="hljs-keyword">const</span> saleId = sale.<span class="hljs-title function_">sell</span>(<span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;4111&#x27;</span>, <span class="hljs-string">&#x27;anna@kino.pl&#x27;</span>);
+
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;zapisana sprzedaż&#x27;</span>,
+    { <span class="hljs-attr">screeningId</span>: <span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-attr">tickets</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">total</span>: <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;80.00&#x27;</span>), <span class="hljs-attr">authorization</span>: <span class="hljs-string">&#x27;AUTH-7&#x27;</span> }, salesFake.<span class="hljs-title function_">find</span>(saleId));
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;potwierdzenie&#x27;</span>, [<span class="hljs-string">&#x27;anna@kino.pl: Sprzedaz S1: 80.00&#x27;</span>], receiptSpy.<span class="hljs-title function_">sent</span>());
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Po (nowy plik <code>RecordingReceiptSender.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-comment">/** Spy: niczego nie wysyła, ale zapamiętuje, co miało zostać wysłane. Ocenia to test, a nie sam obiekt. */</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">RecordingReceiptSender</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">ReceiptSender</span> {
+  <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> <span class="hljs-attr">messages</span>: <span class="hljs-built_in">string</span>[] = [];
+
+  <span class="hljs-title function_">send</span>(<span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">text</span>: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">void</span> {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">messages</span>.<span class="hljs-title function_">push</span>(<span class="hljs-string">`<span class="hljs-subst">${email}</span>: <span class="hljs-subst">${text}</span>`</span>);
+  }
+
+  <span class="hljs-title function_">sent</span>(): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+    <span class="hljs-keyword">return</span> [...<span class="hljs-variable language_">this</span>.<span class="hljs-property">messages</span>];
+  }
+}
+</code></pre>
+<p><strong>Uruchom:</strong> <code>scripts/<wbr>warsztat.sh --lang ts test m2/<wbr>s01</code>
+<strong>Co powiedzieć:</strong> potwierdzenie jest skutkiem, o który klient naprawdę zapyta, więc sprawdzamy jego treść. Spy nie ocenia niczego sam: zapisuje fakty, a decyzja zostaje w teście.
+<strong>Snapshot:</strong> <code>step2/<wbr></code> · <strong>Różnica:</strong> <code>scripts/<wbr>warsztat.sh --lang ts diff m2/<wbr>s01 1 2</code></p>
+<h3 id="krok-3-mock-tylko-tam-gdzie-protokol-jest-kontraktem" tabindex="-1"><a class="header-anchor" href="#krok-3-mock-tylko-tam-gdzie-protokol-jest-kontraktem"><span>Krok 3: mock tylko tam, gdzie protokół jest kontraktem</span></a></h3>
+<p><strong>Zmiany:</strong></p>
+<ol>
+<li>Powstaje <code>ExpectingPaymentGateway</code>, czyli mock. W konstruktorze dostaje oczekiwaną kartę i kwotę, sprawdza je przy każdym wywołaniu i liczy wywołania.</li>
+<li>Test podstawia go zamiast stuba i na końcu woła <code>verify()</code>, które wymaga dokładnie jednego obciążenia.</li>
+</ol>
+<p><strong>Przed (<code>SaleSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">factory</span>: <span class="hljs-title class_">TicketSaleFactory</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">priceStub</span>: <span class="hljs-title class_">PriceList</span> = { <span class="hljs-attr">priceOf</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;40.00&#x27;</span>) };
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">paymentStub</span>: <span class="hljs-title class_">PaymentGateway</span> = { <span class="hljs-attr">charge</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-string">&#x27;AUTH-7&#x27;</span> };
+  <span class="hljs-keyword">const</span> salesFake = <span class="hljs-keyword">new</span> <span class="hljs-title class_">InMemorySaleRepository</span>();
+  <span class="hljs-keyword">const</span> receiptSpy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">RecordingReceiptSender</span>();
+  <span class="hljs-keyword">const</span> sale = <span class="hljs-title function_">factory</span>(priceStub, paymentStub, salesFake, receiptSpy);
+
+  <span class="hljs-keyword">const</span> saleId = sale.<span class="hljs-title function_">sell</span>(<span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;4111&#x27;</span>, <span class="hljs-string">&#x27;anna@kino.pl&#x27;</span>);
+
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;zapisana sprzedaż&#x27;</span>,
+    { <span class="hljs-attr">screeningId</span>: <span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-attr">tickets</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">total</span>: <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;80.00&#x27;</span>), <span class="hljs-attr">authorization</span>: <span class="hljs-string">&#x27;AUTH-7&#x27;</span> }, salesFake.<span class="hljs-title function_">find</span>(saleId));
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;potwierdzenie&#x27;</span>, [<span class="hljs-string">&#x27;anna@kino.pl: Sprzedaz S1: 80.00&#x27;</span>], receiptSpy.<span class="hljs-title function_">sent</span>());
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Po (<code>SaleSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">factory</span>: <span class="hljs-title class_">TicketSaleFactory</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  <span class="hljs-keyword">const</span> <span class="hljs-attr">priceStub</span>: <span class="hljs-title class_">PriceList</span> = { <span class="hljs-attr">priceOf</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;40.00&#x27;</span>) };
+  <span class="hljs-keyword">const</span> paymentMock = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ExpectingPaymentGateway</span>(<span class="hljs-string">&#x27;4111&#x27;</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;80.00&#x27;</span>), checks);
+  <span class="hljs-keyword">const</span> salesFake = <span class="hljs-keyword">new</span> <span class="hljs-title class_">InMemorySaleRepository</span>();
+  <span class="hljs-keyword">const</span> receiptSpy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">RecordingReceiptSender</span>();
+  <span class="hljs-keyword">const</span> sale = <span class="hljs-title function_">factory</span>(priceStub, paymentMock, salesFake, receiptSpy);
+
+  <span class="hljs-keyword">const</span> saleId = sale.<span class="hljs-title function_">sell</span>(<span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;4111&#x27;</span>, <span class="hljs-string">&#x27;anna@kino.pl&#x27;</span>);
+
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;zapisana sprzedaż&#x27;</span>,
+    { <span class="hljs-attr">screeningId</span>: <span class="hljs-string">&#x27;DIUNA&#x27;</span>, <span class="hljs-attr">tickets</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">total</span>: <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;80.00&#x27;</span>), <span class="hljs-attr">authorization</span>: <span class="hljs-string">&#x27;AUTH-7&#x27;</span> }, salesFake.<span class="hljs-title function_">find</span>(saleId));
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;potwierdzenie&#x27;</span>, [<span class="hljs-string">&#x27;anna@kino.pl: Sprzedaz S1: 80.00&#x27;</span>], receiptSpy.<span class="hljs-title function_">sent</span>());
+  paymentMock.<span class="hljs-title function_">verify</span>();
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Po (nowy plik <code>ExpectingPaymentGateway.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-comment">/**
+ * Mock: z góry zna oczekiwany protokół i sam go weryfikuje. Używamy go tylko tutaj, bo liczba obciążeń karty
+ * jest częścią kontraktu, a nie szczegółem implementacji.
+ */</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ExpectingPaymentGateway</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">PaymentGateway</span> {
+  <span class="hljs-keyword">private</span> calls = <span class="hljs-number">0</span>;
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> <span class="hljs-attr">expectedCard</span>: <span class="hljs-built_in">string</span>,
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> <span class="hljs-attr">expectedAmount</span>: <span class="hljs-title class_">Money</span>,
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> <span class="hljs-attr">checks</span>: <span class="hljs-title class_">Checks</span>,
+  </span>) {}
+
+  <span class="hljs-title function_">charge</span>(<span class="hljs-attr">card</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">amount</span>: <span class="hljs-title class_">Money</span>): <span class="hljs-built_in">string</span> {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">calls</span>++;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">checks</span>.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;karta&#x27;</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-property">expectedCard</span>, card);
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">checks</span>.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;kwota obciążenia&#x27;</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-property">expectedAmount</span>, amount);
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;AUTH-7&#x27;</span>;
+  }
+
+  <span class="hljs-title function_">verify</span>(): <span class="hljs-built_in">void</span> {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">checks</span>.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;dokładnie jedno obciążenie&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-property">calls</span>);
+  }
+}
+</code></pre>
+<p><strong>Uruchom:</strong> <code>scripts/<wbr>warsztat.sh --lang ts test m2/<wbr>s01</code> - ostatni zestaw zatrzymuje dokładnie trzy wersje z błędem.
+<strong>Co powiedzieć:</strong> przy płatności liczba wywołań jest częścią umowy z klientem: drugie obciążenie to prawdziwe pieniądze. Liczba odczytów cennika nie jest, dlatego tam został stub.
+<strong>Snapshot:</strong> <code>step3/<wbr></code> · <strong>Różnica:</strong> <code>scripts/<wbr>warsztat.sh --lang ts diff m2/<wbr>s01 2 3</code></p>
+<h3 id="rozwiazanie-i-uzasadnienie" tabindex="-1"><a class="header-anchor" href="#rozwiazanie-i-uzasadnienie"><span>Rozwiązanie i uzasadnienie</span></a></h3>
+<p>Cztery współpracowniki, cztery decyzje: cennik podaje dane (stub), repozytorium przechowuje wynik (fake), potwierdzenie jest obserwowanym skutkiem (spy), płatność ma ścisły protokół (mock). Obiekty zastępcze napisaliśmy ręcznie, żeby było widać ich role. Funkcje <code>vi.fn()</code> i <code>vi.spyOn()</code> z Vitest skracają zapis, ale nie podejmuje tych decyzji za nas.</p>
+<h3 id="pulapki" tabindex="-1"><a class="header-anchor" href="#pulapki"><span>Pułapki</span></a></h3>
+<ul>
+<li>Nazwa z biblioteki nie przesądza o roli: funkcja utworzona przez <code>vi.fn()</code>, która tylko zwraca wartość, jest stubem.</li>
+<li><code>vi.spyOn(obiekt, &#x27;metoda&#x27;)</code> domyślnie wywołuje oryginalną metodę. Jeśli ma ona skutek uboczny, test naprawdę go wykona.</li>
+<li>Weryfikowanie każdego wywołania zamienia test w kopię implementacji i blokuje refaktoryzację.</li>
+<li>Fake może zachowywać się inaczej niż prawdziwy adapter. Warto uruchomić na obu ten sam test kontraktowy.</li>
+<li>Baza w pamięci nie sprawdzi zapytań SQL, ograniczeń ani transakcji. Do tego potrzebny jest test integracyjny.</li>
+</ul>
+<h3 id="pytanie-do-sali" tabindex="-1"><a class="header-anchor" href="#pytanie-do-sali"><span>Pytanie do sali</span></a></h3>
+<p>W Waszym projekcie: ile testów przestaje przechodzić po zmianie, która nie zmienia zachowania? Co to mówi o użytych w nich mockach?</p>
+<h2 id="scena-s02-pokrycie-kodu-pelne-linie-pominieta-galaz-i-slabe-asercje" tabindex="-1"><a class="header-anchor" href="#scena-s02-pokrycie-kodu-pelne-linie-pominieta-galaz-i-slabe-asercje"><span>Scena s02. Pokrycie kodu - pełne linie, pominięta gałąź i słabe asercje</span></a></h2>
+<p><strong>Temat ze slajdów:</strong> 2.6. Pokrycie kodu (Code Coverage): wykonane nie znaczy sprawdzone; 2.6. Pokrycie wskazuje luki, a nie jakość testów
+<strong>Katalog:</strong> <code>typescript/<wbr>src/<wbr>workshop/<wbr>m2/<wbr>s02_coverage</code> · <strong>Test:</strong> <code>scripts/<wbr>warsztat.sh --lang ts test m2/<wbr>s02</code>
+<strong>Czas:</strong> ~12 min</p>
+<h3 id="w-skrocie-1" tabindex="-1"><a class="header-anchor" href="#w-skrocie-1"><span>W skrócie</span></a></h3>
+<p><strong>Co robimy:</strong> Reguła zwrotu za bilety ma dwa warunki i pięć liczonych linii. Piszemy do niej kolejno cztery zestawy testów i za każdym razem odczytujemy trzy liczby: pokrycie linii, pokrycie gałęzi i liczbę wykrytych mutantów.</p>
+<p><strong>Zasada:</strong> Pokrycie mówi, który kod został <strong>wykonany</strong>, a nie który został <strong>sprawdzony</strong>. Linia bez asercji jest pokryta tak samo jak linia z asercją. Pokrycie gałęzi jest dokładniejsze niż pokrycie linii, ale też nie widzi granic ani wartości. O sile testów więcej mówi test mutacyjny: celowo psujemy kod i patrzymy, czy któryś test to zauważy.</p>
+<p><strong>Efekt:</strong> Od pierwszego kroku raport pokazuje 100% linii. Wykrytych mutantów jest kolejno 0, 1, 2 i 5 z 5.</p>
+<p><strong>Różnica względem Javy:</strong> <code>RefundPolicy</code> to interfejs z jedną metodą, ale literału funkcji nie można podstawić zamiast niego, dlatego mutanty powstają w funkcji <code>policy</code>, która zwraca obiekt <code>{ refund: ... }</code>. Narzędzia są inne: pokrycie mierzy c8 (dane z silnika V8) albo Istanbul, a mutanty tworzy Stryker zamiast PIT.</p>
+<h3 id="co-widzimy-1" tabindex="-1"><a class="header-anchor" href="#co-widzimy-1"><span>Co widzimy</span></a></h3>
+<p><code>TracedRefundPolicy</code> to kod produkcyjny z dopisanymi licznikami, które naśladują narzędzia pokrycia, takie jak c8 albo Istanbul:</p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">refund</span>(<span class="hljs-attr">hoursBefore</span>: <span class="hljs-built_in">number</span>, <span class="hljs-attr">paid</span>: <span class="hljs-title class_">Money</span>): <span class="hljs-title class_">Money</span> {
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">coverage</span>.<span class="hljs-title function_">line</span>(<span class="hljs-number">1</span>);
+  <span class="hljs-keyword">let</span> refund = paid;
+  <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-property">coverage</span>.<span class="hljs-title function_">branch</span>(<span class="hljs-string">&#x27;mniej niż 24 h&#x27;</span>, hoursBefore &lt; <span class="hljs-number">24</span>)) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">coverage</span>.<span class="hljs-title function_">line</span>(<span class="hljs-number">2</span>);
+    refund = paid.<span class="hljs-title function_">percent</span>(<span class="hljs-number">50</span>);
+  }
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">coverage</span>.<span class="hljs-title function_">line</span>(<span class="hljs-number">3</span>);
+  refund = refund.<span class="hljs-title function_">minus</span>(<span class="hljs-title class_">TracedRefundPolicy</span>.<span class="hljs-property">FEE</span>).<span class="hljs-title function_">max</span>(<span class="hljs-title class_">Money</span>.<span class="hljs-property">ZERO</span>);
+  <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-property">coverage</span>.<span class="hljs-title function_">branch</span>(<span class="hljs-string">&#x27;po rozpoczęciu&#x27;</span>, hoursBefore &lt;= <span class="hljs-number">0</span>)) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">coverage</span>.<span class="hljs-title function_">line</span>(<span class="hljs-number">4</span>);
+    refund = <span class="hljs-title class_">Money</span>.<span class="hljs-property">ZERO</span>;
+  }
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">coverage</span>.<span class="hljs-title function_">line</span>(<span class="hljs-number">5</span>);
+  <span class="hljs-keyword">return</span> refund;
+}
+</code></pre>
+<p><code>Mutants</code> zawiera pięć wersji tej reguły z jednym celowym błędem: przesunięta granica 24 godzin, zwrot w chwili rozpoczęcia seansu, 40% zamiast 50%, brak potrącenia i ujemny zwrot.</p>
+<p>Test startowy ktoś napisał po to, żeby raport był zielony:</p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">policy</span>: <span class="hljs-title class_">RefundPolicy</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">0</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>));
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p>Wywołanie z zerem godzin spełnia oba warunki, więc przechodzi przez wszystkie linie. Wynik nie jest sprawdzany. Nazwy pierwszych czterech testów sceny to odczyty kolejnych zestawów, więc tabelę poniżej widać wprost w wyniku vitest.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Zestaw</th>
+<th>Linie</th>
+<th>Gałęzie</th>
+<th>Wykryte mutanty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>start: wywołanie bez asercji</td>
+<td>5/5</td>
+<td>2/4</td>
+<td>0/5</td>
+</tr>
+<tr>
+<td>krok 1: asercja</td>
+<td>5/5</td>
+<td>2/4</td>
+<td>1/5</td>
+</tr>
+<tr>
+<td>krok 2: druga strona warunków</td>
+<td>5/5</td>
+<td>4/4</td>
+<td>2/5</td>
+</tr>
+<tr>
+<td>krok 3: granice i mała kwota</td>
+<td>5/5</td>
+<td>4/4</td>
+<td>5/5</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="krok-1-asercja-zamiast-samego-wywolania" tabindex="-1"><a class="header-anchor" href="#krok-1-asercja-zamiast-samego-wywolania"><span>Krok 1: asercja zamiast samego wywołania</span></a></h3>
+<p><strong>Zmiany:</strong></p>
+<ol>
+<li>Wynik wywołania trafia do asercji: po rozpoczęciu seansu zwrot wynosi <code>0.00</code>.</li>
+<li>Dane wejściowe się nie zmieniają, więc raport pokrycia wygląda dokładnie tak samo jak przedtem.</li>
+</ol>
+<p><strong>Przed (<code>RefundSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">policy</span>: <span class="hljs-title class_">RefundPolicy</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">0</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>));
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Po (<code>RefundSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">policy</span>: <span class="hljs-title class_">RefundPolicy</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;po rozpoczęciu seansu nie ma zwrotu&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;0.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">0</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>)));
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Uruchom:</strong> <code>scripts/<wbr>warsztat.sh --lang ts test m2/<wbr>s02</code> - 7 testów zielonych.
+<strong>Co powiedzieć:</strong> raport pokrycia nie odróżnia tych dwóch testów. Mutant „zwrot także w chwili rozpoczęcia” je odróżnia. Gałęzie nadal pokazują 2/4: nikt nie sprawdził, co się dzieje, gdy warunki są fałszywe.
+<strong>Snapshot:</strong> <code>step1/<wbr></code> · <strong>Różnica:</strong> <code>scripts/<wbr>warsztat.sh --lang ts diff m2/<wbr>s02 0 1</code></p>
+<h3 id="krok-2-druga-strona-kazdego-warunku" tabindex="-1"><a class="header-anchor" href="#krok-2-druga-strona-kazdego-warunku"><span>Krok 2: druga strona każdego warunku</span></a></h3>
+<p><strong>Zmiany:</strong></p>
+<ol>
+<li>Dochodzi przypadek „dwa dni wcześniej”, w którym oba warunki są fałszywe. To podpowiedź z raportu pokrycia gałęzi i właśnie do tego raport nadaje się najlepiej.</li>
+<li>Pokrycie gałęzi rośnie do 4/4. W wielu projektach praca skończyłaby się w tym miejscu.</li>
+</ol>
+<p><strong>Przed (<code>RefundSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">policy</span>: <span class="hljs-title class_">RefundPolicy</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;po rozpoczęciu seansu nie ma zwrotu&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;0.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">0</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>)));
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Po (<code>RefundSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">policy</span>: <span class="hljs-title class_">RefundPolicy</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;po rozpoczęciu seansu nie ma zwrotu&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;0.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">0</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>)));
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;dwa dni wcześniej: całość bez 3 zł&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;97.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">48</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>)));
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Uruchom:</strong> <code>scripts/<wbr>warsztat.sh --lang ts test m2/<wbr>s02</code>
+<strong>Co powiedzieć:</strong> mamy komplet linii i gałęzi, a trzy z pięciu błędów nadal przechodzą. Przypadek z zerem godzin wykonał linię z 50%, ale jej wynik został potem nadpisany zerem, więc nikt go nie zobaczył.
+<strong>Snapshot:</strong> <code>step2/<wbr></code> · <strong>Różnica:</strong> <code>scripts/<wbr>warsztat.sh --lang ts diff m2/<wbr>s02 1 2</code></p>
+<h3 id="krok-3-przypadki-z-regul-nie-z-raportu" tabindex="-1"><a class="header-anchor" href="#krok-3-przypadki-z-regul-nie-z-raportu"><span>Krok 3: przypadki z reguł, nie z raportu</span></a></h3>
+<p><strong>Zmiany:</strong></p>
+<ol>
+<li>Każda granica dostaje przypadek z obu stron: 0 i 1 godzina oraz 23 i 24 godziny.</li>
+<li>Zastępujemy wygodne „48 godzin” dokładną granicą 24, bo to na niej najłatwiej o pomyłkę <code>&lt;</code> i <code>&lt;=</code>.</li>
+<li>Mała kwota (4 zł) sprawdza regułę, której raport w ogóle nie pokazuje: zwrot nie może być ujemny.</li>
+</ol>
+<p><strong>Przed (<code>RefundSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">policy</span>: <span class="hljs-title class_">RefundPolicy</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;po rozpoczęciu seansu nie ma zwrotu&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;0.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">0</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>)));
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;dwa dni wcześniej: całość bez 3 zł&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;97.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">48</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>)));
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Po (<code>RefundSuite.ts</code>):</strong></p>
+<pre class="code" data-lang="typescript"><code class="hljs"><span class="hljs-title function_">run</span>(<span class="hljs-attr">policy</span>: <span class="hljs-title class_">RefundPolicy</span>): <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] {
+  <span class="hljs-keyword">const</span> checks = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Checks</span>();
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;po rozpoczęciu seansu nie ma zwrotu&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;0.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">0</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>)));
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;godzinę wcześniej: połowa bez 3 zł&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;47.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">1</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>)));
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;23 godziny wcześniej: połowa bez 3 zł&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;47.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">23</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>)));
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;dokładnie 24 godziny wcześniej: całość bez 3 zł&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;97.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">24</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;100.00&#x27;</span>)));
+  checks.<span class="hljs-title function_">equal</span>(<span class="hljs-string">&#x27;zwrot nigdy nie jest ujemny&#x27;</span>,
+    <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;0.00&#x27;</span>), policy.<span class="hljs-title function_">refund</span>(<span class="hljs-number">1</span>, <span class="hljs-title class_">Money</span>.<span class="hljs-title function_">of</span>(<span class="hljs-string">&#x27;4.00&#x27;</span>)));
+  <span class="hljs-keyword">return</span> checks.<span class="hljs-title function_">failures</span>();
+}
+</code></pre>
+<p><strong>Uruchom:</strong> <code>scripts/<wbr>warsztat.sh --lang ts test m2/<wbr>s02</code> - ostatni zestaw wykrywa 5 z 5 mutantów.
+<strong>Co powiedzieć:</strong> pokrycie nie zmieniło się między krokiem 2 a 3, a siła testów wzrosła ponad dwukrotnie. Raport wskazuje miejsca niewykonane. Przypadki testowe wynikają z reguł biznesowych.
+<strong>Snapshot:</strong> <code>step3/<wbr></code> · <strong>Różnica:</strong> <code>scripts/<wbr>warsztat.sh --lang ts diff m2/<wbr>s02 2 3</code></p>
+<h3 id="rozwiazanie-i-uzasadnienie-1" tabindex="-1"><a class="header-anchor" href="#rozwiazanie-i-uzasadnienie-1"><span>Rozwiązanie i uzasadnienie</span></a></h3>
+<p>Pięć przypadków opisuje całą regułę: trzy przedziały czasu, dwie granice i dolny limit kwoty. W prawdziwym projekcie pokrycie zmierzy Vitest (<code>npx vitest run --coverage</code>, po dodaniu pakietu <code>@vitest/<wbr>coverage-v8</code>), a mutanty wygeneruje Stryker (<code>@stryker-mutator/<wbr>core</code> z wtyczką <code>@stryker-mutator/<wbr>vitest-runner</code>). W tym repozytorium tych pakietów nie ma. Liczniki w tej scenie są napisane ręcznie, żeby było widać, co dokładnie się liczy.</p>
+<h3 id="pulapki-1" tabindex="-1"><a class="header-anchor" href="#pulapki-1"><span>Pułapki</span></a></h3>
+<ul>
+<li>Próg pokrycia jako cel zespołu zachęca do testów bez asercji, takich jak ten ze startu.</li>
+<li>Jedna średnia dla całego systemu ukrywa krytyczny moduł bez testów wśród dobrze pokrytych prostych funkcji.</li>
+<li>Wysokie pokrycie starego kodu bez przeczytania testów daje fałszywe poczucie bezpieczeństwa przed refaktoryzacją.</li>
+<li>Plik, którego żaden test nie importuje, może w ogóle nie trafić do raportu i nie obniży średniej. Wskaż katalog źródeł w opcji <code>coverage.include</code>.</li>
+<li>Wszystkich mutantów nie zawsze da się wykryć: niektóre zmiany nie wpływają na zachowanie.</li>
+</ul>
+<h3 id="pytanie-do-sali-1" tabindex="-1"><a class="header-anchor" href="#pytanie-do-sali-1"><span>Pytanie do sali</span></a></h3>
+<p>Masz wybrać jedną liczbę, którą zobaczy kierownictwo: pokrycie linii, pokrycie gałęzi czy wynik testów mutacyjnych? Jakie zachowanie zespołu wywoła każda z nich?</p>
+<h2 id="proponowana-kolejnosc-pokazu" tabindex="-1"><a class="header-anchor" href="#proponowana-kolejnosc-pokazu"><span>Proponowana kolejność pokazu</span></a></h2>
+<ol>
+<li>s01 obiekty zastępcze (15 min): najpierw przewidywania sali, potem tabela wyników.</li>
+<li>s02 pokrycie kodu (12 min): po każdym kroku zapytaj, czy na tym można skończyć.</li>
+<li>m4/s00 test charakteryzujący (moduł 4): co zrobić, gdy testów nie ma wcale.</li>
+<li>m7/s01 szew dla zadania przypomnień (moduł 7): co zrobić, gdy testu nie da się napisać.</li>
+</ol>
+
+</main>
+</div>
+<script>if(matchMedia('(max-width:900px)').matches){var d=document.querySelector('.toc details');if(d)d.open=false}</script>
+</body>
+</html>

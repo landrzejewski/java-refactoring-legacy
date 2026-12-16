@@ -1,0 +1,4 @@
+# Te same zakończenia linii na każdym systemie: testy porównują teksty i czytają pliki źródłowe.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.pdf binary
