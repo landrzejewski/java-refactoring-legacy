@@ -1,0 +1,34 @@
+placeOrder C1 express -> ZAM-1
+placeOrder C2 -> ZAM-2
+placeOrder C3 -> ZAM-3
+placeOrder unknown -> ERR unknown customer C9
+pay ZAM-1 -> OK
+pay ZAM-1 again -> ERR cannot pay
+ship ZAM-2 unpaid -> ERR cannot ship
+pay ZAM-2 -> OK
+ship ZAM-1 (C1 zmienila telefon) -> OK
+ship ZAM-2 (C2 dodal telefon) -> OK
+pay ZAM-3 -> OK
+ship ZAM-3 (C3 bez telefonu) -> OK
+== HISTORY C1
+EMAIL anna@example.com: Zamowienie ZAM-1 przyjete, do zaplaty 129.99 zl
+EMAIL anna@example.com: Platnosc za ZAM-1 przyjeta: 129.99 zl
+SMS 600999888: Paczka ZAM-1 w drodze (KURIER-EXPRESS)
+== HISTORY C2
+EMAIL bartek@example.com: Zamowienie ZAM-2 przyjete, do zaplaty 45.00 zl
+EMAIL bartek@example.com: Platnosc za ZAM-2 przyjeta: 45.00 zl
+SMS 700200300: Paczka ZAM-2 w drodze (KURIER)
+== HISTORY C3
+EMAIL biuro@firma.example: Zamowienie ZAM-3 przyjete, do zaplaty 300.00 zl
+EMAIL biuro@firma.example: Platnosc za ZAM-3 przyjeta: 300.00 zl
+EMAIL biuro@firma.example: Paczka ZAM-3 w drodze (KURIER)
+== OUTBOX
+email anna@example.com | Zamowienie ZAM-1 przyjete, do zaplaty 129.99 zl
+email bartek@example.com | Zamowienie ZAM-2 przyjete, do zaplaty 45.00 zl
+email biuro@firma.example | Zamowienie ZAM-3 przyjete, do zaplaty 300.00 zl
+email anna@example.com | Platnosc za ZAM-1 przyjeta: 129.99 zl
+email bartek@example.com | Platnosc za ZAM-2 przyjeta: 45.00 zl
+sms 600999888 | Paczka ZAM-1 w drodze (KURIER-EXPRESS)
+sms 700200300 | Paczka ZAM-2 w drodze (KURIER)
+email biuro@firma.example | Platnosc za ZAM-3 przyjeta: 300.00 zl
+email biuro@firma.example | Paczka ZAM-3 w drodze (KURIER)

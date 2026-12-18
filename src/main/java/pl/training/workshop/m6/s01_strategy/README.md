@@ -1,61 +1,76 @@
-# Moduł 6, scena s01. Replace Conditional Logic with Strategy - programy zniżek
+# m6/s01 – Koszt dostawy: zastąpienie warunku wybierającego algorytm Strategią
 
-**Technika:** Replace Conditional Logic with Strategy (Extract Interface, Extract Method, Replace Conditional with Polymorphism, Extract Class, Change Signature) · **Slajd:** 6.1
-**Kod:** `start/TicketPricer.java`, `start/PriceBoard.java` · **Test:** `scripts/warsztat.sh test m6/s01` (albo ⌃R w IntelliJ na `S01EquivalenceTest`)
-**Przewodnik prowadzącego:** `src/main/resources/md/warsztat/przewodnik/06-refaktoryzacje-do-wzorcow-projektowych.md`, sekcja „Scena s01”
+**Slajdy:** 6.1 (Warunek wybierający algorytm · Wzorzec Strategia · Zastąpienie logiki warunkowej Strategią · Dane strategii, moment wyboru i koszty wzorca) oraz 6 („Przebieg refaktoryzacji do wzorca”)
+**Technika:** Replace Conditional Logic with Strategy (Kerievsky), Move Method (Fowler)
+**Kod:** `start/CheckoutService.java` · kontrakt (nie zmieniaj): `Checkout`, `Order`, konstruktor `CheckoutService()`
+**Test:** `scripts/warsztat.sh test m6/s01` (albo ⌃⇧R w IntelliJ na `StartTest`)
 
 ## Teoria
 
-Strategia (Strategy) zamyka każdy wariant jednego obliczenia w osobnym obiekcie o wspólnym interfejsie. Role są trzy: **kontekst** (Context) to klasa, która potrzebuje wyniku i trzyma referencję do strategii (tu `TicketPricer`), **strategia** to interfejs algorytmu (`DiscountPolicy`), a **strategie konkretne** to jego implementacje (`StandardDiscount`, `StudentWeekDiscount`, `PremiereDiscount`). Kontekst woła metodę interfejsu i nie wie, która implementacja ją wykona.
+Gdy metoda wybiera jeden z kilku sposobów obliczenia na podstawie wartości od klienta, Kerievsky mówi o złożoności warunkowej (Conditional Complexity). Każdy nowy wariant to edycja tej samej metody, a dane wariantów (progi, stawki) leżą w jednej klasie, choć każdy wariant używa tylko części z nich.
 
-Wzorzec pasuje, gdy wariant algorytmu wybiera klient albo konfiguracja, niezależnie od tego, czym jest obiekt. Program zniżek jest właśnie taki: kino ustawia go w konfiguracji, a bilet ani seans się od tego nie zmieniają. Gdyby zachowanie zależało od trwałego rodzaju obiektu, właściwy byłby polimorfizm (scena s02), a gdyby zmieniało się w czasie życia obiektu - Stan (scena s08).
+Strategia (Strategy) zamyka każdy wariant algorytmu w osobnym obiekcie o wspólnym interfejsie:
 
-Kerievsky nie każe przepisywać kodu na wzorzec w jednym ruchu. Najpierw powstaje najmniejszy element wzorca (interfejs), którego pierwsza implementacja woła stary kod. Potem warianty przechodzą do strategii po jednym, z testem po każdym przeniesieniu. Na końcu wybór wariantu trafia w jedno miejsce.
+- **Kontekst** (`CheckoutService`) potrzebuje wyniku i woła strategię przez interfejs;
+- **Strategia** (`ShippingPolicy`) to interfejs algorytmu;
+- **Strategie konkretne** (`ParcelLockerShipping`, lambdy kuriera i odbioru) to warianty.
 
-Cena: interfejs i kilka klas zamiast jednej metody. Przy dwóch stabilnych programach użytych w jednym miejscu czytelny `switch` jest tańszy. Strategia opłaca się, gdy programy przybywają, trzeba je testować osobno albo dostarczać z zewnątrz.
+Mechanika Kerievsky'ego: (1) przenieś metodę z warunkiem do klasy strategii, (2) ustal, jak strategia dostanie dane, (3) pozwól przekazać strategię z zewnątrz, (4) każda gałąź staje się strategią konkretną, (5) wybór strategii w jednym miejscu.
+
+Slajd o kosztach dodaje cztery uwagi. Dane jako parametry zachowują niezależność strategii od kontekstu. Strategie bez pól albo z polami niezmiennymi można współdzielić. **Wybór przeniesiony do konstruktora zmienia moment błędu i ustala wariant na całe życie obiektu.** Dla dwóch stabilnych wariantów czytelny `switch` jest tańszy niż wzorzec.
 
 ## Sytuacja
 
-`TicketPricer.price(base, ticketType, program)` w jednej metodzie sprawdza cenę i program, a potem łańcuchem `if` po napisie wybiera sposób liczenia zniżki:
+Start to dokładnie kod ze slajdu 6.1:
 
 ```java
-if (program.equals("PREMIERE")) {
-    discount = Money.ZERO;
-} else if (program.equals("STUDENT_WEEK") && ticketType.equals("S")) {
-    discount = base.percent(50);
-} else if (program.equals("STANDARD") || program.equals("STUDENT_WEEK")) {
-    int percent = switch (ticketType) { ... };
+public BigDecimal shippingCost(Order order, String method) {
+    if (method.equals("COURIER")) {
+        return COURIER_FEE;
+    } else if (method.equals("PARCEL_LOCKER")) {
+        return order.total().compareTo(FREE_LIMIT) >= 0 ? BigDecimal.ZERO : LOCKER_FEE;
+    } else if (method.equals("PICKUP")) {
+        return BigDecimal.ZERO;
+    }
+    throw new IllegalArgumentException("unknown method: " + method);
+}
 ```
 
-Programy przeplatają się: tydzień studenta ma własną gałąź tylko dla studenta, a pozostałe typy biletów „przeciekają” do gałęzi STANDARD przez `||`. Nowy program (np. „tani wtorek”) to kolejna gałąź w środku metody, obok walidacji. Jednego programu nie da się przetestować ani użyć osobno.
-
-Dwie rzeczy są obserwowalne i muszą przetrwać: ujemna cena zgłasza się przed nieznanym programem, a PREMIERE w ogóle nie sprawdza typu biletu (typ `X` przechodzi bez błędu).
+Biznes chce dodać dostawę kurierem wieczornym i paczkomat z innym progiem dla klientów firmowych. Dziś każdy taki wariant to kolejna gałąź i kolejne pola w kasie.
 
 ## Kroki
 
 Każdy krok to gotowy snapshot `stepN`. Różnicę pokazuje `scripts/warsztat.sh diff m6/s01 0 1` (0 = start).
 
-1. **Extract Interface i strategia przejściowa (`step1`).** Powstaje interfejs `DiscountPolicy` z metodą `discount(base, ticketType)`. Łańcuch `if` przechodzi bez zmian do prywatnej metody `legacyDiscount` (Extract Method), a `price` woła ją przez lambdę `DiscountPolicy policy = (b, type) -> legacyDiscount(b, type, program)`.
-   **Dlaczego:** kontrakt strategii istnieje i jest używany, a zachowanie jest identyczne. To mały, odwracalny commit. Strategia zwraca wysokość zniżki, a nie cenę, więc odejmowanie i walidacja zostają w kontekście.
-2. **Gałęzie do strategii konkretnych (`step2`).** Każda gałąź staje się klasą: `StandardDiscount` (switch po typie biletu), `PremiereDiscount` (zero, bez sprawdzania typu), `StudentWeekDiscount` (student 50%, reszta przez strategię `fallback`). Test po każdej klasie. `legacyDiscount` znika, a w `TicketPricer` zostaje `policyFor(program)` ze `switch` zwracającym strategię.
-   **Dlaczego:** to Replace Conditional with Polymorphism zastosowane do strategii. `switch` nie zniknął, tylko skurczył się do jednego miejsca wyboru bez arytmetyki. Strategia jest nadal wybierana po walidacji ceny, więc kolejność błędów jest ta sama.
-3. **Jedno miejsce wyboru i strategia w konstruktorze (`step3`).** `policyFor` przechodzi do nowej klasy `DiscountPrograms.forName` (Extract Class) razem ze sprawdzeniem `null`; strategie są tam współdzielonymi stałymi. `TicketPricer` dostaje strategię w konstruktorze, a `price` traci parametr `program` (Change Signature). `PriceBoard` składa kontekst: `new TicketPricer(DiscountPrograms.forName(...)).price(...)`.
-   **Dlaczego:** kontekst nie zna już nazw programów. Nowy program to nowa strategia (nawet lambda) i jeden wpis w `forName`. Ten krok **świadomie zmienia zachowanie**: wybór zapada przed sprawdzeniem ceny, więc nieznany program zgłasza się teraz przed ujemną ceną.
+0. **Najpierw testy charakteryzujące.** `CheckoutContractTest` opisuje każdą metodę, próg paczkomatu, wartości nieznane (`DRONE`, `courier`, `null`) i rodzaj błędu. To krok 1 slajdu „Przebieg refaktoryzacji do wzorca”: bez wartości nieznanych łatwo zgubić to, co warunek robi „przy okazji”.
+1. **Move Method do `ShippingCostCalculator` (`step1`).** Warunek przenosimy bez zmian. Dane dostaje jako parametry (`order`, `method`), a nie przez referencję do kasy.
+   **Dlaczego:** strategia nie zależy od interfejsu kontekstu i nie wymaga wystawiania danych kasy (slajd „Dane strategii…”). Ruch jest mechaniczny, więc testy muszą przejść bez zmian.
+2. **Interfejs `ShippingPolicy`, kalkulator jako pierwsza implementacja (`step2`).** Interfejs przyjmuje tylko zamówienie, więc metoda dostawy staje się polem rekordu `ShippingCostCalculator(method)`. Kasa wybiera strategię w jednej metodzie `policyFor(method)`, wołanej przy liczeniu kosztu.
+   **Dlaczego:** to najmniejszy element wzorca, którego implementacja wywołuje dotychczasowy kod (slajd 6, punkt 2). Kasa przestaje znać warunek.
+3. **Gałęzie jako strategie konkretne (`step3`).** Paczkomat dostaje rekord `ParcelLockerShipping(freeLimit, fee)` z własnymi danymi. Kurier i odbiór to lambdy. Warunek w kalkulatorze już tylko wybiera strategię. W praktyce przenosimy gałęzie po jednej i uruchamiamy testy po każdej.
+   **Dlaczego:** dane paczkomatu trafiają do jedynego wariantu, który ich używa. Interfejs z jedną metodą pozwala zapisać proste warianty lambdą.
+4. **Wybór w jednym miejscu: `ShippingPolicies.forMethod` (`step4`).** `switch` ze slajdu zastępuje kalkulator, który znika. Kasa woła `forMethod(method)` w `shippingCost`, czyli dalej przy liczeniu kosztu.
+   **Dlaczego:** nowa metoda dostawy to nowa strategia i jedna gałąź w `ShippingPolicies`. Strategie są bezstanowe albo niezmienne, więc `forMethod` zwraca współdzielone instancje.
+
+**Krok 3 mechaniki (strategia w konstruktorze kontekstu) świadomie pomijamy.** Metoda dostawy przychodzi z każdym zamówieniem, a jedna kasa obsługuje wszystkie metody. Wybór w konstruktorze zmieniłby moment błędu i ustalił wariant na całe życie kasy, a slajd mówi wprost: jeżeli któreś z tych następstw jest niepożądane, wybór pozostaje w metodzie. Konstruktor z wstrzykniętą strategią pasuje do kontekstu, który ma jeden wariant na całe życie, np. `Checkout(ShippingPolicy)` ze slajdu, tworzony osobno dla każdego koszyka.
 
 ## Na co uważać
 
-- Moment wyboru strategii jest częścią zachowania. Wybór w konstruktorze zmienia kolejność błędów i ustala strategię na cały czas życia kontekstu. Taka zmiana wymaga zgody, nie przychodzi „za darmo”.
-- `DiscountPrograms` to prosta fabryka strategii, a nie korzeń kompozycji. W aplikacji kod startowy wywołałby `forName` raz, z nazwą z konfiguracji. W scenie `PriceBoard` robi to przy każdym żądaniu, bo test podaje program w `PriceRequest`.
-- Strategie są współdzielone, bo nie mają pól. Strategia z polami zmienianymi podczas liczenia musiałaby powstawać osobno dla każdego użycia.
-- `BiFunction<Money, String, Money>` zamiast własnego interfejsu działa, ale gubi nazwę pojęcia i nazwy parametrów.
-- Interfejs strategii nie jest `sealed`: interfejs zapieczętowany nie może być funkcyjny, a punkt rozszerzeń ma być otwarty.
-- PREMIERE nie sprawdza typu biletu. „Poprawienie” tego przy okazji byłoby zmianą zachowania.
+- **Moment wyboru.** Gdyby kasa zapamiętała strategię przy pierwszym wywołaniu (albo dostała ją w konstruktorze), druga metoda dostawy liczyłaby się jak pierwsza. Test `sameCheckoutServesDifferentMethods` wykrywa taki ruch. `unknownMethodFailsWhenCostIsCalculated` sprawdza, że błąd dla `DRONE` pojawia się przy liczeniu kosztu i nie psuje kasy na kolejne wywołania.
+- **Granica progu.** Przepisanie `>= 0` na `> 0` przy przenoszeniu gałęzi do `ParcelLockerShipping` zmienia koszt zamówienia za dokładnie 200.00. Łapie to `parcelLockerIsFreeExactlyAtLimit`.
+- **Rodzaj błędu.** Start woła `method.equals(...)`, więc `null` daje `NullPointerException`. „Bezpieczniejsze” `"COURIER".equals(method)` zamienia go na `IllegalArgumentException`. To zmiana zachowania, którą wykrywa `missingMethodFailsWithNullPointerException`. `switch` na `String` zachowuje NPE.
+- **Wielkość liter i komunikat.** `equalsIgnoreCase`, `toUpperCase()` albo `Enum.valueOf` zmieniają wynik dla `courier` albo treść komunikatu. Łapie to `methodNameIsCaseSensitive`.
+- **Koszt wzorca.** Dla dwóch stabilnych metod dostawy `switch` byłby tańszy. Wzorzec ma sens, bo metod przybywa, a warianty mają własne dane.
 
 ## Testy
 
-- `S01EquivalenceTest` - tabela decyzji przez `PriceBoard.priceFor` dla `start` i trzech kroków: każdy program i typ biletu, nieznany typ, nieznany program, `null`, ujemna cena przy znanym programie, PREMIERE z typem `X`.
-- `S01SolutionTest` - strategie są współdzielone (`assertSame`), nowy program to lambda podana do `TicketPricer` bez zmiany kontekstu, a para testów `beforeStep3BaseIsValidatedBeforeTheProgram` i `choosingInConstructorMovesTheUnknownProgramErrorEarlier` dokumentuje zmianę kolejności błędów między krokiem 2 i 3.
+- `CheckoutContractTest` (abstrakcyjny) ma dwie grupy `@Nested`: znane metody (koszty, próg, suma, kilka metod w jednej kasie) i nieznane metody (`DRONE`, `courier`, `null`). Każda podklasa (`StartTest` … `Step4Test`) podaje tylko, jak utworzyć kasę.
+- `Step4Test` ma dodatkowy test struktury: nazwa `"PARCEL_LOCKER"` występuje tylko w `ShippingPolicies.java`, czyli wybór jest w jednym miejscu.
 
 ## Efekt
 
-`TicketPricer` zna tylko `DiscountPolicy` i wspólną walidację ceny. Nazwy programów zna jedno miejsce, `DiscountPrograms`. Każdy program to osobna, bezstanowa klasa, którą można przetestować samodzielnie, a nowy program nie wymaga zmiany kontekstu.
+Nowa metoda dostawy to nowa strategia i jedna gałąź w `ShippingPolicies`. Kasa się nie zmienia, a każdą strategię można przetestować osobno, bez przechodzenia przez warunki innych wariantów.
+
+## Pytanie kontrolne
+
+Kasa obsługuje wiele zamówień z różnymi metodami dostawy. Dlaczego nie przekazujemy jej strategii w konstruktorze, skoro mechanika Kerievsky'ego to zaleca? Co zmieniłoby się dla metody `DRONE`?

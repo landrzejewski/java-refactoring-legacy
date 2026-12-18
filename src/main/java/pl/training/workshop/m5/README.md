@@ -1,59 +1,22 @@
-# Moduł 5. Refaktoryzacje hierarchii klas - warsztat CineLegacy
+# Część 5. Refaktoryzacje hierarchii klas
 
-Szesnaście małych scen z systemu kina CineLegacy. Sceny s01-s08 pokazują ruchy z katalogu refaktoryzacji hierarchii (Pull Up, Push Down, Extract Superclass / Subclass / Interface, Collapse Hierarchy, kompozycja zamiast dziedziczenia). Sceny s09-s16 pokazują mechanizmy Javy, przez które te ruchy bywają niebezpieczne, nawet gdy kod się kompiluje.
+Sceny tej części przenoszą stan i zachowanie między klasami powiązanymi dziedziczeniem: w górę, w dół, do nowego poziomu albo z hierarchii do współpracownika. Najpierw pokazują mechanizmy języka, od których zależy poprawność tych zmian: podtypowanie, wiązanie dynamiczne i statyczne, przeciążenia i pola przesłaniające. Na końcu pokazują skutki zmian dla konstruktorów, klientów spoza repozytorium i zapisanych danych.
 
-## Teoria
+Zasada wspólna dla wszystkich scen: **testy kontraktowe wołają obiekty przez typ bazowy** (slajd „Podtyp behawioralny i zasada podstawienia Liskov”). Tylko wtedy ujawniają zły wybór przeciążenia, pole przesłaniające i podtyp, który odrzuca operacje typu bazowego. Hooki fabryk w `StartTest` … `StepKTest` różnią się tylko pakietem, więc `scripts/warsztat.sh next` i `jump` nie psują kompilacji testów. Jeśli konstruktor znika w którymś kroku, obiekty powstają przez stabilnego klienta (np. `ShippingDesk`, `NotificationCenter`).
 
-**Dziedziczenie to dwa mechanizmy naraz.** Słowo `extends` daje podklasie kod klasy bazowej (dziedziczenie implementacji) i jednocześnie robi z niej podtyp, który można przekazać wszędzie tam, gdzie oczekiwana jest klasa bazowa. Wspólny kod uzasadnia tylko pierwszy mechanizm, a do tego wystarczy współpracownik (pole innej klasy). Dziedziczenie ma sens dopiero wtedy, gdy klasy są wariantami jednego pojęcia i każda spełnia kontrakt bazy (zasada podstawienia Liskov). Override rzucający `UnsupportedOperationException` to najczęstszy sygnał, że ten warunek nie jest spełniony.
-
-**Ruchy w hierarchii mają kierunek.** Pull Up przenosi metodę lub pole na najniższy poziom, na którym jest prawdziwe dla wszystkich potomków. Push Down zawęża zbyt szeroki kontrakt bazy do gałęzi, która go naprawdę potrzebuje. Extract Superclass i Extract Subclass dodają poziom, Collapse Hierarchy go usuwa, a Extract Interface daje wspólny typ bez wspólnej implementacji. Kompozycja zastępuje relację "jest rodzajem" relacją "używa", gdy `extends` służyło tylko wygodzie.
-
-**Kto wybiera metodę i kiedy.** Override wybiera maszyna wirtualna w czasie działania, według klasy obiektu. Przeciążenie, pole o tej samej nazwie i metodę `static` wybiera kompilator, według typu deklarowanego, a decyzja zostaje zapisana w pliku `.class`. Dlatego po Extract Superclass ten sam tekst wywołania może wybrać inną metodę, a pole redeklarowane w podklasie daje dwa niezależne pola w jednym obiekcie. Konstruktor bazy wykonuje się przed polami podklasy, więc metoda nadpisywalna wywołana z konstruktora widzi obiekt zbudowany w połowie.
-
-**Hierarchia to także kontrakt z kodem, którego nie widzisz.** Zgodność ma kilka warstw: zachowanie, źródło, binaria, refleksja i adnotacje, zapisane dane. Pełny build sprawdza tylko źródło. Push Down i zmiana typu parametru łamią skompilowanych klientów, przeniesienie metody zmienia to, co widzi refleksja, a przeniesienie pola zmienia format danych serializacji Javy. `sealed` z wyczerpującym `switch` zamienia ciche błędy w błędy kompilacji, ale tylko w kodzie, który się przekompiluje.
-
-## Jak pracować ze sceną
-
-- `start/` to stan wyjściowy z problemem. Na nim pracujesz na żywo albo w zadaniu.
-- `step1/`, `step2/`, ... to kompletne snapshoty po każdym ruchu. Zajrzyj do nich po wykonaniu kroku.
-- Każda scena ma `README.md` z teorią, opisem sytuacji, krokami i pułapkami.
-- `SNNEquivalenceTest` sprawdza, że start i wszystkie kroki zachowują się tak samo tam, gdzie powinny. `SNNSolutionTest` pokazuje to, czego równoważność nie widzi: typ deklarujący metodę, klasę obiektu, zgodność binarną. Testy o nazwie `start...` dokumentują pułapkę w start i robią się czerwone, gdy ją naprawisz.
-
-```bash
-scripts/warsztat.sh list m5              # sceny i kroki modułu
-scripts/warsztat.sh test m5/s01          # testy jednej sceny (albo całego modułu: m5)
-scripts/warsztat.sh diff m5/s01 0 1      # co zmienia krok 1 względem start
-scripts/warsztat.sh next m5/s01          # wstawia następny krok do start
-scripts/warsztat.sh reset m5/s01         # przywraca start z repozytorium
-```
-
-## Spis
-
-| Scena | Temat | Techniki | Kroki | Test |
+| Scena | Punkt prezentacji | Technika | Problem w start | Ćwiczenie |
 | --- | --- | --- | --- | --- |
-| [s01_pullupmethod](s01_pullupmethod/README.md) | Trzy etykiety biletów, jedno zachowanie | Pull Up Method (najpierw ujednolicić ciała) | 3 | `S01EquivalenceTest`, `S01SolutionTest` |
-| [s02_pullupfield](s02_pullupfield/README.md) | Miejsce na sali trzymane trzy razy | Rename, Remove Setting Method, Pull Up Field | 3 | `S02EquivalenceTest`, `S02SolutionTest` |
-| [s03_pushdown](s03_pushdown/README.md) | Dopłata VIP obiecana wszystkim biletom | Push Down Method / Field, asymetria przesunięć | 3 | `S03EquivalenceTest`, `S03SolutionTest` |
-| [s04_extractsuperclass](s04_extractsuperclass/README.md) | Seans i wynajem sali bez wspólnego typu | Extract Superclass, Extract Method, Move Method | 3 | `S04EquivalenceTest`, `S04SolutionTest` |
-| [s05_extractsubclass](s05_extractsubclass/README.md) | Premiera ukryta we fladze | Replace Constructor with Factory Method, Extract Subclass, Push Down | 4 | `S05EquivalenceTest`, `S05SolutionTest` |
-| [s06_extractinterface](s06_extractinterface/README.md) | Koszyk z dwiema listami | Extract Interface, metoda `default` | 3 | `S06EquivalenceTest`, `S06SolutionTest` |
-| [s07_collapsehierarchy](s07_collapsehierarchy/README.md) | Sala IMAX, która niczego nie dodaje | Collapse Hierarchy, fabryka zamiast podklasy | 3 | `S07EquivalenceTest`, `S07SolutionTest` |
-| [s08_composition](s08_composition/README.md) | Licznik kliknięć na `LinkedHashSet` | Replace Inheritance with Delegation, Encapsulate Collection | 2 | `S08EquivalenceTest`, `S08SolutionTest` |
-| [s09_overloading](s09_overloading/README.md) | Student płaci pełną cenę | Replace Overloading with Overriding, `equals(Object)` z `@Override` | 2 | `S09EquivalenceTest`, `S09SolutionTest` |
-| [s10_fieldhiding](s10_fieldhiding/README.md) | Dwa pola `type` w jednym obiekcie | usunięcie ukrywania pola i metody `static` | 2 | `S10EquivalenceTest`, `S10SolutionTest` |
-| [s11_constructorcall](s11_constructorcall/README.md) | Etykieta VIP z `null` | prolog konstruktora (Java 25), Replace Field with Query | 2 | `S11EquivalenceTest`, `S11SolutionTest` |
-| [s12_bridgemethods](s12_bridgemethods/README.md) | Rejestr reguł widzi metodę, której nie ma w kodzie | Extract Interface z generykami, metody bridge, jawny kontrakt | 2 | `S12EquivalenceTest`, `S12SolutionTest` |
-| [s13_sealed](s13_sealed/README.md) | Nowy bilet bez zniżki i bez ostrzeżenia | `sealed`, wyczerpujący `switch` | 3 | `S13EquivalenceTest`, `S13SolutionTest` |
-| [s14_reuse](s14_reuse/README.md) | Konto firmowe, które nie jest kontem klienta | Extract Class, Replace Inheritance with Delegation, Extract Interface | 2 | `S14EquivalenceTest`, `S14SolutionTest` |
-| [s15_compatibility](s15_compatibility/README.md) | Biblioteka kasowa i skompilowane wtyczki | Pull Up a refleksja, Generalize Parameter Type, przeciążenie zgodności | 4 | `S15EquivalenceTest`, `S15SolutionTest` |
-| [s16_serializationproxy](s16_serializationproxy/README.md) | Stare dane bez tytułu i miejsca | Pull Up Field a serializacja, Serialization Proxy, Extract Interface dla proxy | 3 | `S16EquivalenceTest`, `S16SolutionTest` |
+| [s00a_subtyping](s00a_subtyping/README.md) | 5 – Dziedziczenie implementacji i podtypowanie; Podtyp behawioralny i zasada Liskov | wspólny współpracownik zamiast klasy bazowej, test kontraktowy dla każdego podtypu | `ArchivedInvoice extends Invoice` tylko dla `total()`; odrzuca `correct`/`markSent` wyjątkiem, klienci filtrują `instanceof` | [ex00a_archived_order](../../exercises/m5/ex00a_archived_order/README.md) |
+| [s00b_dispatch_overloading](s00b_dispatch_overloading/README.md) | 5 – Wiązanie dynamiczne i statyczne; Przeciążanie metod a zmiana hierarchii | `@Override` jako kontrola kompilatora, przeciążenia zastąpione metodą nadpisywaną `payment.fee()`, dopiero potem scalenie list | `fee(Payment)`/`fee(CardPayment)`/`fee(BlikPayment)` działają tylko dzięki osobnym listom i rzutowaniu; `feeDescripton()` z literówką po cichu niczego nie nadpisuje | [ex00b_notification_overloads](../../exercises/m5/ex00b_notification_overloads/README.md) |
+| [s01_pull_up](s01_pull_up/README.md) | 5.1 | Pull Up Field, Pull Up Method, Pull Up Constructor Body | trzy płatności z własnym `amount`, `total()` i `describe()` zapisanym na różne sposoby, powtórzone `createdAt = clock.instant()`; `reference` o różnym znaczeniu; statyczne liczniki numeracji | [ex01_shipment_pull_up](../../exercises/m5/ex01_shipment_pull_up/README.md) |
+| [s02_push_down](s02_push_down/README.md) | 5.2 | Push Down Method, Push Down Field (odrzucony spadek) | `Product` obiecuje gwarancję i datę przydatności każdemu produktowi; `GiftCardProduct` rzuca `UnsupportedOperationException`, `expiryDate` jest `null` poza żywnością, importer sprawdza `instanceof` | [ex02_company_tax_id](../../exercises/m5/ex02_company_tax_id/README.md) |
+| [s03_extract_superclass](s03_extract_superclass/README.md) | 5.3 | Extract Superclass, Pull Up, metoda szablonowa, `signedNet()` zamiast przeciążeń | `Invoice` i `CreditNote` z tymi samymi polami i metodami bez wspólnego typu; `VatRegister` z przeciążeniami `add(Invoice)`/`add(CreditNote)` i dwiema listami | [ex03_customer_request](../../exercises/m5/ex03_customer_request/README.md) |
+| [s04_extract_subclass](s04_extract_subclass/README.md) | 5.4 | Replace Constructor with Factory Function, Extract Subclass (Replace Type Code with Subclasses), Push Down | `new Shipment(address, weight, true, 3)`: znacznik `carryIn` i `floor == null` dla zwykłych przesyłek; `CourierDispatcher` pyta `isCarryIn()` | [ex04_business_customer](../../exercises/m5/ex04_business_customer/README.md) |
+| [s05_extract_interface](s05_extract_interface/README.md) | 5.5 | Extract Interface (interfejs roli `Billable`), stare przeciążenia `@Deprecated` delegujące, `default grossAmount()`, test kontraktowy interfejsu | `Invoice.addItem(Product)`/`addItem(DeliveryCharge)` ze skopiowaną budową pozycji; faktura zależy od dużej klasy `Product` | [ex05_stock_availability](../../exercises/m5/ex05_stock_availability/README.md) |
+| [s06_collapse_hierarchy](s06_collapse_hierarchy/README.md) | 5.6; 5 – Użycia hierarchii poza deklaracjami klas; Hierarchia klas w zapisanych danych | Collapse Hierarchy, Replace Constructor with Factory Function | puste `EmailNotification`/`SmsNotification` są znacznikami: `instanceof` w routerze, nazwa klasy jako klucz szablonu i wartość kolumny `type` w zapisanych wierszach | [ex06_premium_customer](../../exercises/m5/ex06_premium_customer/README.md) |
+| [s07_composition](s07_composition/README.md) | 5.7 | Replace Superclass with Delegate (kompozycja zamiast dziedziczenia), `final` | `ViewedProductsTracker extends HashSet` liczy dobrze tylko dlatego, że `HashSet.addAll` woła `add`; klient dostaje sam tracker jako `Set` | [ex07_price_history](../../exercises/m5/ex07_price_history/README.md) |
+| [s08_constructor_call](s08_constructor_call/README.md) | 5 – Wywołania metod nadpisywanych w konstruktorze | Extract Superclass i Pull Up bez wywołań metod nadpisywanych w konstruktorze (pomocnik statyczny, liczenie przy użyciu) | dwa e-maile z duplikatem tematu i treści; naiwne przeniesienie w górę daje „Zamówienie null wysłane” | [ex08_report_title](../../exercises/m5/ex08_report_title/README.md) |
+| [s09_sealed](s09_sealed/README.md) | 5 – Hierarchie zamknięte (sealed) | rekordy, `sealed … permits`, wyczerpujący `switch` bez `default` | otwarty `PaymentMethod`; łańcuchy `instanceof` kończą się `IllegalArgumentException`, a `default` po cichu obsłuży nową metodę płatności | [ex09_delivery_option](../../exercises/m5/ex09_delivery_option/README.md) |
+| [s10_compatibility_bridge](s10_compatibility_bridge/README.md) | 5 – Zgodność zmian hierarchii z istniejącymi klientami; Metody pomostowe i refleksja | jawny kontrakt `supportedType()` zamiast refleksji, interfejs generyczny, stare wejście delegujące | `DiscountRuleRegistry` ustala typ zamówienia reguły przez `getDeclaredMethods()`; po wprowadzeniu `DiscountRule<T>` zobaczyłby metodę pomostową `apply(Order)` | [ex10_shipping_rule](../../exercises/m5/ex10_shipping_rule/README.md) |
 
-## Sugerowana kolejność
-
-1. Ruchy podstawowe: s01, s02, s03. Uczą, że Pull Up i Push Down wymagają przygotowania (ujednolicenie ciał, nazw, cyklu życia, klientów).
-2. Nowe poziomy i ich usuwanie: s04, s05, s06, s07.
-3. Kompozycja i substytucja: s08, s14.
-4. Pułapki języka: s09, s10, s11, s12, s13. Każda pokazuje, że kompilujący się kod po zmianie hierarchii może działać inaczej.
-5. Zgodność z kodem i danymi poza repozytorium: s15, s16.
-
-Jeśli brakuje czasu, s02, s07 i s10 dobrze sprawdzają się jako praca własna. Treść zadań: `src/main/resources/md/warsztat/zadania/05-refaktoryzacje-hierarchii-klas.md`.
+Zadania dla uczestników, quiz „objaw → technika” i pytania kontrolne: `src/main/resources/zadania/05-refaktoryzacje-hierarchii-klas.md`.

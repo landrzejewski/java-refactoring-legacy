@@ -1,0 +1,120 @@
+commit 5cc1222
+
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+
+commit f30b4d5
+
+src/main/java/pl/shop/newsletter/NewsletterTemplate.java
+
+commit 63c4908
+
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+
+commit 84d4f18
+
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+src/main/java/pl/shop/newsletter/NewsletterTemplate.java
+
+commit a4ad0a5
+
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+
+commit 78e8d24
+
+src/main/java/pl/shop/newsletter/NewsletterTemplate.java
+
+commit 3583f8d
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+
+commit cb82705
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit 4ff450f
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+src/main/java/pl/shop/newsletter/NewsletterTemplate.java
+
+commit 9a0b60a
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit 99269d2
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+
+commit 40f6cd1
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/newsletter/NewsletterTemplate.java
+
+commit 0c34451
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+
+commit b6116ed
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit e27b363
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+src/main/java/pl/shop/newsletter/NewsletterTemplate.java
+
+commit f456d58
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit 08986cb
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+
+commit d79f02d
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/newsletter/NewsletterTemplate.java
+
+commit ad35150
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+
+commit 059c04c
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit 3d34f66
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+src/main/java/pl/shop/newsletter/NewsletterTemplate.java
+
+commit 1f2e646
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit 359b47d
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+
+commit 3d021dd
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/newsletter/NewsletterTemplate.java
+
+commit 171ae2c
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/backoffice/ShopBackOffice.java
+
+commit dbeb4c0
+
+src/main/java/pl/shop/pricing/PriceList.java

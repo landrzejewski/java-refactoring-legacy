@@ -1,0 +1,3 @@
+# Stan bazowy bramki jakości (slajd 8.5, „zapadka”). Znane naruszenia z dnia włączenia bramki.
+# Format: plik reguła treść-linii (bez numeru linii, żeby przesunięcia kodu nie unieważniały listy).
+# Lista może tylko maleć: naprawione naruszenie usuwa się z listy w tym samym commicie.

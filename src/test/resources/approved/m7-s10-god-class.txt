@@ -1,0 +1,76 @@
+placeOrder C1 book x1 -> ZAM-1
+placeOrder C2 phone x1 express -> ZAM-2
+placeOrder C3 cable x11 -> ZAM-3
+placeOrder C1 cable x10 + mug x1 gift -> ZAM-4
+placeOrder unknown customer -> ERR unknown customer C9
+placeOrder out of stock -> ERR out of stock PHONE-1
+placeOrder empty -> ERR empty order
+pay ZAM-1 -> OK
+pay ZAM-2 -> OK
+pay ZAM-3 declined -> ERR payment declined
+pay ZAM-2 again -> ERR order not new
+pay ZAM-4 -> OK
+ship ZAM-1 -> OK
+ship ZAM-2 -> OK
+ship ZAM-3 unpaid -> ERR cannot ship
+cancel ZAM-3 -> OK
+cancel ZAM-4 paid -> OK
+cancel ZAM-1 shipped -> ERR cannot cancel
+return ZAM-2 day 3 -> 1299.99
+return ZAM-1 day 20 -> 34.5
+return ZAM-1 day 31 -> 0.0
+invoice ZAM-1 -> FV/2026/0001
+invoice ZAM-2 -> FV/2026/0002
+invoice ZAM-3 cancelled -> ERR cannot invoice
+points C1 -> 28
+points C2 -> 0
+== MAIL
+to=anna@example.com | Zamowienie ZAM-1 | Dziekujemy Anna, do zaplaty 103.99 zl
+to=bartek@example.com | Zamowienie ZAM-2 | Dziekujemy Bartek, do zaplaty 1128.51 zl
+to=biuro@firma.example | Zamowienie ZAM-3 | Dziekujemy Firma Sp. z o.o., do zaplaty 207.95 zl
+to=magazyn@shop.example | Niski stan | MUG-1 zostało 2
+to=anna@example.com | Zamowienie ZAM-4 | Dziekujemy Anna, do zaplaty 217.33 zl
+to=anna@example.com | Platnosc ZAM-1 | Otrzymalismy 103.99 zl, punkty: 10
+to=bartek@example.com | Platnosc ZAM-2 | Otrzymalismy 1128.51 zl, punkty: 224
+to=anna@example.com | Platnosc ZAM-4 | Otrzymalismy 217.33 zl, punkty: 21
+to=sms:600100200 | Wysylka | Paczka ZAM-1 w drodze (KURIER)
+to=bartek@example.com | Wysylka ZAM-2 | Paczka w drodze (KURIER-EXPRESS)
+== GATEWAY
+CHARGE 4111111111111111 103.99
+CHARGE 4222222222222222 1128.51
+DECLINED 4000000000000000 207.95
+CHARGE 4111111111111111 217.33
+REFUND 4111111111111111 217.33
+REFUND 4222222222222222 1299.99
+REFUND 4111111111111111 34.5
+== AUDIT
+order ZAM-1 103.99
+order ZAM-2 1128.51
+order ZAM-3 207.95
+order ZAM-4 217.33
+paid ZAM-1
+paid ZAM-2
+paid ZAM-4
+shipped ZAM-1 KURIER
+shipped ZAM-2 KURIER-EXPRESS
+cancelled ZAM-3
+cancelled ZAM-4
+return ZAM-2 PHONE-1 1299.99
+return ZAM-1 BOOK-1 34.5
+return ZAM-1 BOOK-1 0.0
+== PRODUCTS
+[BOOK-1, Refaktoryzacja, 89.0, 2, 20]
+[PHONE-1, Telefon, 1299.99, 1, 4]
+[CABLE-1, Kabel USB, 19.9, 0, 50]
+[MUG-1, Kubek, 24.5, 0, 3]
+== INVOICES
+[FV/2026/0001, ZAM-1, 89.0, 4.45, 93.45]
+[FV/2026/0002, ZAM-2, 1299.99, 299.0, 1598.99]
+== REPORT
+RAPORT 2026-03-14
+ZAM-1;C1;WYSLANE;103.99
+ZAM-2;C2;WYSLANE;1128.51
+ZAM-3;C3;ANULOWANE;207.95
+ZAM-4;C1;ANULOWANE;217.33
+zamowien: 4, oplacone: 1232.50
+niski stan: 

@@ -1,74 +1,29 @@
-# Moduł 9. Od monolitu spaghetti do modularnego monolitu - warsztat CineLegacy
+# Część 9. Od monolitu spaghetti do modułów
 
-Sześć scen pokazuje, jak podzielić istniejący system na moduły bez przepisywania go i bez rozbijania na mikroserwisy. Pracujemy w jednej aplikacji z jedną bazą danych. Pierwsze pięć scen ćwiczy po jednej decyzji: podział pakietów, własność tabel, granice modeli, granicę transakcji i komunikację przez zdarzenia. Szósta składa je w kampanię na całym CineLegacy, chronioną tym samym golden masterem co stary system.
+Sceny tej części przenoszą pytanie o granice z metod i klas (część 7) na cały system sklepu: gdzie leży reguła, kto jest właścicielem danych, jak moduły rozmawiają ze sobą i co pilnuje granic. Każda scena zaczyna od jednej postaci sprzężenia ze slajdów: przez kod, przez wspólną bazę, przez model albo czasowego. Kończy na granicy, którą sprawdza test: zapadka listy dozwolonych zależności, macierz dostępu do tabel, kontrakt zachowania albo golden master. Scena s09 łączy wszystko w jeden wycinek pionowy na kopii ShopLegacy, a ćwiczenie końcowe sprawdza, czy uczestnik poprowadzi taką pracę sam, bez gotowych kroków.
 
-## Teoria
+Moduły w wariantach to podkatalogi wariantu (`step2/orders`, `step2/loyalty`). Testy architektury czytają je przez `SourceDependencies.ofPackage(...)`. To narzędzie widzi tylko sprzężenie przez kod. Dlatego sceny o bazie danych mają własne macierze dostępu do tabel, a scena s00 pokazuje, czego analiza importów nie widzi.
 
-**Granice na kilku poziomach (slajd 9.1).** Metoda, klasa, moduł, kontekst i usługa to granice odpowiedzialności na różnych poziomach. Na każdym odpowiadają na to samo pytanie: co zmienia się razem, a co niezależnie. Koszt błędnej granicy rośnie z poziomem: granicę pakietu przesuwa się w IDE w godzinę, granicę mikroserwisu miesiącami. Dlatego granice sprawdza się najpierw w jednym wdrożeniu.
-
-**Moduł według biznesu (slajd 9.3).** Pakiety według warstw technicznych (`model`, `repository`, `service`) pokazują technikę, a nie to, co system robi. Pakiety według obszarów biznesu (`repertoire`, `sales`, `loyalty`) trzymają razem model, reguły i dane jednego obszaru, pozwalają ukryć wnętrze i pokazują zależności w importach. API modułu mówi, co zrobić (`loyalty.award`), a nie jak zapisać (`loyalty.save`).
-
-**Własność danych (slajd 9.6).** Moduły bez wspólnych importów mogą być sprzężone przez wspólne tabele. Właściciel tabeli to jedyny moduł, który ją zmienia i zna jej kolumny. Inni proszą go o operację albo czytają to, co opublikował. Kolejność: zapis, odczyt, uprawnienia w bazie.
-
-**Kontekst ograniczony (slajd 9.5).** To samo słowo znaczy co innego w różnych działach. Każdy kontekst ma własny model, a na granicy dane się tłumaczy: dostawca publikuje stabilny kontrakt (język opublikowany), a odbiorca zamienia go na swój model w jednym miejscu (warstwa antykorupcyjna).
-
-**Agregat (slajdy 9.2, 9.7).** Grupa danych, która musi być spójna natychmiast, z jednym obiektem wejściowym, który pilnuje reguł. Jedna transakcja zmienia jeden agregat, inne agregaty wskazuje się identyfikatorem, a równoczesne zmiany wykrywa optymistyczna blokada.
-
-**Zdarzenia (slajd 9.8).** Zdarzenie domenowe odwraca zależność: nadawca ogłasza fakt i nie zna odbiorców. Skrzynka nadawcza zapisuje zdarzenie w tej samej transakcji co zmianę stanu, a idempotentny odbiorca znosi powtórzenia przy dostarczaniu co najmniej raz.
-
-**Kolejność podziału (slajd 9.9).** Pakiety, dane, komunikacja, ochrona granic. Po każdym etapie system działa, a testy charakteryzujące dają ten sam wynik co stary system.
-
-## Jak pracować ze sceną
-
-- `start/` to stan wyjściowy z problemem. Tu pracujesz, gdy robisz zadanie z `src/main/resources/md/warsztat/zadania/09-od-monolitu-do-modulow.md`.
-- `step1/`, `step2/`, ... to kompletne snapshoty po każdym ruchu. Pliki na poziomie sceny (np. `CinemaApi`, `Database`, `Faults`) są wspólne dla wszystkich wariantów.
-- Każda scena ma test równoważności (klient widzi to samo w każdym wariancie) i test architektury (kto od kogo zależy, kto zna którą tabelę). Testy opisujące stan `start` są pomijane, gdy w `start` leży już późniejszy krok.
-- Polecenia (Windows: `scripts\warsztat.cmd` z tymi samymi argumentami):
-
-```bash
-scripts/warsztat.sh list m9              # sceny modułu i ich kroki
-scripts/warsztat.sh test m9/s01          # testy jednej sceny
-scripts/warsztat.sh diff m9/s02 0 1      # co zmienia krok 1 względem start
-scripts/warsztat.sh next m9/s01          # następny krok do start + podsumowanie zmian
-scripts/warsztat.sh reset m9/s01         # przywraca start z repozytorium
-```
-
-## Narzędzie `tools/ModuleMap`
-
-`tools` nie jest sceną. To pomocnicze narzędzie testów architektury: około stu linii bez żadnej biblioteki, które z plików źródłowych jednego wariantu sceny buduje mapę modułów.
-
-- **Moduł** to bezpośredni podkatalog wariantu, np. `step2/sales`. Pliki leżące w samym wariancie (`CinemaApp`, `CinemaManager`, `LegacyDb`) nie należą do żadnego modułu.
-- **Zależność** to import typu z innego modułu tego samego wariantu. Import z gwiazdką też się liczy.
-- **Tabela** to wywołanie `table("nazwa")` (scena s02) albo pole wspólnej bazy `LegacyDb.NAZWA` (scena s06).
-
-Użycie w teście:
-
-```java
-var map = new ModuleMap(Path.of("src/main/java/pl/training/workshop/m9/s06_modularmonolith/step1"));
-map.dependencies();   // np. "notifications -> sales", "sales -> notifications", ...
-map.foreignTypes();   // np. "notifications uses sales.Formats", "sales uses notifications.NotificationService", ...
-map.cycles();         // ["notifications <-> sales"], wykrywa też cykle przez kilka modułów
-map.tables();         // ["loyalty: LOYALTY", "repertoire: SCREENINGS", "reporting: SCREENINGS", "sales: BOOKINGS, LOYALTY, SCREENINGS"]
-```
-
-Test architektury porównuje te listy z listą zapisaną w kodzie testu. Nowa zależność między modułami czerwieni test, więc wymaga świadomej zmiany widocznej w przeglądzie kodu. Narzędzie ma własny test `ModuleMapTest` na stałej próbce kodu.
-
-Ograniczenia: narzędzie czyta tekst, a nie skompilowany kod. Nie widzi nazw kwalifikowanych użytych bez importu, a tekst w komentarzu traktuje jak kod. Wystarcza do pokazania zasady na warsztacie. W projekcie produkcyjnym użyj ArchUnit, Spring Modulith, osobnych modułów Maven lub Gradle albo JPMS.
-
-## Spis
-
-| Scena | Temat | Techniki | Kroki | Test |
+| Scena | Punkt | Technika | Problem w start | Ćwiczenie |
 | --- | --- | --- | --- | --- |
-| [s01_packagebymodule](s01_packagebymodule/README.md) | Pakiety według modułów zamiast warstw technicznych | Move Class, API modułu, ukrycie wnętrza | 3 | `S01EquivalenceTest`, `S01ArchitectureTest` |
-| [s02_tableownership](s02_tableownership/README.md) | Jedna baza danych, jeden właściciel tabeli | Move Method, opublikowany odczyt, schemat na moduł | 3 | `S02EquivalenceTest`, `S02TableOwnershipTest` |
-| [s03_boundedcontexts](s03_boundedcontexts/README.md) | Konteksty ograniczone - trzy znaczenia słowa „seans” | Extract Class, język opublikowany, warstwa antykorupcyjna | 3 | `S03EquivalenceTest`, `S03ContextMapTest` |
-| [s04_aggregate](s04_aggregate/README.md) | Agregat i granica transakcji - miejsce sprzedane raz | Encapsulate Collection, referencja przez identyfikator, optymistyczna blokada | 3 | `S04EquivalenceTest`, `S04ConcurrencyTest` |
-| [s05_domainevents](s05_domainevents/README.md) | Zdarzenia domenowe i skrzynka nadawcza | zdarzenie domenowe, skrzynka nadawcza, idempotentny odbiorca | 3 | `S05EquivalenceTest`, `S05DependencyTest`, `S05FailureTest` |
-| [s06_modularmonolith](s06_modularmonolith/README.md) | Kampania: CineLegacy jako modularny monolit | pakiety, właściciele danych, zdarzenia, test architektury | 4 | `S06GoldenMasterTest`, `S06ArchitectureTest` |
+| [s00_hidden_coupling](s00_hidden_coupling/README.md) | 9 (bez numeru) | graf importów, macierz dostępu do tabel (moduł × tabela × odczyt/zapis), lista sprzężeń jako żywa dokumentacja | graf importów jest skromny, a mimo to płatności zapisują `orders.status = "P"`, raport zna kolumny i kody statusów, wspólny `Product` łączy trzy działy, a wyjątek lojalności przerywa płatność po obciążeniu karty | [ex00 – wysyłka i powiadomienia](../../exercises/m9/ex00_coupling_map/README.md) |
+| [s01_boundaries](s01_boundaries/README.md) | 9.1 | Extract Method, Move Method do właściciela danych (`loyalty.PointsPolicy`), wejście `LoyaltyProgram.awardFor` | `OrderService.markPaid` sam liczy `total / 10` i zapisuje punkty wprost w `PointsLedger` | [ex01 – próg darmowej dostawy](../../exercises/m9/ex01_free_shipping_boundary/README.md) |
+| [s02_anemic_model](s02_anemic_model/README.md) | 9.2 | CQS (`validateAndSave`), Move Method do `Order.addLine`, operacje dziedzinowe zamiast `setStatus`, Encapsulate Collection | anemiczny `Order`: reguły w trzech wersjach (koszyk, panel admina, import), `getLines().add` omija reguły | [ex02 – koszyk z limitem sztuk](../../exercises/m9/ex02_anemic_cart/README.md) |
+| [s03_packages_to_modules](s03_packages_to_modules/README.md) | 9.3 | Move Class do pakietów obszarów, jedno wejście modułu z modelem opublikowanym (`StockLevel`), ukrycie wnętrza, lista dozwolonych typów z zapadką | pakiety `controller/service/repository/model`; `OrderService` sam zmniejsza stan przez `StockRepository` i nalicza punkty przez `LoyaltyPointsRepository` | [ex03 – moduł cen](../../exercises/m9/ex03_pricing_module/README.md) |
+| [s04_layers](s04_layers/README.md) | 9.4 | reguły do dziedziny, przypadek użycia w warstwie aplikacji, interfejs repozytorium w dziedzinie, drugi kanał (CSV) bez powielania reguł | `OrderController.handle(Map)` parsuje, waliduje i liczy rabat, a encja `Order` zapisuje się sama przez `SqlOrderDao` | [ex04 – warstwy modułu zwrotów](../../exercises/m9/ex04_returns_layers/README.md) |
+| [s05_bounded_context](s05_bounded_context/README.md) | 9.5 | kontekst ograniczony, warstwa antykorupcyjna (`CatalogTranslator`), Remove Duplication, małe wspólne jądro (`Money`) | wspólny `Product` z polami katalogu, magazynu i księgowości; trzy usługi księgowe zamieniają kategorię na stawkę VAT, każda inaczej | [ex05 – kody przewoźnika](../../exercises/m9/ex05_carrier_acl/README.md) |
+| [s06_table_ownership](s06_table_ownership/README.md) | 9.6 | właściciel tabeli, odczyt przez model opublikowany, schemat na moduł (`AccessDenied`) | baza integracyjna: zamówienia piszą `loyalty_points`, lojalność ustawia `orders.status = "L"`, raport zna kolumny i kody i łączy tabele | [ex06 – tabela stanów magazynowych](../../exercises/m9/ex06_stock_ownership/README.md) |
+| [s07_aggregate](s07_aggregate/README.md) | 9.7 | korzeń agregatu jako jedyne wejście, odwołanie przez identyfikator, osobny agregat magazynu, blokada optymistyczna z ograniczonym ponowieniem | trzy niezmienniki zamówienia B2B sprawdzane różnie w `CheckoutService`, `ImportService` i `AdminPanel`; `OrderLine` trzyma `Product`; zapis bez wersji gubi równoczesne zmiany | [ex07 – konto lojalnościowe](../../exercises/m9/ex07_loyalty_account/README.md) |
+| [s08_domain_events](s08_domain_events/README.md) | 9.8 | zdarzenia dziedzinowe, skrzynka nadawcza z przekaźnikiem, idempotentny odbiorca ze skrzynką odbiorczą, kolejność per zamówienie | `PaymentService.pay()` synchronicznie woła lojalność, wysyłkę i powiadomienia; lojalność wraca do `orders.find` (cykl); awaria lojalności zostawia kartę obciążoną, a zamówienie nieopłacone | [ex08 – zdarzenia wysyłki](../../exercises/m9/ex08_shipment_events/README.md) |
+| [s09_modular_monolith](s09_modular_monolith/README.md) | 9.9 | wycinek pionowy w etapach: pakiety (fasada delegująca), dane (właściciel tabeli), komunikacja (zdarzenia), ochrona granic (zapadka) | ShopLegacy rozbity na klasy w jednym pakiecie; punkty w kolumnie tabeli klientów, `LoyaltyService` czyta zamówienia, a zamówienia i zwroty wołają go wprost | [ex09 – moduł powiadomień](../../exercises/m9/ex09_notifications_module/README.md) |
+| [s10_microservice_readiness](s10_microservice_readiness/README.md) | 9.10 | gałąź w kodzie za portem, limit czasu i ograniczone ponowienie z kluczem idempotentności, weryfikacja w cieniu, trasa dusiciela | lojalność działa w procesie za `LoyaltyPort`; ta sama linia `loyalty.award(...)` po wydzieleniu będzie wywołaniem sieciowym, na które kod nie jest gotowy | [ex10 – decyzja o usłudze](../../exercises/m9/ex10_service_decision/README.md) |
 
-## Sugerowana kolejność
+**Ćwiczenie końcowe (część 10):** [zwroty i refundacje](../../exercises/finale_returns/README.md). To nieznany obszar bez rozwiązania wzorcowego. Łączy ukrytą zależność (7.1), strzałkę walidacji (7.7), zduplikowane zaokrąglenie zwrotu (7.4), zapis do cudzej tabeli (9.6) i synchroniczne powiadomienie (9.8). Dostarczone testy: golden master, zapadka granic, idempotentny odbiorca (`@Disabled` do etapu zdarzeń) i żywa dokumentacja elementów przejściowych.
 
-- **Ścieżka krótka (~70 min):** s01, s02, s06. Pokazuje podział monolitu od początku do końca.
-- **Ścieżka pełna (~2 h 10 min):** s01, s02, s03, s04, s05, s06.
+Zadania dla uczestników: [09-od-monolitu-do-modulow.md](../../../../../resources/zadania/09-od-monolitu-do-modulow.md).
 
-Przed modułem warto znać m7/s13 (podział God Class): `s06/start` to dokładnie jej ostatni krok. Z modułu 8 przydaje się Strangler Fig (m8/s02): s06 korzysta z tej samej idei fasady, która utrzymuje stare API, gdy kod pod spodem się przenosi.
+## Uwagi dla prowadzącego
+
+- **Zapadki po `scripts/warsztat.sh next`.** Gdy krok trafia do `start`, testy struktury w `StartTest` przestają pasować. Chodzi o stan bazowy zapadki i oczekiwane zależności lub cykle w s01, s03, s05, s06, s09 i s10. Zapadka zgłasza wtedy „naprawione – usuń ze stanu bazowego”. Tak ma być: można to pokazać jako „mapa musi nadążać za kodem” albo uruchamiać w pokazie `StepKTest`. Testy zachowania i golden master przechodzą dalej.
+- **Świadome zmiany zachowania.** W s02 (panel i import podlegają regułom, kolekcja tylko do odczytu), s07 (import i panel pilnują niezmienników, konflikt wersji zamiast lost update), s08 (zamówienie opłacone mimo awarii lojalności) i w ćwiczeniach ex02, ex07, ex08 i ex10 zmiana zachowania jest obsłużona hookiem w klasie kontraktu. W s04 nowy kanał CSV (krok 4) ma testy tylko w `Step4Test`. W ćwiczeniach uczestnik przestawia hook w `StartTest`, gdy wprowadza zmianę. README każdego z nich mówi to wprost.
+- **Testy pomijane.** W s00 i ex00 testy dokumentacji są pomijane przez `assumeTrue`, dopóki krok albo uczestnik nie doda mapy sprzężeń. W s10 testy zdalnego klienta są pomijane w wariantach, w których tego klienta jeszcze nie ma. JUnit pokazuje je jako „skipped” z powodem.

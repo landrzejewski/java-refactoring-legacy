@@ -40,3 +40,6 @@ build/
 ### Node (generator HTML warsztatu) ###
 node_modules/
 .warsztat-state
+
+### Approvals: wynik do przeczytania przed zatwierdzeniem ###
+*.received

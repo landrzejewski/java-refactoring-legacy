@@ -1,0 +1,93 @@
+commit 472b07b
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit 91032ad
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/orders/OrderService.java
+
+commit b3f0c7f
+
+src/main/java/pl/shop/cart/CartBanner.java
+src/main/java/pl/shop/checkout/CheckoutShipping.java
+
+commit 9e6a55b
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit 0716d97
+
+src/main/java/pl/shop/invoices/InvoiceIssuer.java
+
+commit 1574bdd
+
+src/main/java/pl/shop/orders/OrderService.java
+
+commit f1abd67
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit fa35e19
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/orders/OrderService.java
+
+commit bd307a3
+
+src/main/java/pl/shop/cart/CartBanner.java
+src/main/java/pl/shop/checkout/CheckoutShipping.java
+
+commit 7b52009
+
+src/main/java/pl/shop/orders/OrderService.java
+src/main/java/pl/shop/invoices/InvoiceIssuer.java
+
+commit 17ba079
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit b1d5781
+
+src/main/java/pl/shop/orders/OrderService.java
+
+commit 0ade7c2
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit fe5dbbc
+
+src/main/java/pl/shop/cart/CartBanner.java
+src/main/java/pl/shop/checkout/CheckoutShipping.java
+
+commit 902ba3c
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/orders/OrderService.java
+
+commit c1dfd96
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit ac3478d
+
+src/main/java/pl/shop/orders/OrderService.java
+src/main/java/pl/shop/invoices/InvoiceIssuer.java
+
+commit 1b64538
+
+src/main/java/pl/shop/pricing/PriceList.java
+
+commit 77de68d
+
+src/main/java/pl/shop/cart/CartBanner.java
+src/main/java/pl/shop/checkout/CheckoutShipping.java
+
+commit da4b923
+
+src/main/java/pl/shop/pricing/PriceList.java
+src/main/java/pl/shop/orders/OrderService.java
+
+commit 356a192
+
+src/main/java/pl/shop/pricing/PriceList.java

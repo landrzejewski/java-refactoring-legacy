@@ -1,59 +1,75 @@
-# Moduł 6, scena s02. Replace Conditional with Polymorphism - rodzaj seansu
+# m6/s02 – Członkostwo w trzech serwisach: polimorfizm zamiast powtarzanych instrukcji switch
 
-**Technika:** Replace Conditional with Polymorphism, Replace Type Code with Subclasses (w 1. wydaniu Fowlera: Extract Subclass) · **Slajd:** 6.2
-**Kod:** `start/Screening.java` · **Test:** `scripts/warsztat.sh test m6/s02` (albo ⌃R w IntelliJ na `S02EquivalenceTest`)
-**Przewodnik prowadzącego:** `src/main/resources/md/warsztat/przewodnik/06-refaktoryzacje-do-wzorcow-projektowych.md`, sekcja „Scena s02”
+**Slajdy:** 6.2 (Ten sam warunek w wielu metodach · Polimorfizm zamiast instrukcji warunkowej · Miejsce tworzenia obiektów i granice polimorfizmu) oraz 6 („Przebieg refaktoryzacji do wzorca”)
+**Technika:** Replace Conditional with Polymorphism (Fowler), objaw: Repeated Switches
+**Kod:** `start/Membership.java`, `start/*Service.java`, `start/MembershipMapper.java` · kontrakt (nie zmieniaj): `MembershipCatalog`, `MembershipType`, konstruktor `MembershipModule()`
+**Test:** `scripts/warsztat.sh test m6/s02` (albo ⌃⇧R w IntelliJ na `StartTest`)
 
 ## Teoria
 
-Polimorfizm to wywołanie tej samej metody na obiektach różnych klas, przy czym wykonana implementacja zależy od klasy obiektu. Warunek „jaki to rodzaj?” wykonuje wtedy mechanizm języka, a nie `switch` w kodzie. Fowler nazywa objaw, który to leczy, powtarzanymi instrukcjami `switch` (Repeated Switches): kilka metod sprawdza to samo pole rodzaju, każda po swojemu.
+Fowler nazywa ten objaw powtarzanymi instrukcjami `switch` (Repeated Switches). Pole `type` określa rodzaj obiektu, który nie zmienia się przez całe jego życie, a od rodzaju zależy kilka reguł w różnych miejscach. Każda z nich sprawdza ten sam warunek, więc nowy rodzaj wymaga odnalezienia i zmiany wszystkich takich miejsc. Kompilator pomoże tylko w wyrażeniu `switch` bez `default`. Łańcuch `if` przepuści nowy rodzaj bez ostrzeżenia.
 
-Refaktoryzacja jest właściwa, gdy rodzaj jest **trwały** - ustala się przy tworzeniu obiektu i potem się nie zmienia. Rodzaj seansu (zwykły, premiera, maraton) wynika z wiersza w bazie i nie zmienia się w trakcie życia obiektu. Gdyby seans mógł zmienić rodzaj, potrzebny byłby Stan (scena s08), a gdyby algorytm wybierał klient - Strategia (scena s01).
+Polimorfizm przenosi wybór na mechanizm języka: maszyna wirtualna wybiera implementację według klasy obiektu (wiązanie dynamiczne). Mechanika:
 
-Pierwszy krok to zawsze znalezienie wszystkich miejsc tworzenia obiektów, także niewidocznych dla kompilatora (ORM, deserializacja JSON). W tych miejscach jeden `switch` po rodzaju zostaje i jest w porządku: ktoś musi zamienić dane z zewnątrz na obiekt właściwej klasy.
+1. hierarchia typów odpowiadająca rodzajom i jedna metoda tworząca obiekty;
+2. metoda z warunkiem trafia do typu bazowego;
+3. gałąź po gałęzi do klas rodzajów, testy po każdej;
+4. pusty warunek: metoda staje się abstrakcyjna.
 
-Cena: każda nowa operacja zależna od rodzaju to zmiana we wszystkich klasach hierarchii. Gdy od rodzaju zależy jedna metoda, zwykły `switch` w niej jest prostszy. Gdy częściej dochodzą operacje niż rodzaje, lepszy jest Odwiedzający (scena s19).
+Po refaktoryzacji wiedza o rodzajach zostaje w jednym miejscu: tam, gdzie obiekty powstają. Robert Martin dopuszcza jeden `switch` tworzący obiekty polimorficzne, ukryty przed resztą systemu (fabryka, mapper bazy). Trzeba jednak znaleźć **wszystkie** miejsca tworzenia, także te, których kompilator nie widzi, np. deserializację JSON.
+
+Granice: refaktoryzacja pasuje, gdy rodzaj jest trwały. Rodzaj zmieniający się w czasie prowadzi do Stanu (6.7), a algorytm wybierany przez klienta do Strategii (6.1). Nowe rodzaje stają się tanie, a nowe operacje drogie, bo trzeba je dodać w każdej klasie (6.15).
 
 ## Sytuacja
 
-`Screening` ma pole `kind` i ten sam `switch` po rodzaju w trzech metodach: `label()`, `durationMinutes()` i `price()`. Pole `value` znaczy raz minuty filmu, raz liczbę filmów:
+Członkostwo ma pole `type` (`BASIC`, `PLUS`, `BUSINESS`) i liczbę użytkowników. Trzy serwisy sprawdzają rodzaj, każdy po swojemu:
 
 ```java
-public int durationMinutes() {
-    return switch (kind) {
-        case REGULAR -> 20 + value;
-        case PREMIERE -> 30 + value;
-        case MARATHON -> value * 120 + (value - 1) * 15;
-    };
-}
+// BillingService
+return switch (membership.getType()) {
+    case BASIC -> new BigDecimal("0.00");
+    case PLUS -> PLUS_FEE;
+    case BUSINESS -> USER_FEE.multiply(BigDecimal.valueOf(membership.getUsers()));
+};
+// LoyaltyService
+if (membership.getType() == MembershipType.PLUS) { return 2; }
+else if (membership.getType() == MembershipType.BUSINESS) { return 3; }
+return 1;
 ```
 
-Wiedza o maratonie jest rozrzucona po trzech metodach. Nowy rodzaj seansu (np. kino samochodowe) to zmiana w czterech miejscach, łącznie z `fromRow`. Obiekty powstają tylko w `Screening.fromRow(ScreeningRow)`, a nieznany rodzaj w danych daje wyjątek z określonym komunikatem.
+Biznes chce dodać członkostwo `STUDENT`. Kompilator wskaże brakujący przypadek w `BillingService` i `ShippingService`, ale `LoyaltyService` po cichu da studentom mnożnik 1. Rodzaj członkostwa ustala się przy zakładaniu konta i się nie zmienia, więc to przypadek dla polimorfizmu, a nie dla Stanu.
 
 ## Kroki
 
-Każdy krok to gotowy snapshot `stepN`. Różnicę pokazuje `scripts/warsztat.sh diff m6/s02 0 1` (0 = start).
+Każdy krok to gotowy snapshot `stepN`. Różnicę pokazuje `scripts/warsztat.sh diff m6/s02 0 1`.
 
-1. **Pierwsza podklasa: maraton (`step1`).** `Screening` traci `final` i staje się `sealed ... permits MarathonScreening`. Nowa podklasa `MarathonScreening` ma pole `films` i nadpisuje trzy metody ciałami gałęzi MARATHON. `fromRow` tworzy maraton jako podklasę, a gałęzie MARATHON w bazie rzucają `IllegalStateException`.
-   **Dlaczego:** jeden rodzaj naraz, jeden test kontraktowy dla wszystkich. Martwa gałąź rzuca wyjątek, więc błąd w przekierowaniu jest głośny zamiast dawać złe liczby. W 2. wydaniu Fowlera to Replace Type Code with Subclasses dla jednej wartości kodu, połączone z Replace Conditional with Polymorphism.
-2. **Pozostałe podklasy, baza abstrakcyjna (`step2`).** Ten sam ruch dla `RegularScreening` i `PremiereScreening` (pole `runtime`). Trzy metody w bazie stają się `abstract`, a pola `kind`, `value` i enum `Kind` znikają. Jedynym `switch` zostaje `fromRow`.
-   **Dlaczego:** polimorfizm jest już pełny. `switch` w miejscu tworzenia to wiedza o konstrukcji, nie o zachowaniu. Dane mają jednoznaczne nazwy.
-3. **Forma współczesnej Javy (`step3`).** Baza staje się `sealed interface` z `fromRow`, a podklasy rekordami `RegularScreening(title, runtime)`, `PremiereScreening(title, runtime)`, `MarathonScreening(title, films)`.
-   **Dlaczego:** krócej, a zamknięty zestaw rodzajów pozwala kompilatorowi sprawdzić `switch` po podtypach u klientów. To zmiana formy, ale nie całkiem neutralna (patrz niżej).
+0. **Najpierw tabela reguł.** `MembershipContractTest` sprawdza każdą regułę dla każdego rodzaju, firmę bez użytkowników i nieznany kod `GOLD` z bazy.
+1. **Hierarchia i jedna metoda tworząca (`step1`).** `Membership` staje się interfejsem `sealed` z rekordami `Basic`, `Plus`, `Business(customerId, users)`. Mapper tworzy właściwy rekord w jednym `switch`. Serwisy nadal pytają o `type()`, a w `BillingService` pojawia się tymczasowe rzutowanie na `Business`.
+   **Dlaczego:** najpierw musi istnieć miejsce, do którego trafią gałęzie. Mapper to jedyne miejsce tworzenia, więc tylko on zna rodzaje.
+2. **Opłata miesięczna do typów (`step2`).** `monthlyFee()` jest abstrakcyjna w `Membership`. Każdy rekord ma swoją regułę i swoje stałe, a `BillingService` tylko deleguje. Rzutowanie znika.
+   **Dlaczego:** jedna reguła na krok i jeden przebieg testów. Dane (`users`, stawka) trafiają do jedynego rodzaju, który ich używa.
+3. **Próg darmowej dostawy (`step3`).** To samo dla `freeShippingThreshold()`.
+4. **Mnożnik punktów i usunięcie `type()` (`step4`).** Łańcuch `if` znika, a `Basic` dostaje jawne `return 1` zamiast gałęzi „w pozostałych przypadkach”. Nikt poza mapperem nie pyta już o rodzaj, więc `type()` znika z interfejsu.
+   **Dlaczego:** gdy warunek jest pusty, metoda staje się abstrakcyjna. Nowy rodzaj bez którejś reguły się nie skompiluje.
 
 ## Na co uważać
 
-- Krok 3 zmienia więcej niż składnię: rekordy porównują się po wartości (dwa seanse z tymi samymi danymi są `equals`), a ich konstruktory i akcesory są publiczne, więc seans da się utworzyć z pominięciem `fromRow`. Jeśli to przeszkadza, zatrzymaj się na kroku 2.
-- Zamknięta hierarchia: czwarty rodzaj seansu psuje kompilację każdego wyczerpującego `switch`, także poza modułem. To zaleta i koszt jednocześnie.
-- Pominięte miejsca tworzenia (ORM, JSON, fabryka w innym module) dadzą obiekt złego typu albo żaden.
-- Nie wołaj metody nadpisywanej z konstruktora bazy - podklasa zobaczy niezainicjalizowane pola.
-- Etykieta „Maraton: Diuna (1 filmy)” ma błąd odmiany, ale to zachowanie ze `start`. Refaktoryzacja go nie poprawia; poprawka to osobna zmiana z własnym testem.
+- **Nieznany kod w bazie.** Start tłumaczy kod przez `MembershipType.valueOf`, więc `GOLD` kończy się `IllegalArgumentException` z komunikatem `No enum constant ….GOLD`. „Porządny” `switch` na napisie z własnym komunikatem albo z `default -> new Basic(...)` zmienia zachowanie dla błędnych danych. Łapie to `unknownTypeFailsLikeBefore`.
+- **Gałąź „w pozostałych przypadkach”.** Mnożnik `BASIC` w start nie ma własnej gałęzi. Przy przenoszeniu łatwo go zgubić albo dać `Basic` złą wartość. Wykrywa to parametryzowany test `pointsMultiplier`.
+- **Skala `BigDecimal` i przypadki brzegowe.** Firma bez użytkowników płaci `0.00`. Skrót `if (users == 0) return BigDecimal.ZERO` zmienia wynik dla `equals`. Łapie to `businessWithoutUsersPaysNothing`.
+- **Wszystkie miejsca tworzenia.** Tu jest jedno: mapper. W prawdziwym systemie szukaj też deserializacji JSON, bibliotek mapujących i refleksji. Kompilator nie wskaże miejsca, które tworzy obiekt starej klasy przez refleksję.
+- **Czy rodzaj jest trwały?** Gdyby klient mógł przejść z `BASIC` na `PLUS` w trakcie życia obiektu, obiekt musiałby zmienić klasę. Wtedy właściwy kierunek to Stan (6.7).
+- **Nowe operacje są teraz droższe.** Czwarta reguła oznacza zmianę trzech rekordów. Jeśli częściej przybywa operacji niż rodzajów, rozważ układ z punktu 6.15.
 
 ## Testy
 
-- `S02EquivalenceTest` - dla `start` i trzech kroków porównuje `label|durationMinutes|price` dla zwykłego seansu, premiery, maratonu z trzema filmami, maratonu z jednym filmem (bez przerw) i nieznanego rodzaju w danych.
-- `S02SolutionTest` - `fromRow` tworzy właściwy rekord z nazwanymi danymi, a `switch` klienta po podtypach nie ma `default`, więc kompilator pilnuje kompletności.
+- `MembershipContractTest` (abstrakcyjny): trzy testy `@ParameterizedTest` z tabelą „rodzaj → wynik” (po jednym na regułę), firma bez użytkowników i nieznany kod. Każda podklasa podaje tylko punkt wejścia `MembershipModule`.
+- `Step4Test` ma dodatkowy test struktury: `MembershipType` występuje tylko w `MembershipMapper.java`, czyli o rodzaj pyta już wyłącznie miejsce tworzenia.
 
 ## Efekt
 
-Zachowanie każdego rodzaju seansu jest w jednej klasie, dane mają jednoznaczne nazwy, a `switch` po rodzaju został tylko w `fromRow`. Nowy rodzaj seansu to nowa klasa i jeden wpis w `fromRow`, bez szukania gałęzi po metodach.
+Członkostwo `STUDENT` to nowy rekord i jedna gałąź w mapperze. Kompilator wymusi wszystkie trzy reguły, a serwisy się nie zmieniają.
+
+## Pytanie kontrolne
+
+Dlaczego jeden `switch` w mapperze jest w porządku, a trzy w serwisach nie? Co by się stało, gdyby klient mógł zmienić rodzaj członkostwa w trakcie życia obiektu?

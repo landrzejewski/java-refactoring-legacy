@@ -1,0 +1,67 @@
+quote  ZAM-1 TEL-1 x1 = 1128.51
+return ZAM-1 TEL-1 x1 (uszkodzony) = OK 1128.51
+quote  ZAM-1 CASE-1 x3 = 149.70
+return ZAM-1 CASE-1 x3 (nie pasuje) = INVALID_QUANTITY
+quote  ZAM-1 CASE-1 x2 = 99.80
+return ZAM-1 CASE-1 x2 (nie pasuje) = OK 99.80
+quote  ZAM-1 CASE-1 x1 = 49.90
+return ZAM-1 CASE-1 x1 (jeszcze raz) = NOT_DELIVERED
+quote  ZAM-2 MUG-1 x0 = 0.00
+return ZAM-2 MUG-1 x0 (pomyłka) = INVALID_QUANTITY
+quote  ZAM-2 XXX-9 x1 = 0.00
+return ZAM-2 XXX-9 x1 (nie ten towar) = UNKNOWN_PRODUCT
+quote  ZAM-2 MUG-1 x3 = 40.02
+return ZAM-2 MUG-1 x3 (obtłuczone) = OK 40.03
+quote  ZAM-2 BOOK-1 x1 = 0.00
+return ZAM-2 BOOK-1 x1 (rozmyślił się) = OK 0.00
+quote  ZAM-3 SHOE-1 x1 = 259.00
+return ZAM-3 SHOE-1 x1 (za małe) = OK 259.00
+quote  ZAM-4 SHOE-2 x1 = 119.50
+return ZAM-4 SHOE-2 x1 (za duże) = OK 119.50
+quote  ZAM-5 HAT-1 x1 = 30.00
+return ZAM-5 HAT-1 x1 (kolor) = OK 30.00
+quote  ZAM-6 HAT-2 x5 = 0.00
+return ZAM-6 HAT-2 x5 (kolor) = TOO_LATE
+quote  ZAM-7 BAG-1 x1 = 0.00
+return ZAM-7 BAG-1 x1 (niepotrzebna) = NOT_DELIVERED
+quote  ZAM-99 TEL-1 x1 = 0.00
+return ZAM-99 TEL-1 x1 (nie wiem) = UNKNOWN_ORDER
+== statusy zamówień
+ZAM-1 RETURNED
+ZAM-2 RETURNED
+ZAM-3 RETURNED
+ZAM-4 RETURNED
+ZAM-5 RETURNED
+ZAM-6 DELIVERED
+ZAM-7 PAID
+ZAM-99 UNKNOWN
+== bramka zwrotów
+REFUND card-ZAM-1 1128.51
+REFUND card-ZAM-1 99.80
+REFUND card-ZAM-2 40.03
+REFUND card-ZAM-3 259.00
+REFUND card-ZAM-4 119.50
+REFUND card-ZAM-5 30.00
+== poczta
+to=anna@shop.example | Zwrot ZW-1 do zamowienia ZAM-1 | 1 x TEL-1, zwrot 1128.51 zl
+to=anna@shop.example | Zwrot ZW-2 do zamowienia ZAM-1 | 2 x CASE-1, zwrot 99.80 zl
+to=piotr@shop.example | Zwrot ZW-3 do zamowienia ZAM-2 | 3 x MUG-1, zwrot 40.03 zl
+to=piotr@shop.example | Zwrot ZW-4 do zamowienia ZAM-2 | 1 x BOOK-1, zwrot 0.00 zl
+to=ewa@shop.example | Zwrot ZW-5 do zamowienia ZAM-3 | 1 x SHOE-1, zwrot 259.00 zl
+to=jan@shop.example | Zwrot ZW-6 do zamowienia ZAM-4 | 1 x SHOE-2, zwrot 119.50 zl
+to=ola@shop.example | Zwrot ZW-7 do zamowienia ZAM-5 | 1 x HAT-1, zwrot 30.00 zl
+== dziennik
+return ZAM-1 TEL-1 x1 -> OK 1128.51
+return ZAM-1 CASE-1 x3 -> INVALID_QUANTITY
+return ZAM-1 CASE-1 x2 -> OK 99.80
+return ZAM-1 CASE-1 x1 -> NOT_DELIVERED
+return ZAM-2 MUG-1 x0 -> INVALID_QUANTITY
+return ZAM-2 XXX-9 x1 -> UNKNOWN_PRODUCT
+return ZAM-2 MUG-1 x3 -> OK 40.03
+return ZAM-2 BOOK-1 x1 -> OK 0.00
+return ZAM-3 SHOE-1 x1 -> OK 259.00
+return ZAM-4 SHOE-2 x1 -> OK 119.50
+return ZAM-5 HAT-1 x1 -> OK 30.00
+return ZAM-6 HAT-2 x5 -> TOO_LATE
+return ZAM-7 BAG-1 x1 -> NOT_DELIVERED
+return ZAM-99 TEL-1 x1 -> UNKNOWN_ORDER

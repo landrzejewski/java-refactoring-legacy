@@ -1,45 +1,40 @@
 package pl.training.workshop.legacy;
 
-import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
- * "Baza danych" starego systemu - globalne, mutowalne mapy.
+ * „Baza danych” starego sklepu: statyczne tabele wierszy {@code Object[]}, wspólne dla całego systemu.
+ * Każdy, kto zna indeks kolumny, może czytać i pisać dowolną tabelę - to jest sprzężenie przez wspólną
+ * bazę (slajd 9: „Postacie sprzężenia”), niewidoczne w importach.
  *
- * <p>Każdy kod w procesie może czytać i zmieniać te mapy, więc nie wiadomo, kto jest właścicielem danych.
- * Testy muszą czyścić je przed i po scenariuszu ({@link #clear()}), a dwa testy uruchomione równolegle
- * popsują sobie stan. Patrz m9/s02 (jeden właściciel tabeli) i m7/s13 krok 3 (repozytorium rezerwacji).
+ * <p>Układ kolumn (znany tylko z tego komentarza i z kodu, który go używa):
+ * <ul>
+ *   <li>{@code PRODUCTS}: sku -> [sku, name, price (double), category (int: 0 zwykły, 1 elektronika, 2 książka), stock (int)]</li>
+ *   <li>{@code CUSTOMERS}: id -> [id, name, email, phone, type (int: 0 zwykły, 1 VIP, 2 firma), ordersCount (int), points (int)]</li>
+ *   <li>{@code ORDERS}: id -> [id, customerId, skus (String[]), quantities (int[]), total (double), status (int: 0 nowe,
+ *       1 opłacone, 2 wysłane, 3 anulowane), express (boolean), gift (boolean), createdAt (LocalDateTime)]</li>
+ *   <li>{@code INVOICES}: numer -> [number, orderId, net (double), vat (double), gross (double)]</li>
+ * </ul>
  */
 public final class LegacyDb {
-    /**
-     * Seanse. Rekord {@code Object[]}: [0] tytuł (String), [1] format (int: 1 = 2D, 2 = 3D, 3 = IMAX),
-     * [2] początek (LocalDateTime), [3] liczba rzędów, [4] miejsc w rzędzie, [5] rząd, od którego
-     * zaczyna się VIP, [6] zajęte miejsca (Set&lt;String&gt;, np. "A5" = litera miejsca i numer rzędu).
-     */
-    public static final Map<String, Object[]> SCREENINGS = new LinkedHashMap<>();
-    /**
-     * Rezerwacje. Rekord {@code Object[]}: [0] id seansu, [1] e-mail, [2] telefon (może być null),
-     * [3] miejsca (String[]), [4] typy biletów (String[]), [5] rezerwacja przez internet (boolean),
-     * [6] do zapłaty z opłatą rezerwacyjną (Double), [7] status (int: 0 = NEW, 1 = PAID, 2 = USED,
-     * 3 = EXPIRED, 4 = CANCELLED), [8] chwila utworzenia (LocalDateTime), [9] karta (null do opłacenia),
-     * [10] wartość samych biletów bez opłaty (Double; z niej liczą się punkty, zwroty i raporty).
-     * Kolejność zachowana (LinkedHashMap), bo od niej zależy kolejność maili w expireOld.
-     */
-    public static final Map<String, Object[]> BOOKINGS = new LinkedHashMap<>();
-    /** Punkty lojalnościowe według adresu e-mail. */
-    public static final Map<String, Integer> LOYALTY = new HashMap<>();
-    public static int sequence = 1; // licznik numerów rezerwacji B1, B2, ...; publiczny i zmienialny z zewnątrz
+    public static final Map<String, Object[]> PRODUCTS = new LinkedHashMap<>();
+    public static final Map<String, Object[]> CUSTOMERS = new LinkedHashMap<>();
+    public static final Map<String, Object[]> ORDERS = new LinkedHashMap<>();
+    public static final Map<String, Object[]> INVOICES = new LinkedHashMap<>();
+    public static final List<String> AUDIT = new ArrayList<>();
 
     private LegacyDb() {
     }
 
-    public static void clear() {
-        SCREENINGS.clear();
-        BOOKINGS.clear();
-        LOYALTY.clear();
-        sequence = 1;
-        LegacyMailer.SENT.clear();
-        LegacyPaymentGateway.CHARGES.clear();
+    /** Czyści wszystkie tabele. Używane przez testy - w produkcji nikt tego nie woła. */
+    public static void reset() {
+        PRODUCTS.clear();
+        CUSTOMERS.clear();
+        ORDERS.clear();
+        INVOICES.clear();
+        AUDIT.clear();
     }
 }

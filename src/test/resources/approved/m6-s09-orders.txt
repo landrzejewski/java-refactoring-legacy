@@ -1,0 +1,1 @@
+<orders><order id='ZAM-1'><line sku='PHONE-1' qty='1'/><line sku='CABLE-1' qty='2'/></order><order id='ZAM-2'></order><order id='ZAM-3'><line sku='BOOK-1' qty='3'/></order><order id='ZAM-4'><line sku='A&B' qty='1'/><line sku='<X>' qty='2'/><line sku='O'NEIL' qty='1'/></order></orders>

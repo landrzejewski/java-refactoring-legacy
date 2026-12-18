@@ -1,0 +1,7 @@
+Raport dzienny
+Data: <data>
+adam@example.com: 450,00
+ewa@example.com: 149,97
+jan@example.com: 574,65
+Suma: 1174,62
+Zamowien: 4

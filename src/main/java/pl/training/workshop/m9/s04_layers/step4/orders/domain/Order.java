@@ -1,0 +1,75 @@
+package pl.training.workshop.m9.s04_layers.step4.orders.domain;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.List;
+
+/**
+ * Zamówienie z regułami przeniesionymi z kontrolera. Reguły obowiązywałyby także w firmie prowadzącej
+ * ewidencję na papierze, więc należą do dziedziny (slajd 9.4). Zamówienie nie wie już, jak jest zapisywane:
+ * zapisuje je przypadek użycia przez {@link OrderRepository}.
+ */
+public class Order {
+    private static final int MAX_LINES = 10;
+    private static final int MAX_QUANTITY = 50;
+    private static final BigDecimal DISCOUNT_THRESHOLD = new BigDecimal("500.00");
+    private static final BigDecimal AFTER_DISCOUNT = new BigDecimal("0.95");
+
+    private final String id;
+    private final String customerId;
+    private final List<OrderLine> lines;
+    private final BigDecimal total;
+
+    private Order(String id, String customerId, List<OrderLine> lines, BigDecimal total) {
+        this.id = id;
+        this.customerId = customerId;
+        this.lines = lines;
+        this.total = total;
+    }
+
+    /** Sprawdza reguły w tej samej kolejności co dawny kontroler i liczy wartość z rabatem. */
+    public static Order place(String id, String customerId, List<OrderLine> lines) {
+        if (customerId == null || customerId.isBlank()) {
+            throw new OrderRejected("missing customer");
+        }
+        if (lines.isEmpty()) {
+            throw new OrderRejected("empty order");
+        }
+        if (lines.size() > MAX_LINES) {
+            throw new OrderRejected("too many lines");
+        }
+        for (OrderLine line : lines) {
+            if (line.quantity() < 1 || line.quantity() > MAX_QUANTITY) {
+                throw new OrderRejected("invalid quantity " + line.sku());
+            }
+        }
+        return new Order(id, customerId, List.copyOf(lines), totalOf(lines));
+    }
+
+    private static BigDecimal totalOf(List<OrderLine> lines) {
+        BigDecimal total = BigDecimal.ZERO;
+        for (OrderLine line : lines) {
+            total = total.add(line.total());
+        }
+        if (total.compareTo(DISCOUNT_THRESHOLD) >= 0) {
+            total = total.multiply(AFTER_DISCOUNT);
+        }
+        return total.setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public String id() {
+        return id;
+    }
+
+    public String customerId() {
+        return customerId;
+    }
+
+    public List<OrderLine> lines() {
+        return lines;
+    }
+
+    public BigDecimal total() {
+        return total;
+    }
+}

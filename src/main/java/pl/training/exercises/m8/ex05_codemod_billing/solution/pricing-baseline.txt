@@ -1,0 +1,2 @@
+# Stan bazowy reguły NOW_WITHOUT_CLOCK w module pricing. Lista może tylko maleć.
+PromoCalendar.java NOW_WITHOUT_CLOCK LocalDate today = LocalDate.now();

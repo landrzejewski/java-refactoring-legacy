@@ -1,4 +1,4 @@
-// Narzędzie prowadzącego do pokazów na żywo - warsztat CineLegacy (moduły 2-9).
+// Narzędzie prowadzącego do pokazów na żywo - warsztat ShopLegacy (moduły 1-9, Java).
 // Działa na macOS, Linuksie i Windows; wymaga Node.js 22+ i gita, bez dodatkowych pakietów.
 // macOS i Linux: scripts/warsztat.sh KOMENDA, Windows: scripts\warsztat KOMENDA.
 import fs from 'node:fs';
@@ -7,23 +7,22 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const HELP = `Narzędzie prowadzącego do pokazów na żywo - warsztat CineLegacy (moduły 2-9).
+const HELP = `Narzędzie prowadzącego do pokazów na żywo - warsztat ShopLegacy (moduły 1-9).
 
   list [m6]               lista scen i kroków
-  test m6/s08             testy jednej sceny (albo całego modułu: m6)
-  next [m6/s08]           następny krok do start (bez sceny: ostatnio używana)
-  prev [m6/s08]           poprzedni krok do start
-  status [m6/s08]         który krok jest teraz w start
-  diff m6/s08 1 2         co zmienia krok 2 względem kroku 1 (0 = start z repozytorium)
-  diff m6/s08 1 2 --word  ten sam diff, zmiany podświetlone w obrębie linii
-  jump m6/s08 2           kopiuje step2 do start (przeskok w pokazie)
-  reset m6/s08            przywraca pakiet start do wersji z repozytorium
-  html                    generuje strony HTML wszystkich materiałów
+  test m6/s07             testy jednej sceny (albo całego modułu: m6)
+  next [m6/s07]           następny krok do start (bez sceny: ostatnio używana)
+  prev [m6/s07]           poprzedni krok do start
+  status [m6/s07]         który krok jest teraz w start
+  diff m6/s07 1 2         co zmienia krok 2 względem kroku 1 (0 = start z repozytorium)
+  diff m6/s07 1 2 --word  ten sam diff, zmiany podświetlone w obrębie linii
+  jump m6/s07 2           kopiuje step2 do start (przeskok w pokazie)
+  reset m6/s07            przywraca pakiet start do wersji z repozytorium
+  html                    generuje strony HTML (generator nie jest jeszcze dostosowany do nowego układu)
 
 Uruchamianie: macOS i Linux: scripts/warsztat.sh KOMENDA, Windows: scripts\\warsztat KOMENDA
-Język: --lang java|cs|ts przed komendą (np. --lang cs test m6/s08) albo zmienna WARSZTAT_LANG.
-Bez nich: ostatnio używany język, a na początku java.
-Scenę można podać krótko (m6/s08) albo pełną nazwą pakietu (m6/s08_state).`;
+Scenę można podać krótko (m6/s07, m3/s02a) albo pełną nazwą pakietu (m6/s07_state).
+Numer sceny to numer punktu prezentacji: m6/s07 = slajdy 6.7.`;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const STATE = path.join(ROOT, '.warsztat-state');
@@ -55,7 +54,7 @@ function mustRun(command, args, options) {
     if (status !== 0) die(`${command} zakończył się kodem ${status}`);
 }
 
-// ---------- stan i języki ----------
+// ---------- stan ----------
 
 function readState() {
     if (!fs.existsSync(STATE)) return {};
@@ -63,50 +62,36 @@ function readState() {
         .map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)]));
 }
 
-const LANGUAGES = {
-    java: { main: 'src/main/java/pl/training/workshop', ext: '.java', start: 'start', step: 'step', root: 'pl.training.workshop' },
-    cs: { main: 'csharp/src/Training.Workshop', ext: '.cs', start: 'Start', step: 'Step', root: 'Training.Workshop' },
-    ts: { main: 'typescript/src/workshop', ext: '.ts', start: 'start', step: 'step', root: null },
-};
-const ALIASES = { csharp: 'cs', typescript: 'ts' };
-
+const L = { main: 'src/main/java/pl/training/workshop', ext: '.java', start: 'start', step: 'step', root: 'pl.training.workshop' };
+const MAIN = path.join(ROOT, ...L.main.split('/'));
 const args = process.argv.slice(2);
-let language = process.env.WARSZTAT_LANG || readState().lang || 'java';
-let L;
-let MAIN;
 
-function selectLanguage() {
-    if (args[0] === '--lang') {
-        language = args[1] ?? die('podaj język: java, cs albo ts');
-        args.splice(0, 2);
-    }
-    language = ALIASES[language] ?? language;
-    L = LANGUAGES[language] ?? die(`nieznany język ${language} (java, cs, ts)`);
-    MAIN = path.join(ROOT, ...L.main.split('/'));
-}
-
-const saveState = (scene, step) => fs.writeFileSync(STATE, `lang=${language}\nscene=${scene}\nstep=${step}\n`);
+const saveState = (scene, step) => fs.writeFileSync(STATE, `scene=${scene}\nstep=${step}\n`);
 
 // ---------- sceny ----------
 
-const moduleName = (module) => (language === 'cs' ? module.toUpperCase() : module.toLowerCase());
+const moduleName = (module) => module.toLowerCase();
 const directories = (dir) => (fs.existsSync(dir)
     ? fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort()
     : []);
 
 function sceneDir(scene) {
     const [module, name] = scene.split('/');
-    if (!module || !name) die('podaj scenę jako mN/sNN, np. m6/s08');
+    if (!module || !name) die('podaj scenę jako mN/sNN, np. m6/s07 albo m3/s02a');
     const short = name.split('_')[0].toLowerCase();
     const moduleDir = path.join(MAIN, moduleName(module));
-    const match = directories(moduleDir).find((d) => d.toLowerCase().startsWith(short));
-    return match ? path.join(moduleDir, match) : die(`nie ma sceny ${scene} (${language})`);
+    const scenes = directories(moduleDir);
+    // najpierw dokładny numer (s02a), potem prefiks (s02 -> s02a..s02e tylko gdy jednoznaczny)
+    const exact = scenes.filter((d) => d.split('_')[0].toLowerCase() === short || d.toLowerCase() === name.toLowerCase());
+    const candidates = exact.length ? exact : scenes.filter((d) => d.toLowerCase().startsWith(short));
+    if (candidates.length === 1) return path.join(moduleDir, candidates[0]);
+    if (candidates.length > 1) die(`scena ${scene} jest niejednoznaczna: ${candidates.join(', ')}`);
+    return die(`nie ma sceny ${scene}`);
 }
 
 function sceneArg(scene) {
     const state = readState();
-    return scene || (state.lang === language && state.scene)
-        || die(`podaj scenę (np. m6/s08) - nie ma jeszcze ostatnio używanej (${language})`);
+    return scene || state.scene || die('podaj scenę (np. m6/s07) - nie ma jeszcze ostatnio używanej');
 }
 
 function variantDir(scene, step) {
@@ -122,10 +107,8 @@ const stepsOf = (scene) => directories(scene)
 
 const relative = (file) => path.relative(ROOT, file).split(path.sep).join('/');
 
-/** Przestrzeń nazw wariantu: pakiet Javy albo namespace C#. TypeScript ma importy względne, więc jej nie potrzebuje. */
-const namespaceOf = (dir) => (L.root
-    ? [L.root, ...path.relative(MAIN, dir).split(path.sep)].join('.')
-    : relative(dir));
+/** Pakiet Javy wariantu, np. pl.training.workshop.m6.s07_state.step2. */
+const namespaceOf = (dir) => [L.root, ...path.relative(MAIN, dir).split(path.sep)].join('.');
 
 const filesOf = (dir) => fs.readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((e) => e.isFile()).map((e) => path.join(e.parentPath, e.name)).sort();
@@ -137,7 +120,6 @@ function copyVariant(source, target, namespace) {
 }
 
 function renameNamespace(source, target, namespace) {
-    if (!L.root) return;
     for (const file of filesOf(target).filter((f) => f.endsWith(L.ext))) {
         const text = fs.readFileSync(file, 'utf8');
         const pattern = new RegExp(`${namespaceOf(source).replaceAll('.', '\\.')}(?![A-Za-z0-9_])`, 'g');
@@ -194,7 +176,8 @@ function detectStep(scene) {
 // ---------- komendy ----------
 
 function list(filter) {
-    for (const module of directories(MAIN).filter((d) => /^m\d+$/i.test(d))) {
+    const modules = directories(MAIN).filter((d) => /^m\d+$/i.test(d)).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+    for (const module of modules) {
         if (filter && moduleName(filter) !== module) continue;
         console.log(module);
         for (const name of directories(path.join(MAIN, module))) {
@@ -223,28 +206,27 @@ function test(target) {
         dir = sceneDir(target);
     } else {
         dir = path.join(MAIN, moduleName(target));
-        if (!fs.existsSync(dir)) die(`nie ma modułu ${target} (${language})`);
+        if (!fs.existsSync(dir)) die(`nie ma modułu ${target}`);
     }
-    const inner = path.relative(MAIN, dir).split(path.sep);
-    if (language === 'java') {
-        const pkg = namespaceOf(dir);
-        fs.rmSync(path.join(ROOT, 'target', 'surefire-reports'), { recursive: true, force: true });
-        mustRun('mvn', ['-q', 'test', `-Dtest=${pkg}.**`, '-Dsurefire.failIfNoSpecifiedTests=false'], { cwd: ROOT });
-        printSurefireReports(pkg);
-        console.log(`OK: ${pkg}`);
-    } else if (language === 'cs') {
-        const namespace = ['Training.Workshop.Tests', ...inner].join('.');
-        mustRun('dotnet', ['test', 'tests/Training.Workshop.Tests', '--nologo', '-v', 'q',
-            '--logger', 'console;verbosity=detailed', '--filter', `FullyQualifiedName~${namespace}.`],
-        { cwd: path.join(ROOT, 'csharp') });
-        console.log(`OK: ${namespace}`);
-    } else {
-        const tests = `test/workshop/${inner.join('/')}/`;
-        const cwd = path.join(ROOT, 'typescript');
-        if (!fs.existsSync(path.join(cwd, 'node_modules'))) mustRun('npm', ['ci', '--silent'], { cwd });
-        mustRun('npx', ['vitest', 'run', '--reporter=verbose', tests], { cwd });
-        console.log(`OK: ${tests}`);
+    const pkg = namespaceOf(dir);
+    let selection = `${pkg}.**`;
+    // StartTest opisuje stan wyjściowy (także świadome luki i zmiany zachowania przez hooki). Gdy w start leży
+    // już krok K wgrany przez next/jump, ten sam kod sprawdza StepKTest, więc StartTest pomijamy.
+    const step = target.includes('/') ? detectStep(dir) : 0;
+    if (step > 0) {
+        // pomijamy StartTest i inne testy przypięte do wariantu start (np. test sprzężony z implementacją w m2/s03)
+        const testDir = path.join(ROOT, 'src', 'test', 'java', ...pkg.split('.'));
+        const startOnly = (fs.existsSync(testDir) ? fs.readdirSync(testDir) : [])
+            .filter((f) => f.endsWith('Test.java'))
+            .filter((f) => f === 'StartTest.java' || fs.readFileSync(path.join(testDir, f), 'utf8').includes(`${pkg}.start.`))
+            .map((f) => f.slice(0, -'.java'.length));
+        selection += startOnly.map((name) => `, !${pkg}.${name}`).join('');
+        console.log(`start = krok ${step}: pomijam ${startOnly.join(', ')} - ten kod sprawdza Step${step}Test`);
     }
+    fs.rmSync(path.join(ROOT, 'target', 'surefire-reports'), { recursive: true, force: true });
+    mustRun('mvn', ['-q', 'test', `-Dtest=${selection}`, '-Dsurefire.failIfNoSpecifiedTests=false'], { cwd: ROOT });
+    printSurefireReports(pkg);
+    console.log(`OK: ${pkg}`);
 }
 
 function reset(scene) {
@@ -265,7 +247,7 @@ function jump(scene, step) {
     fs.rmSync(start, { recursive: true, force: true });
     copyVariant(source, start, namespaceOf(start));
     saveState(scene, step);
-    console.log(`start = ${path.basename(source)} (powrót: ${SELF} --lang ${language} reset ${scene})`);
+    console.log(`start = ${path.basename(source)} (powrót: ${SELF} reset ${scene})`);
 }
 
 function diff(scene, from, to, mode) {
@@ -298,14 +280,14 @@ function move(direction, requested) {
     let current = detectStep(dir);
     if (current === null) {
         const state = readState();
-        current = state.scene === scene && state.lang === language ? Number(state.step) : 0;
+        current = state.scene === scene ? Number(state.step) : 0;
         console.error(`warsztat: start zmieniony ręcznie - przyjmuję krok ${current}`);
     }
     const last = stepsOf(dir).at(-1);
     const target = current + (direction === 'next' ? 1 : -1);
     if (target > last) {
         saveState(scene, current);
-        console.log(`${path.basename(dir)}: start to już ostatni krok (${L.step}${last}). Powrót: ${SELF} --lang ${language} reset ${scene}`);
+        console.log(`${path.basename(dir)}: start to już ostatni krok (${L.step}${last}). Powrót: ${SELF} reset ${scene}`);
         return;
     }
     if (target < 0) {
@@ -317,7 +299,7 @@ function move(direction, requested) {
     else jump(scene, String(target));
     console.log();
     diff(scene, String(current), String(target), '--stat-only');
-    console.log(`Pełny diff: ${SELF} --lang ${language} diff ${scene} ${current} ${target}`);
+    console.log(`Pełny diff: ${SELF} diff ${scene} ${current} ${target}`);
 }
 
 function status(requested) {
@@ -326,8 +308,8 @@ function status(requested) {
     const step = detectStep(dir);
     const last = stepsOf(dir).at(-1);
     console.log(step === null
-        ? `[${language}] ${path.basename(dir)}: start zmieniony ręcznie (ostatni zapisany krok: ${readState().step ?? 0}), kroki 0..${last}`
-        : `[${language}] ${path.basename(dir)}: start = krok ${step} z ${last}`);
+        ? `${path.basename(dir)}: start zmieniony ręcznie (ostatni zapisany krok: ${readState().step ?? 0}), kroki 0..${last}`
+        : `${path.basename(dir)}: start = krok ${step} z ${last}`);
 }
 
 function html() {
@@ -339,14 +321,13 @@ function html() {
 const need = (value, what) => value ?? die(`podaj ${what}`);
 
 try {
-    selectLanguage();
     const [command, a, b, c, d] = args;
     switch (command) {
         case undefined: case 'help': case '--help': console.log(HELP); break;
         case 'list': list(a); break;
-        case 'test': test(need(a, 'scenę albo moduł, np. m6/s08')); break;
-        case 'reset': reset(need(a, 'scenę, np. m6/s08')); break;
-        case 'jump': jump(need(a, 'scenę, np. m6/s08'), need(b, 'numer kroku')); break;
+        case 'test': test(need(a, 'scenę albo moduł, np. m6/s07')); break;
+        case 'reset': reset(need(a, 'scenę, np. m6/s07')); break;
+        case 'jump': jump(need(a, 'scenę, np. m6/s07'), need(b, 'numer kroku')); break;
         case 'next': case 'prev': move(command, a); break;
         case 'status': status(a); break;
         case 'diff': diff(need(a, 'scenę'), need(b, 'krok A'), need(c, 'krok B'), d); break;

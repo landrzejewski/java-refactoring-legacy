@@ -1,52 +1,28 @@
-# Moduł 7. Zaawansowane refaktoryzacje - warsztat CineLegacy
+# Część 7. Zaawansowane refaktoryzacje
 
-Piętnaście scen w domenie kina pokazuje trzynaście refaktoryzacji z modułu 7 oraz dwa tematy przekrojowe: granicę między refaktoryzacją a zmianą kontraktu (s14) i wektor obserwowalnego zachowania (s15). W każdej scenie kod wyjściowy ma konkretny zapach albo pułapkę, a kolejne kroki pokazują, jak go usunąć małymi ruchami, z zielonym testem po każdym.
+Sceny tej części pokazują techniki dla kodu, w którym proste refaktoryzacje z części 4–6 nie wystarczają: klasy nie da się uruchomić w teście, metody mają kilkanaście zmiennych pośrednich, ta sama reguła żyje w kilku wersjach, a jedna klasa robi wszystko. Każda scena zaczyna od kodu sklepu, którego struktura utrudnia konkretną zmianę, i dochodzi do celu w krótkich krokach. Testy kontraktu łapią naiwne ruchy, przed którymi ostrzegają slajdy: zmianę kolejności skutków, przesunięcie granicy, wczesny `return` pomijający kod z końca metody, `List.copyOf` i `double` → `BigDecimal` „przy okazji”.
 
-## Teoria
+Wspólna reguła wszystkich scen (slajdy „7. Zachowanie obserwowalne i kontrakt”, „Zmiany zachowania ukryte w porządkowaniu”): zmiana struktury i zmiana kontraktu to odrębne czynności. Kroki, które świadomie zmieniają zachowanie (walidacja w konstruktorze, `List.copyOf`, warunek wstępny, `finally` w ex13), są oznaczone w README sceny albo ćwiczenia i mają własny hook albo test w podklasie kroku.
 
-**Dlaczego "zaawansowane".** Refaktoryzacje z modułów 4-6 zakładają, że kod ma testy i czytelną strukturę. W starszych systemach tak nie jest: klasy same tworzą swoje zależności, metody mają kilkanaście splątanych zmiennych, ta sama reguła żyje w kilku miejscach w różnych wersjach. Techniki tego modułu stosuje się w krótszych krokach, z testem po każdym. Gdy test robi się czerwony, krok się cofa, zamiast go poprawiać (slajd 7, „Wielkość kroku w trudnym kodzie”).
-
-**Zachowanie obserwowalne i kontrakt.** Refaktoryzacja nie zmienia zachowania, więc trzeba wiedzieć, co do niego należy: wynik, wyjątek (typ, komunikat, moment), stan po operacji, komunikacja z innymi systemami, kolejność skutków i format danych. Kontrakt to ta część zachowania, na której polegają klienci, także nieudokumentowana (prawo Hyruma). Zmiana struktury i zmiana kontraktu to odrębne czynności i odrębne commity. Sceny s04, s06, s08, s14 i s15 mają kroki, które świadomie zmieniają kontrakt, a test pokazuje różnicę wprost (slajdy 2.1 i 7).
-
-**Okres przejściowy.** Wiele technik wymaga chwili, w której stary i nowy interfejs istnieją razem: stara metoda deleguje do nowej i jest `@Deprecated`, kompilator wskazuje klientów, a po ostatnim przełączeniu stara metoda znika (Safe Delete). Pokazują to s06, s09, s10 i s11. Okres przejściowy powinien mieć z góry ustalony koniec.
-
-**Dobór techniki do objawu (slajd 7).** Klasy nie da się uruchomić w teście: rozerwanie zależności (s01). Długa metoda, której etapy przekazują sobie po jednej wartości: podział metody (s05); z wieloma zmiennymi modyfikowanymi w kilku etapach: obiekt metody (s02). Zagnieżdżone warunki: spłaszczenie strzałki (s07); wynik niesiony w zmiennej i fladze: natychmiastowy zwrot (s12). Metoda zmieniana na zlecenie różnych działów: podział odpowiedzialności (s03); klasa skupiająca logikę całego obszaru: kampania przeciw klasie Bóg (s13). Ta sama reguła w kilku miejscach: usunięcie powtórzeń (s04). Te same parametry w wielu sygnaturach: obiekt parametrów (s06). `true` i `false` w wywołaniach: usunięcie flag (s10). Zaprzeczenia w nazwach: s09. Błędne wywołania psują stan po cichu: kontrole kontraktu (s08). Klasa, która tylko przekazuje wywołania dalej: usunięcie pośrednika (s11).
-
-## Jak pracować ze sceną
-
-- `start/` to kod wyjściowy, w którym pracujesz. `step1/`, `step2/`, ... to kompletne snapshoty po każdym kroku. Klasy na poziomie sceny (np. rekordy wejścia) to stabilny kontrakt, wspólny dla wszystkich wariantów.
-- Test sceny uruchamia start i każdy krok na tych samych przypadkach. Testy o nazwie `start...` celowo dokumentują problem w start i zrobią się czerwone, gdy naprawisz start na żywo.
-- Scena s13 pracuje na kopii `CinemaManager`, więc oryginał w pakiecie `legacy` i jego golden master zostają nietknięte.
-- Polecenia: `scripts/warsztat.sh test m7/s02` (testy sceny), `scripts/warsztat.sh test m7` (cały moduł), `scripts/warsztat.sh diff m7/s13 2 3` (co zmienia krok 3 względem kroku 2, 0 = start), `scripts/warsztat.sh next m7/s13` (wstaw następny krok do `start`), `scripts/warsztat.sh reset m7/s13` (przywróć `start`). Windows: `scripts\warsztat`.
-
-## Spis
-
-| Scena | Temat | Techniki | Kroki | Test |
+| Scena | Punkt | Technika | Problem w start | Ćwiczenie |
 | --- | --- | --- | --- | --- |
-| [s01_breakdependencies](s01_breakdependencies/README.md) | Seam dla zadania przypomnień (7.1, 2.8) | Extract Interface, Parameterize Constructor, Subclass and Override Method | 4 | `S01SeamTest` |
-| [s02_methodobject](s02_methodobject/README.md) | Wycena zamówienia grupowego (7.2) | Extract Method Object, Extract Method | 3 | `S02EquivalenceTest` |
-| [s03_breakresponsibilities](s03_breakresponsibilities/README.md) | Walidacja, wycena, powiadomienie (7.3) | Break Responsibilities, Extract Class | 3 | `S03EquivalenceTest` |
-| [s04_removeduplication](s04_removeduplication/README.md) | Rabat grupowy w kasie i w sklepie (7.4) | ujednolicenie zapisu, decyzja o różnicy, wspólna reguła | 3 | `S04EquivalenceTest`, `S04RoundingDecisionTest` |
-| [s05_breakmethod](s05_breakmethod/README.md) | Repertuar dnia (7.5) | Break Method, Extract Method, Rename | 3 | `S05EquivalenceTest` |
-| [s06_parameterobject](s06_parameterobject/README.md) | Termin seansu (7.6) | Introduce Parameter Object, Move Method, walidacja w konstruktorze | 3 | `S06EquivalenceTest`, `S06ValidationMomentTest` |
-| [s07_arrowhead](s07_arrowhead/README.md) | Bramka rezerwacji (7.7) | Extract Method, guard clauses | 3 | `S07EquivalenceTest` |
-| [s08_designbycontract](s08_designbycontract/README.md) | Pula miejsc (7.8) | warunki wstępne, warunki końcowe, niezmiennik | 2 | `S08ContractTest` |
-| [s09_doublenegative](s09_doublenegative/README.md) | Wstęp do strefy VIP (7.9) | Remove Double Negative, Safe Delete | 3 | `S09EquivalenceTest` |
-| [s10_booleanparameter](s10_booleanparameter/README.md) | Migracja API (7.11) | Remove Boolean Method Parameters, enum, `@Deprecated` | 4 | `S10EquivalenceTest` |
-| [s11_middleman](s11_middleman/README.md) | Fasada kina (7.12) | Remove Middle Man, Safe Delete | 3 | `S11EquivalenceTest` |
-| [s12_returnasap](s12_returnasap/README.md) | Wyszukiwanie wolnego miejsca (7.13) | guard clauses, Return ASAP | 2 | `S12EquivalenceTest` |
-| [s13_godclass](s13_godclass/README.md) | Kampania na kopii CinemaManager (7.10) | Remove God Classes, Extract Class, Move Method | 4 | `S13GoldenMasterTest`, `S13StatusPathsTest` |
-| [s14_contractchange](s14_contractchange/README.md) | Zwrot na BigDecimal (2.1) | refaktoryzacja kontra zmiana kontraktu | 3 | `S14ContractTest` |
-| [s15_behaviourvector](s15_behaviourvector/README.md) | Płatność za bilety (2.1) | wektor obserwowalnego zachowania, seamy dla efektów | 3 | `S15ResultOnlyTest`, `S15BehaviourVectorTest` |
+| [s00_contract](s00_contract/README.md) | 7 (bez numeru) | Rename, Extract Method, okres przejściowy z `@Deprecated`, zmiana kontraktu w osobnym kroku | import linii: pętla kopiująca tolerująca `null`, walidacja ilość → SKU, suma w `double`; kuszące „porządki” zmieniają kontrakt | [ex00_registration_contract](../../exercises/m7/ex00_registration_contract/README.md) |
+| [s01_break_dependencies](s01_break_dependencies/README.md) | 7.1 | Subclass and Override, Extract Interface, Introduce Instance Delegator, Parameterize Constructor | `PaymentReminder` sam otwiera bazę produkcyjną, czyta `LocalDate.now()` i woła statyczny `Mailer` – nie da się go przetestować | [ex01_low_stock_alert](../../exercises/m7/ex01_low_stock_alert/README.md) |
+| [s02_method_object](s02_method_object/README.md) | 7.2 | Extract Method Object (Replace Function with Command), Extract Method | `totals(order)`: pętla modyfikuje `net`, `handlingFee`, `discountedLines`, używane w dalszych etapach | [ex02_loyalty_statement](../../exercises/m7/ex02_loyalty_statement/README.md) |
+| [s03_break_responsibilities](s03_break_responsibilities/README.md) | 7.3 | Extract Class po jednej odpowiedzialności, obiekt wyniku `Price`, wstrzyknięcie przez konstruktor | `place()` z sekcjami trzech działów; wiadomość liczy sumę i rabat drugi raz | [ex03_return_request_handler](../../exercises/m7/ex03_return_request_handler/README.md) |
+| [s04_remove_duplication](s04_remove_duplication/README.md) | 7.4 | Remove Duplication (DRY), klasyfikacja różnic, Extract Function | rabat ilościowy zapisany trzy razy (`double` i pętla, strumień z HALF_EVEN, B2B z opłatą kanału) | [ex04_free_shipping_rule](../../exercises/m7/ex04_free_shipping_rule/README.md) |
+| [s05_break_method](s05_break_method/README.md) | 7.5 | Break Method / Composed Method, Inline Variable, Split Phase | `build` miesza odsiewanie `null`, sortowanie i formatowanie raportu | [ex05_packing_slip](../../exercises/m7/ex05_packing_slip/README.md) |
+| [s06_parameter_object](s06_parameter_object/README.md) | 7.6 | Introduce Parameter Object, obiekt wartości, „parse, don't validate” | `(shopId, from, to, currency)` w trzech metodach, sprawdzenie dat w dwóch, w trzeciej brak | [ex06_money_clump](../../exercises/m7/ex06_money_clump/README.md) |
+| [s07_arrowhead](s07_arrowhead/README.md) | 7.7 | Replace Nested Conditional with Guard Clauses, Extract Method | cztery poziomy `if` w zwrocie, wynik w zmiennej i zapis audytu na końcu | [ex07_parcel_dispatcher](../../exercises/m7/ex07_parcel_dispatcher/README.md) |
+| [s08_design_by_contract](s08_design_by_contract/README.md) | 7.8 | Introduce Design by Contract Checks (require/ensure, przewidziany wynik) | `StockItem.reserve`: ujemna ilość po cichu zwiększa stan, za duża ilość psuje pole przed wyjątkiem | [ex08_gift_card_contract](../../exercises/m7/ex08_gift_card_contract/README.md) |
+| [s09_double_negative](s09_double_negative/README.md) | 7.9 | Remove Double Negative (nazwa twierdząca, Safe Delete, odwrócenie pola) | `!customer.isNotActive() && !coupon.isNotExpired(today)`, pole `notActive`, `Boolean notBlocked` | [ex09_catalog_negatives](../../exercises/m7/ex09_catalog_negatives/README.md) |
+| [s10_god_class](s10_god_class/README.md) | 7.10 | Remove God Classes: test charakteryzujący, typ zamiast `Object[]`, Extract Class / Move Method, fasada | kopia `ShopManager`: cennik, powiadomienia i dziewięć innych zadań w jednej klasie na tablicach `Object[]` | [ex10_warehouse_manager](../../exercises/m7/ex10_warehouse_manager/README.md) |
+| [s11_boolean_parameter](s11_boolean_parameter/README.md) | 7.11 | Remove Boolean Method Parameters (metody nazwane, enum `Header`, `@Deprecated` i Safe Delete) | `export(rows, true, false)` wołane z trzech miejsc | [ex11_shipping_flags](../../exercises/m7/ex11_shipping_flags/README.md) |
+| [s12_middle_man](s12_middle_man/README.md) | 7.12 | Hide Delegate i Remove Middle Man | `order.customer().address().city()` oraz `CustomerDirectory` z ukrytym „Gościem” i pamięcią podręczną | [ex12_payment_facade](../../exercises/m7/ex12_payment_facade/README.md) |
+| [s13_return_asap](s13_return_asap/README.md) | 7.13 | Return ASAP (rozszerzenie klauzul strażniczych), Extract Method | wyszukiwanie SKU ze zmienną wyniku, flagą `found`, licznikiem i dziennikiem po pętli | [ex13_first_bin](../../exercises/m7/ex13_first_bin/README.md) |
 
-Przewodnik prowadzącego: `src/main/resources/md/warsztat/przewodnik/07-zaawansowane-refaktoryzacje.md`. Zadania dla uczestników: `src/main/resources/md/warsztat/zadania/07-zaawansowane-refaktoryzacje.md`.
+Zadania dla uczestników, quiz „objaw → technika” i pytania kontrolne: [`src/main/resources/zadania/07-zaawansowane-refaktoryzacje.md`](../../../../../resources/zadania/07-zaawansowane-refaktoryzacje.md). Tabele „Dobór techniki do objawu” są też w [README sceny s00](s00_contract/README.md).
 
-## Sugerowana kolejność
+Uruchamianie: `scripts/warsztat.sh test m7` (cały moduł), `scripts/warsztat.sh test m7/s07` (jedna scena), `scripts/warsztat.sh diff m7/s07 0 1` (co zmienia krok 1).
 
-1. [s15](s15_behaviourvector/README.md) i [s14](s14_contractchange/README.md): ustawiają język całego modułu. Co obserwuje test i co jest kontraktem?
-2. [s01](s01_breakdependencies/README.md): co zrobić, gdy testu nie da się napisać.
-3. [s02](s02_methodobject/README.md), [s03](s03_breakresponsibilities/README.md), [s04](s04_removeduplication/README.md), [s05](s05_breakmethod/README.md): struktura metod i klas. Porównaj s02 z s05: kiedy obiekt metody, a kiedy zwykłe ekstrakcje.
-4. [s06](s06_parameterobject/README.md), [s07](s07_arrowhead/README.md), [s08](s08_designbycontract/README.md), [s09](s09_doublenegative/README.md): sygnatury i warunki.
-5. [s13](s13_godclass/README.md), [s10](s10_booleanparameter/README.md), [s11](s11_middleman/README.md), [s12](s12_returnasap/README.md): klasy i API. Scena s13 łączy wiele wcześniejszych ruchów w jedną kampanię.
-
-Sceny s03, s05, s09, s11 i s12 dobrze nadają się do samodzielnej pracy: wykonaj zadanie na `start`, a potem porównaj z `stepN` przez `scripts/warsztat.sh diff`.
+Po `scripts/warsztat.sh jump` do kroku, który świadomie zmienia zachowanie albo strukturę sprawdzaną hookiem (s00 krok 3, s04 krok 2+, s06 krok 5, s08 krok 2+, s11 krok 2+ – stan metody `export`, s12 krok 1+ – testy struktury), `StartTest` uruchomiony wprost (⌃⇧R w IntelliJ albo `scripts/warsztat.sh test m7`) pada na teście z hookiem, bo nadal oczekuje stanu start. To zamierzone: pokazuje, co krok zmienił. `scripts/warsztat.sh test m7/sNN` w takim stanie pomija `StartTest` i sprawdza kod przez `StepKTest`. W s01 `StartTest` pomija testy zachowania (`assumeTrue`), dopóki start nie ma szwu.

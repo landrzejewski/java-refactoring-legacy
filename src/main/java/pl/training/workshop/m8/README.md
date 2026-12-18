@@ -1,61 +1,29 @@
-# Moduł 8. Strategie i dobre praktyki - warsztat CineLegacy
+# Część 8. Strategie i dobre praktyki
 
-Jedenaście małych scen w domenie kina CineLegacy. Moduły 4-7 pokazywały przekształcenia pojedynczych metod i klas. Tu chodzi o zmiany, które trwają tygodnie, obejmują większe fragmenty systemu i są prowadzone wtedy, gdy system działa produkcyjnie, a nad kodem pracuje zespół: przyrostowa wymiana implementacji, porządki przy okazji zadań, zmiany gotowe do przeglądu, dokumentowanie decyzji, bramka jakości, wdrożenie etapowe i migracja danych.
+Sceny tej części dotyczą zmian większych niż jedna klasa. Takie zmiany trwają tygodniami, trafiają na produkcję po kawałku i dotykają kodu wielu zespołów. O powodzeniu decyduje tu nie tylko poprawne przekształcenie, ale też sposób wdrażania, uzgadniania, dokumentowania i pilnowania zmian. Dlatego testy scen sprawdzają także przełączniki, tabele tras, raporty cienia, zapisy decyzji, stany bazowe bramek i zgodność danych między wersjami.
 
-## Teoria
-
-**Zmiana przyrostowa zamiast przepisania.** Przepisanie systemu buduje nową wersję obok starej i przełącza wszystko w jednym momencie: przez cały czas budowy nikt nie ma z tego korzyści, a reguły, których nikt nie opisał, wychodzą na jaw dopiero po przełączeniu. Zmiana przyrostowa zastępuje stary kod po kawałku, a każdy kawałek trafia na produkcję. Cztery techniki: Branch by Abstraction wewnątrz aplikacji (s01), Strangler Fig na granicy systemu (s02), Parallel Run obok istniejącej implementacji (s03, s04) i Expand and Contract w danych (s10).
-
-**Każda migracja ma te same elementy (slajd 8.1).** Szew (gdzie kod wybiera starą albo nową ścieżkę), przełącznik (kto i jak zmienia wybór), sygnał poprawności (po czym poznamy, że nowa ścieżka działa), okno wycofania (do kiedy powrót jest bezpieczny) i usunięcie elementów przejściowych. Ostatni element jest najczęściej pomijany, a migracja kończy się dopiero wtedy, gdy z kodu zniknie stara ścieżka, przełącznik i kod pomocniczy. Dlatego wiele scen kończy się krokiem Safe Delete i testem, który sprawdza, że stary kod naprawdę zniknął.
-
-**Refaktoryzacja i migracja to różne rodzaje pracy.** Wydzielenie starego kodu za abstrakcją, port efektów albo zmiana sygnatury nie zmieniają zachowania i potwierdza je test równoważności. Przełączenie na nową implementację, poprawka błędu znalezionego w cieniu czy nowa reguła biznesowa zmieniają zachowanie celowo i potrzebują własnego dowodu: testu kontraktu, raportu rozbieżności, testu różnicowego. Każdy zestaw zmian ma jedną intencję (s06), a porządki przy okazji zadania nie zmieniają zachowania (s05).
-
-**Dokumentacja i narzędzia też są kodem.** Decyzję o trwałych skutkach zapisuje się w ADR, a regułę z ADR zamienia w test architektury (s07). Dokument opisujący stan bieżący powstaje z kodu i jest sprawdzany testem (s11). Lista kontrolna jakości staje się wykonywalną bramką (s08).
-
-**Ryzyko wdrożenia i danych.** Wdrożenie oddziela się od wydania: nowy kod trafia na produkcję wyłączony, a jawna polityka decyduje, kto i kiedy go dostaje (s09). Flaga cofa kod, ale nie cofa danych zapisanych w nowym formacie, dlatego zmiana danych idzie krokami zgodnymi wstecz (s10).
-
-## Jak pracować ze sceną
-
-```
-m8/s01_branchbyabstraction/
-  README.md     opis sceny: teoria, sytuacja, kroki, pułapki, testy
-  *.java        typy wspólne sceny (dane wejściowe, wspólna baza, reguły), z których korzystają wszystkie kroki
-  start/        kod wyjściowy z problemem - tu pracujesz
-  step1..stepN/ gotowy stan po każdym kroku (kompletna kopia, nie łatka)
-src/test/java/pl/training/workshop/m8/s01_branchbyabstraction/
-  S01EquivalenceTest  start i wszystkie kroki zachowują się tak samo tam, gdzie powinny
-  S01SolutionTest     dowód strategii; testy start... dokumentują problem w start
-```
-
-1. Przeczytaj `README.md` sceny i uruchom jej testy: `scripts/warsztat.sh test m8/s01` (Windows: `scripts\warsztat test m8/s01`) albo ⌃R w IntelliJ na klasie testu.
-2. Wykonuj kroki na pakiecie `start`, po każdym uruchom test. Gdy zrobi się czerwony, cofnij ruch, zamiast go naprawiać.
-3. Porównaj swój wynik z gotowym krokiem: `scripts/warsztat.sh diff m8/s01 0 1` (0 = `start`, `--word` podświetla zmiany w linii).
-4. Prowadzący może wstawić gotowy krok do `start`: `next m8/s01`, `prev`, `jump m8/s01 2`, a po scenie `reset m8/s01`.
-
-W tym module część testów dokumentuje stan startowy ("start wysyła dwa maile", "start narusza ADR"). Gdy naprawisz `start`, zrobią się czerwone, a to znaczy, że zadanie jest zrobione. Sceny s07, s08, s10 i s11 czytają pliki źródłowe sceny, więc testy uruchamia się z katalogu głównego repozytorium. Próbki `s08_qualitygate/sample/*` to dane testowe z ustalonymi numerami linii: nie edytuj ich.
-
-Wszystkie sceny modułu naraz: `scripts/warsztat.sh test m8`. Ten sam warsztat w C# i TypeScript: `scripts/warsztat.sh --lang cs ...`, `--lang ts ...`.
-
-## Spis
-
-| Scena | Temat | Techniki | Kroki | Test |
+| Scena | Punkt | Technika | Problem w start | Ćwiczenie |
 | --- | --- | --- | --- | --- |
-| s01 | [s01_branchbyabstraction](s01_branchbyabstraction/README.md) Cennik wklejony w potwierdzenie rezerwacji, bez szwu | Branch by Abstraction: Extract Method, Move Method, Extract Interface, przełącznik, Safe Delete | 4 | `S01EquivalenceTest`, `S01SolutionTest` |
-| s02 | [s02_stranglerfig](s02_stranglerfig/README.md) Stary system wystawiony klientom wprost | Strangler Fig: fasada 1:1, przejmowanie operacji, Safe Delete | 4 | `S02EquivalenceTest`, `S02SolutionTest` |
-| s03 | [s03_parallelrun](s03_parallelrun/README.md) Nowy kalkulator, którego nikt nie porównał z produkcją | Parallel Run, raport rozbieżności, tryb migracji | 4 | `S03EquivalenceTest`, `S03SolutionTest` |
-| s04 | [s04_shadowlimits](s04_shadowlimits/README.md) Cień, który wysyła drugi mail i obciąża kartę drugi raz | Extract Interface (port efektów), przechwycenie efektów, Separate Query from Modifier | 3 | `S04EquivalenceTest`, `S04SolutionTest` |
-| s05 | [s05_boyscout](s05_boyscout/README.md) Wydruk biletu i pokusa "posprzątam wszystko" | Boy Scout Rule: Rename, Extract Method, `String.join`; antyprzykład | 2 | `S05EquivalenceTest`, `S05SolutionTest` |
-| s06 | [s06_reviewableseries](s06_reviewableseries/README.md) "Tani wtorek" w jednym commicie z porządkami | seria commitów: Extract Method, Change Signature, nowa reguła | 3 | `S06EquivalenceTest`, `S06SolutionTest` |
-| s07 | [s07_adr](s07_adr/README.md) Cennik łamie zaakceptowany ADR | ADR, test architektury, Change Signature, Money | 2 | `S07EquivalenceTest`, `S07SolutionTest` |
-| s08 | [s08_qualitygate](s08_qualitygate/README.md) Bramka jakości, która niczego nie sprawdza | wykonywalne kryteria jakości: skan, kompilator, pokrycie, testy | 4 | `S08EquivalenceTest`, `S08SolutionTest` |
-| s09 | [s09_stagedrollout](s09_stagedrollout/README.md) Nowy proces płatności "na flagę" w kodzie | polityka wdrożenia: Extract Class, procent z CRC32, wyłącznik awaryjny | 3 | `S09EquivalenceTest`, `S09SolutionTest` |
-| s10 | [s10_expandcontract](s10_expandcontract/README.md) Nowy format danych bez utraty drogi powrotu | Expand and Contract: dual write, fallback, backfill, contract | 4 | `S10EquivalenceTest`, `S10SolutionTest` |
-| s11 | [s11_livingdocs](s11_livingdocs/README.md) Ręczny opis routingu, który rozjechał się z kodem | dokumentacja żywa: generator i test zgodności | 2 | `S11EquivalenceTest`, `S11SolutionTest` |
+| [s01a_branch_by_abstraction](s01a_branch_by_abstraction/README.md) | 8.1 | gałąź w kodzie: abstrakcja w typach docelowych, stary kod przeniesiony bez zmian, przełącznik domyślnie LEGACY, przełączenie, usunięcie elementów przejściowych | `CheckoutService.quote` liczy koszt dostawy w środku metody na `double`; nie ma gdzie postawić nowego cennika obok starego | [ex01a – VAT od sumy stawki](../../exercises/m8/ex01a_tax_engine/README.md) |
+| [s01b_strangler_fig](s01b_strangler_fig/README.md) | 8.1 | figowiec dusiciel: punkt przechwycenia z tabelą tras (właściciel, warunek usunięcia), pionowe wycinki, format odpowiedzi bez zmian | klienci wołają `LegacyShopApi` bezpośrednio; nie da się przekierować jednej operacji | [ex01b – API zwrotów](../../exercises/m8/ex01b_returns_api/README.md) |
+| [s01c_parallel_run](s01c_parallel_run/README.md) | 8.1 | Separate Query from Modifier, plan skutków (functional core / imperative shell), weryfikacja w cieniu z raportem | `QuoteService.quote` liczy, zapisuje i wysyła e-mail w jednej metodzie; nowej reguły nie da się uruchomić obok starej | [ex01c – PaymentPlan](../../exercises/m8/ex01c_payment_plan/README.md) |
+| [s02_boy_scout](s02_boy_scout/README.md) | 8.2 | zasada harcerza: Rename, Extract Method, usunięcie martwego kodu, pętla na `String.join`, potem funkcja w osobnym commicie | trzeba dopisać „pakowanie na prezent”, a dotykana metoda jest nieczytelna | [ex02 – kod kraju na etykiecie](../../exercises/m8/ex02_shipping_label/README.md) |
+| [s03_preparatory](s03_preparatory/README.md) | 8.3 | refaktoryzacja przygotowawcza w trzech commitach o jednej intencji, opis zmiany (5 pytań), lista recenzenta | reguła Black Friday wymaga daty zamówienia, której reguły rabatów nie znają | [ex03 – punkty w miesiącu urodzin](../../exercises/m8/ex03_birthday_points/README.md) |
+| [s04_adr_living_docs](s04_adr_living_docs/README.md) | 8.4 | ADR, test architektury z samotestem, interfejs słuchacza należący do cennika, rejestr elementów przejściowych i dokument z niego generowany | `pricing` woła wprost `notification`; nikt nie zapisał decyzji, a dokument elementów przejściowych jest nieaktualny | [ex04 – zamówienia a wnętrze lojalności](../../exercises/m8/ex04_orders_loyalty_adr/README.md) |
+| [s05_quality_gate](s05_quality_gate/README.md) | 8.5 | bramka jakości (reguły tekstowe i `javac -Xlint:all`), stan bazowy i zapadka, usuwanie przyczyny ostrzeżeń | `System.out` i TODO w dziedzinie, `switch` z przejściem, surowa lista, przestarzały `Locale` | [ex05 – codemod billing.charge i bramka LocalDate.now()](../../exercises/m8/ex05_codemod_billing/README.md) |
+| [s06_expand_contract](s06_expand_contract/README.md) | 8.6 | flaga jako `RolloutPolicy` (wyłącznik, stałe koszyki, sól z nazwą funkcji), rozszerz i zwęź: schemat, zapis podwójny, idempotentne uzupełnianie, przełączenie odczytu | `name` w jednej kolumnie, powitanie zgaduje imię, „flaga” to stała w kodzie, stara wersja aplikacji czyta `name` | [ex06 – cena jako JSON v2](../../exercises/m8/ex06_price_json/README.md) |
 
-## Sugerowana kolejność
+Zadania dla uczestników: [08-strategie-i-dobre-praktyki.md](../../../../../resources/zadania/08-strategie-i-dobre-praktyki.md).
 
-**Ścieżka krótka (około 80 min):** s01 → s03 → s04 → s06 → s08 → s10. Pełny łuk: szew, weryfikacja w cieniu, bezpieczeństwo efektów, zmiany do przeglądu, narzędzia i dane.
+## Uwagi dla prowadzącego
 
-**Ścieżka pełna (około 125 min):** s01 → s02 → s03 → s04 (strategie migracji), s05 → s06 (porządki i przegląd), s07 → s11 (decyzje i dokumentacja), s08 (bramka jakości), s09 → s10 (wdrożenie i dane).
+- **Świadome zmiany zachowania w krokach.** Obsługują je hooki w klasie kontraktu:
+  - s01a `step3`: przełączenie na nowy cennik (`engineFor`);
+  - s01b: plan tras (`expectedHandler`);
+  - s01c `step3`: raport cienia (`runsShadow`);
+  - s06: polityka powitania, zapis podwójny i uzupełnianie.
 
-Sceny są niezależne, ale kilka korzysta z siebie nawzajem: s04 zaczyna tam, gdzie kończy się teza s03 (cień jest bezpieczny tylko dla czystych obliczeń), s11 dokumentuje routing fasady z s02, a s07 i s11 razem pokazują podział na dokumentację historyczną i żywą.
+  Dodatkowe testy mają tylko niektóre podklasy kroków: s01a `Step4Test` (sprzątanie), s02 i s03 `Step3Test` (funkcja), s04 `Step4Test` (dokument generowany), s06 `Step4Test` (przełącznik odczytu). Po `scripts/warsztat.sh next` testy `StartTest` w tych scenach przestają pasować do kodu. Pokazuj wtedy `StepKTest`.
+- **Testy pomijane.** Testy elementów, które pojawiają się w późniejszym kroku, są we wcześniejszych wariantach pomijane przez `assumeTrue` z podanym powodem. Dotyczy to punktu przechwycenia (s01b), abstrakcji (s01a), ADR i rejestru (s04), stanu bazowego (s05) i uzupełniania (s06).
+- **Pliki poza Javą w wariantach.** ADR (`adr/`), dokument elementów przejściowych (`docs/`) i stan bazowy (`quality-baseline.txt`) leżą w katalogu wariantu, więc `scripts/warsztat.sh` kopiuje je razem z kodem.
+- **s05 kompiluje kod w teście.** Bramka uruchamia `javac -Xlint:all` przez `javax.tools`, więc wymaga JDK, a nie samego JRE. Pierwszy przebieg trwa około sekundy.

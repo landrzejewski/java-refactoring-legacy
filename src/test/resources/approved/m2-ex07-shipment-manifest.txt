@@ -1,0 +1,8 @@
+# manifest wysylek
+# wygenerowano: <czas>
+paczka;przewoznik;waga_kg;miasto
+P-1001;COURIER;2,5;POZNAŃ
+P-1002;EXPRESS;12,3;KRAKÓW
+P-1003;COURIER;0,4;ŁÓDŹ
+P-1004;PICKUP_POINT;7,0;GDAŃSK
+# razem: 4 paczek, 22,1 kg

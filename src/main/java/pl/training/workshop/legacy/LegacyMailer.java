@@ -4,11 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * "Serwer SMTP" starego systemu - statyczna skrzynka nadawcza.
- *
- * <p>Statyczne metody nie mają szwu: kodu, który z nich korzysta, nie da się przetestować z innym
- * nadawcą. Tutaj pomaga tylko to, że skrzynka {@link #SENT} jest publiczna, więc golden master
- * może ją odczytać. W prawdziwym systemie byłby to wywołany na żywo serwer poczty (m7/s01, m7/s15).
+ * Stary serwer poczty wołany statycznie z każdego miejsca systemu. Wywołanie statyczne nie jest szwem
+ * (slajd 2.8): kodu, który go używa, nie da się przetestować bez wysyłania „prawdziwej” poczty. Tutaj poczta
+ * trafia do statycznej skrzynki {@link #SENT}, żeby test golden master mógł ją przeczytać.
  */
 public final class LegacyMailer {
     public static final List<String> SENT = new ArrayList<>();
@@ -17,10 +15,10 @@ public final class LegacyMailer {
     }
 
     public static void send(String to, String subject, String body) {
-        SENT.add("MAIL to=" + to + " subject=" + subject + " body=" + body);
+        SENT.add("to=" + to + " | " + subject + " | " + body);
     }
 
-    public static void sms(String phone, String text) {
-        SENT.add("SMS to=" + phone + " text=" + text);
+    public static void reset() {
+        SENT.clear();
     }
 }

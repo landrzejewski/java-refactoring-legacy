@@ -1,0 +1,19 @@
+ZAM-1
+ZAM-2
+błąd: płatność odrzucona dla K-2
+ZAM-3
+ZAM-4
+charge K-1 199.29
+mail anna@example.com | Zamówienie ZAM-1 | Do zapłaty 199.29 zł, w tym dostawa 14.99 zł
+charge K-2 422.50
+mail magazyn@shop.example | Niski stan | EKSPRES zostało 2
+mail magazyn@shop.example | Niski stan | KUBEK zostało 2
+mail jan@example.com | Zamówienie ZAM-2 | Do zapłaty 422.50 zł, w tym dostawa 0 zł
+charge DECLINED K-2 1024.86
+charge K-2 1024.86
+mail jan@example.com | Zamówienie ZAM-3 | Do zapłaty 1024.86 zł, w tym dostawa 0 zł
+charge K-1 698.00
+mail magazyn@shop.example | Niski stan | EKSPRES zostało 0
+mail anna@example.com | Zamówienie ZAM-4 | Do zapłaty 698.00 zł, w tym dostawa 0 zł
+stany: KAWA=6 KUBEK=2 EKSPRES=0
+zamówienia: K-1=2 K-2=2

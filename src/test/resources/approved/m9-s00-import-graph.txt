@@ -1,0 +1,5 @@
+orders uses catalog.CatalogService
+orders uses catalog.Product
+payments uses loyalty.LoyaltyService
+reports uses catalog.CatalogService
+reports uses catalog.Product

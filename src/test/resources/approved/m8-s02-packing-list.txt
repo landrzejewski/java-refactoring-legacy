@@ -1,0 +1,9 @@
+LISTA PAKOWANIA ZAM-7
+Klient: Firma Sp. z o.o.
+----------------------------------------
+MUG-1      Kubek                    x2
+BOOK-1     Refaktoryzacja           x1
+CABLE-1    Kabel USB                x3
+----------------------------------------
+SKU: MUG-1, BOOK-1, CABLE-1
+Sztuk razem: 6

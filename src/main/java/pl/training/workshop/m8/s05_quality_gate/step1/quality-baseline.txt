@@ -1,0 +1,13 @@
+# Stan bazowy bramki jakości (slajd 8.5, „zapadka”). Znane naruszenia z dnia włączenia bramki.
+# Format: plik reguła treść-linii (bez numeru linii, żeby przesunięcia kodu nie unieważniały listy).
+# Lista może tylko maleć: naprawione naruszenie usuwa się z listy w tym samym commicie.
+DeliveryZones.java SYSTEM_OUT System.out.println("strefa " + zone + " dla " + country);
+DeliveryZones.java TODO // TODO strefa Z4 dla Skandynawii
+DeliveryZones.java javac[fallthrough] case "DE":
+DeliveryZones.java javac[deprecation] return String.format(new Locale("pl", "PL"), "%s: %.2f zł", zoneOf(country), feeFor(country));
+DeliveryZones.java javac[rawtypes] List countries = new ArrayList();
+DeliveryZones.java javac[unchecked] countries.add("PL");
+DeliveryZones.java javac[unchecked] countries.add("CZ");
+DeliveryZones.java javac[unchecked] countries.add("SK");
+DeliveryZones.java javac[unchecked] countries.add("DE");
+DeliveryZones.java javac[unchecked] return countries;
