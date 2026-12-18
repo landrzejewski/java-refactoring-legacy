@@ -1,6 +1,10 @@
 package pl.training.workshop.m9.s05_domainevents;
 
-/** Przełączniki awarii dla testów (stabilna część sceny). */
+/**
+ * Przełączniki awarii dla testów, wspólne dla wszystkich wariantów. {@code loyaltyDown} udaje niedziałający
+ * program lojalnościowy, a {@code crashBeforeMarking} udaje proces dostarczający, który pada w najgorszym możliwym
+ * momencie. Bez nich nie da się powtarzalnie pokazać, czym różnią się kroki.
+ */
 public final class Faults {
     private boolean loyaltyDown;
     private boolean crashBeforeMarking;

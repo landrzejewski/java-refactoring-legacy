@@ -3,8 +3,20 @@ package pl.training.workshop.m6.s03_typecode.start;
 import pl.training.workshop.shared.Money;
 
 /**
- * Start: format seansu jako surowy int (1=2D, 2=3D, 3=IMAX). Wiedza o kodzie rozproszona
- * w trzech metodach, a needsGlasses w ogóle nie waliduje kodu. Plik CSV przechowuje int.
+ * Start: odczyt wiersza repertuaru z CSV, w którym format seansu to surowy {@code int} (1=2D, 2=3D, 3=IMAX).
+ *
+ * <p>Co jest nie tak:
+ * <ul>
+ *   <li>Kod typu: {@code formatCode} to zwykła liczba. Kompilator przepuści każdy {@code int},
+ *       także 7 albo liczbę miejsc pomyloną z formatem.</li>
+ *   <li>Wiedza o formacie jest rozrzucona: etykieta, cena i okulary to trzy osobne metody,
+ *       każda z własnym {@code switch} albo porównaniem i własną gałęzią {@code default}.</li>
+ *   <li>{@code needsGlasses} w ogóle nie waliduje kodu - dla 7 odpowie "nie". Dziś ratuje ją tylko to,
+ *       że {@code label} jest wołane wcześniej i rzuca wyjątek.</li>
+ * </ul>
+ *
+ * <p>Na co patrzeć: plik CSV musi dalej zawierać tę samą liczbę ({@code Diuna;3}). To granica trwałości -
+ * dane zapisane wczoraj muszą wczytać się jutro. Komunikat "unknown format code" też jest częścią zachowania.
  */
 public final class ScreeningCsv {
     public static final int FORMAT_2D = 1;
@@ -40,7 +52,7 @@ public final class ScreeningCsv {
     }
 
     private boolean needsGlasses(int formatCode) {
-        return formatCode == FORMAT_3D;
+        return formatCode == FORMAT_3D; // brak walidacji: każdy inny int, także 7, znaczy "bez okularów"
     }
 
     private String toCsv(String title, int formatCode) {

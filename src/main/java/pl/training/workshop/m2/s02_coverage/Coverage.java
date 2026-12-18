@@ -6,6 +6,10 @@ import java.util.TreeSet;
 /**
  * Miniaturowy licznik pokrycia (stabilny): pokazuje, co zlicza narzędzie w rodzaju JaCoCo.
  * Warunek ma dwie gałęzie, a linia jest pokryta już wtedy, gdy wykonano ją choć raz.
+ *
+ * <p>JaCoCo dopisuje takie liczniki do kodu bajtowego. Tutaj {@link TracedRefundPolicy} woła je ręcznie,
+ * żeby było widać, co dokładnie się liczy. Ważne: licznik nie wie nic o asercjach. Zapisuje tylko,
+ * że kod się wykonał, a nie że ktoś sprawdził jego wynik.
  */
 public final class Coverage {
     private final Set<Integer> lines = new TreeSet<>();
@@ -16,7 +20,7 @@ public final class Coverage {
     }
 
     boolean branch(String condition, boolean result) {
-        branches.add(condition + "=" + result);
+        branches.add(condition + "=" + result); // gałąź to para (warunek, wynik): każdy if ma dwie
         return result;
     }
 

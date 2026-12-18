@@ -29,6 +29,13 @@ final class S06ArchitectureTest {
     }
 
     @Test
+    void step3RemovesTheCycleWithEvents() {
+        var map = new ModuleMap(SCENE.resolve("step3"));
+        assertEquals(List.of(), map.tables());
+        assertEquals(List.of(), map.cycles());
+    }
+
+    @Test
     void step4AllowsOnlyTheseDependencies() {
         var map = new ModuleMap(SCENE.resolve("step4"));
         assertEquals(List.of(

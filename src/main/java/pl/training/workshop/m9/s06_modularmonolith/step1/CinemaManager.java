@@ -13,8 +13,13 @@ import pl.training.workshop.m9.s06_modularmonolith.step1.sales.BookingRepository
 import pl.training.workshop.m9.s06_modularmonolith.step1.sales.BookingService;
 
 /**
- * Krok 1: klasy trafiają do modułów nazwanych od obszarów biznesu, a CinemaManager zostaje samą fasadą.
- * Ciała metod przeniesiono bez zmian. Moduły nadal spotykają się w globalnej bazie LegacyDb.
+ * Krok 1 (Move Class, Move Method): klasy trafiają do modułów nazwanych od obszarów biznesu, a
+ * {@code CinemaManager} zostaje samą fasadą o niezmienionym publicznym API. Metody {@code book}, {@code pay},
+ * {@code cancel}, {@code expireOld} i {@code use} przeszły do {@code sales.BookingService}, a {@code addScreening}
+ * i {@code freeSeats} do {@code repertoire.Screenings}. Ciała metod przeniesiono bez zmian.
+ *
+ * <p>Co zostaje: moduły nadal spotykają się w globalnej bazie {@code LegacyDb}, która leży poza modułami.
+ * S06ArchitectureTest pokazuje stan bez upiększeń: sprzedaż zna wszystkie trzy mapy i jest w cyklu z powiadomieniami.
  */
 public class CinemaManager {
     /** Hak dla testów dodany "na chwilę" w 2019 roku. */

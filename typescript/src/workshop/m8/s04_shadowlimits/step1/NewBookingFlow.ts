@@ -3,7 +3,7 @@ import type { BookingRequest } from '../BookingRequest.js';
 import type { Effects } from './Effects.js';
 
 /**
- * Krok 1: Parameterize Constructor - efekty przez port Effects zamiast Infrastructure.
+ * Krok 1: Extract Interface - efekty przez port Effects zamiast Infrastructure.
  * Refaktoryzacja przygotowawcza: z prawdziwym adapterem zachowanie (także błędne) jest takie samo.
  */
 export class NewBookingFlow {

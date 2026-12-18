@@ -7,8 +7,19 @@ import pl.training.workshop.m7.s03_breakresponsibilities.BookingRequest;
 import pl.training.workshop.m7.s03_breakresponsibilities.Outbox;
 
 /**
- * Start: jedna metoda, trzy powody zmiany - reguły walidacji (dział obsługi),
- * cennik (dział finansów) i treść powiadomienia (marketing). Komentarze dzielą ją na klastry.
+ * Start: jedna metoda book() z trzema powodami zmiany.
+ *
+ * Co jest nie tak: w jednej metodzie żyją reguły trzech różnych działów kina:
+ * - walidacja (dział obsługi klienta): e-mail, lista miejsc, format numeru miejsca,
+ * - wycena (dział finansów): cena formatu i dopłata VIP,
+ * - powiadomienie (marketing): treść wiadomości wysyłanej do Outbox.
+ * Komentarze w kodzie dzielą metodę na te trzy klastry, a każdy klaster ma własne zmienne.
+ *
+ * Dlaczego to boli: zmiana treści maila, zlecona przez marketing, wymaga edycji metody,
+ * w której leży też cennik. Dwie osoby pracujące nad zgłoszeniami różnych działów
+ * zmieniają te same linie i wchodzą sobie w drogę przy scalaniu.
+ *
+ * Gdzie patrzeć: zmienna vipSeats powstaje w wycenie, a potrzebuje jej dopiero powiadomienie.
  */
 public final class BookingDesk {
     private final Outbox outbox;

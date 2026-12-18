@@ -3,7 +3,7 @@ package pl.training.workshop.m9.s02_tableownership.step2.loyalty;
 import pl.training.workshop.m9.s02_tableownership.Database;
 import pl.training.workshop.m9.s02_tableownership.Database.Row;
 
-/** Jedyny moduł, który zna tabelę loyalty_points i reguły naliczania punktów. */
+/** Krok 2: bez zmian względem kroku 1. */
 public final class Loyalty {
     private static final int FREE_TICKET = 10;
 

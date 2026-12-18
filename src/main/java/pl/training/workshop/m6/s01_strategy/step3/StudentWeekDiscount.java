@@ -2,7 +2,11 @@ package pl.training.workshop.m6.s01_strategy.step3;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: tydzień studenta - student 50%, pozostali jak w programie standardowym. */
+/**
+ * Krok 3: strategia konkretna programu STUDENT_WEEK - bez zmian od kroku 2. Student 50%,
+ * pozostałe typy biletów liczy strategia {@code fallback}, którą {@link DiscountPrograms} ustawia
+ * na współdzieloną {@link StandardDiscount}.
+ */
 public final class StudentWeekDiscount implements DiscountPolicy {
     private final DiscountPolicy fallback;
 

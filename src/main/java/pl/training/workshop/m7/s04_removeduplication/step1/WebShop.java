@@ -5,8 +5,15 @@ import java.math.RoundingMode;
 import java.util.List;
 
 /**
- * Krok 1: ujednolicenie zapisu - ten sam kształt, te same nazwy i stałe co w BoxOffice.
- * Zachowanie bez zmian: jedyna różnica (HALF_EVEN) stoi teraz w jednej, widocznej linii.
+ * Krok 1: ujednolicenie zapisu sklepu do postaci kasy, bez zmiany wyników.
+ *
+ * Co się zmieniło: strumień zastąpiła pętla, dzielenie x*10/100 mnożenie przez 0.10
+ * z setScale, nazwy i stałe są takie jak w BoxOffice. Oba zapisy dają tę samą wartość,
+ * bo mnożenie BigDecimal przez 0.10 jest dokładne, a zaokrąglamy tym samym trybem.
+ *
+ * Co to daje: po tym kroku obie klasy różnią się tylko tym, co naprawdę jest różne:
+ * opłatą 2.00 za bilet (celowa różnica kanału) i trybem zaokrąglenia rabatu (status nieznany).
+ * Tę drugą różnicę musi rozstrzygnąć właściciel reguły, nie programista.
  */
 public final class WebShop {
     private static final int GROUP_SIZE = 10;
@@ -19,7 +26,7 @@ public final class WebShop {
             tickets = tickets.add(price);
         }
         if (ticketPrices.size() >= GROUP_SIZE) {
-            BigDecimal discount = tickets.multiply(GROUP_DISCOUNT).setScale(2, RoundingMode.HALF_EVEN);
+            BigDecimal discount = tickets.multiply(GROUP_DISCOUNT).setScale(2, RoundingMode.HALF_EVEN); // jedyna różnica
             tickets = tickets.subtract(discount);
         }
         BigDecimal fees = FEE.multiply(BigDecimal.valueOf(ticketPrices.size()));

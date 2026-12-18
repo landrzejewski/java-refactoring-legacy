@@ -5,12 +5,12 @@ import type { Ticket } from './Ticket.js';
 // ich utworzyć ani zaimportować. TypeScript nie ma widoczności pakietowej z Javy, więc
 // StandardTicket i VipTicket przeniesione z osobnych plików tutaj, obok fabryki.
 
-/** Krok 3: klasa prywatna modułu - zwykłe miejsce (w Javie: rekord pakietowy). */
+/** Krok 3: klasa prywatna modułu - zwykłe miejsce (w Javie: klasa pakietowa). */
 class StandardTicket implements Ticket {
   constructor(
-    readonly title: string,
-    readonly base: Money,
-    readonly row: number,
+    private readonly title: string,
+    private readonly base: Money,
+    private readonly row: number,
   ) {}
 
   price(): Money {
@@ -22,12 +22,12 @@ class StandardTicket implements Ticket {
   }
 }
 
-/** Krok 3: klasa prywatna modułu, miejsce VIP: +10.00 (w Javie: rekord pakietowy). */
+/** Krok 3: klasa prywatna modułu, miejsce VIP: +10.00 (w Javie: klasa pakietowa). */
 class VipTicket implements Ticket {
   constructor(
-    readonly title: string,
-    readonly base: Money,
-    readonly row: number,
+    private readonly title: string,
+    private readonly base: Money,
+    private readonly row: number,
   ) {}
 
   price(): Money {

@@ -3,7 +3,10 @@ package pl.training.workshop.m9.s04_aggregate.step2;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Jak baza danych: find oddaje kopię, a save zapisuje cały agregat. Wygrywa ostatni zapis. */
+/**
+ * Krok 2: jak baza danych: {@code find} oddaje kopię, a {@code save} zapisuje cały agregat. Wygrywa ostatni
+ * zapis, bo nic nie sprawdza, czy stan w bazie zmienił się od odczytu.
+ */
 public final class ScreeningRepository {
     private final Map<String, Map<String, String>> rows = new HashMap<>();
 

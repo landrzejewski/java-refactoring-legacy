@@ -1,6 +1,9 @@
 package pl.training.workshop.m3.s10_isp.step1;
 
-/** Krok 1: kasa zależy tylko od roli TicketSales. */
+/**
+ * Klient: kasa. Od kroku 1 zależy tylko od roli {@link TicketSales} (Change Signature
+ * konstruktora), więc jej fake w teście ma dwie metody zamiast ośmiu. Treść metod bez zmian.
+ */
 public final class CashDesk {
     private final TicketSales backOffice;
 

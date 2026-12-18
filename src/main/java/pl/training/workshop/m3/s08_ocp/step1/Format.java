@@ -1,6 +1,10 @@
 package pl.training.workshop.m3.s08_ocp.step1;
 
-/** Krok 1: Replace Type Code with Enum - zamknięty, znany kompilatorowi zbiór formatów. */
+/**
+ * Krok 1: Replace Type Code with Enum. Zamknięty, znany kompilatorowi zbiór formatów. Każda stała
+ * pamięta swój kod tekstowy, a {@link #parse} zamienia kod na stałą i odrzuca nieznany kod w jednym
+ * miejscu, z tym samym komunikatem co wcześniej.
+ */
 public enum Format {
     TWO_D("2D"), THREE_D("3D"), IMAX("IMAX");
 

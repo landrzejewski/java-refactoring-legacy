@@ -3,8 +3,11 @@ package pl.training.workshop.m4.s09_extractclass.step3;
 import java.util.Locale;
 
 /**
- * Krok 2 (bez zmian w kroku 3): Move Method {@code contact} i {@code formattedPhone} do Customer.
- * Klient sam wie, jak się go przedstawia - dane i zachowanie mają jednego właściciela.
+ * Klient od kroku 2: dane i zachowanie mają jednego właściciela.
+ *
+ * <p>contactLine i formattedPhone przeszły tu z Booking (Move Method). Obie czytają własne pola,
+ * a formattedPhone może być prywatne, bo używa go tylko contactLine. Rekord nie zna Booking,
+ * więc nie ma cyklu zależności.
  */
 public record Customer(String name, String email, String phone) {
     public String contactLine() {

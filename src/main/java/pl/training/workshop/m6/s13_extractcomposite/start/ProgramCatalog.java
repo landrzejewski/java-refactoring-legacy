@@ -1,6 +1,9 @@
 package pl.training.workshop.m6.s13_extractcomposite.start;
 
-/** Start: klient budujący programy wydarzeń. */
+/**
+ * Start: klient - buduje programy wydarzeń, także zagnieżdżone ("Noc kina" zawiera blok
+ * krótkich metraży). Punkt wejścia testów; nie zmienia się w żadnym kroku.
+ */
 public final class ProgramCatalog {
     public ProgramItem find(String code) {
         return switch (code) {

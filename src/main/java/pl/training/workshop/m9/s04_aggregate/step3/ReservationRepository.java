@@ -3,6 +3,7 @@ package pl.training.workshop.m9.s04_aggregate.step3;
 import java.util.HashMap;
 import java.util.Map;
 
+/** Repozytorium rezerwacji bez kontroli wersji: rezerwacji nie zmieniają równocześnie dwie osoby. */
 public final class ReservationRepository {
     private final Map<String, Reservation> rows = new HashMap<>();
 

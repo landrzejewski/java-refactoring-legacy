@@ -2,7 +2,9 @@ package pl.training.workshop.m5.s03_pushdown.step1;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 1: bez zmian - override rzucający wyjątek jeszcze jest. */
+/**
+ * Krok 1 sceny s03: bez zmian. Override rzucający wyjątek jeszcze jest.
+ */
 public final class StudentTicket extends Ticket {
     public StudentTicket(Money basePrice) {
         super(basePrice);

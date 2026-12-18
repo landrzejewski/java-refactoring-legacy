@@ -2,7 +2,12 @@ package pl.training.workshop.m5.s06_extractinterface.start;
 
 import pl.training.workshop.shared.Money;
 
-/** Start: przekąska z baru - te same dwie operacje co w Ticket, ale bez wspólnego typu. */
+/**
+ * Stan wyjściowy sceny s06: przekąska z baru.
+ *
+ * Ma te same dwie operacje co {@link Ticket} (cena brutto i stawka VAT, tu 23%), ale z biletem
+ * nie łączy jej żaden wspólny typ.
+ */
 public final class Snack {
     private final String name;
     private final Money price;

@@ -9,9 +9,11 @@ import java.util.TreeMap;
 import pl.training.workshop.m3.s07_srp.Sale;
 
 /**
- * Krok 1: Extract Method według aktora - sekcja księgowości i sekcja marketingu.
- * Komentarze "// księgowość" i "// marketing" stały się nazwami metod.
- * Wspólny helper {@code revenue} nadal łączy obu aktorów.
+ * Krok 1: Extract Method według aktora. Blok "księgowość" to teraz {@link #accountingSection}, blok
+ * "marketing" to {@link #marketingSection}, a {@code render} tylko skleja ich wyniki. Komentarze
+ * zniknęły, bo zastąpiły je nazwy metod.
+ * <p>Zachowanie bez zmian, dokument identyczny co do znaku. Co zostaje: helper {@code revenue} nadal
+ * łączy oba światy. Rozdzielimy go w kroku 2, zanim wydzielimy klasy.
  */
 public final class DailyReport {
     public String render(List<Sale> sales) {

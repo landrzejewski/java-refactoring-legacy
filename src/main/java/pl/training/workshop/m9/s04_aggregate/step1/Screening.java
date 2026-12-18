@@ -6,8 +6,11 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /**
- * Korzeń agregatu: jedyna droga do zmiany miejsc. Reguły są w jednym miejscu, a metoda reserve
- * albo wykonuje całą zmianę, albo rzuca wyjątek i niczego nie zmienia.
+ * Krok 1: korzeń agregatu i jedyna droga do zmiany miejsc. Reguły są w jednym miejscu, a {@code reserve} najpierw
+ * sprawdza wszystko, potem zmienia, więc albo wykonuje całą zmianę, albo rzuca wyjątek i niczego nie zmienia.
+ *
+ * <p>Encapsulate Collection: gettery żywych kolekcji zniknęły, {@code takenSeats} oddaje kopię. Na zewnątrz są tylko
+ * operacje dziedzinowe: zarezerwuj, anuluj, odczytaj.
  */
 public final class Screening {
     private static final int ROWS = 3;
@@ -29,6 +32,7 @@ public final class Screening {
         if (seatsOf(customer) + seats.size() > LIMIT_PER_CUSTOMER) {
             throw new ReservationRefused("limit " + LIMIT_PER_CUSTOMER + " seats");
         }
+        // zmiana dopiero po sprawdzeniu wszystkich reguł, więc nie ma czego wycofywać
         taken.addAll(seats);
         Reservation reservation = new Reservation(id, this, customer, List.copyOf(seats));
         reservations.add(reservation);

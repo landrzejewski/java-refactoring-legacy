@@ -5,7 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Sprzedaż kończy swoją pracę sama: obciąża kartę, zmienia status i zapisuje zdarzenie do wysłania. */
+/** Krok 3: bez zmian względem kroku 2. Idempotentność to sprawa odbiorców, nie nadawcy. */
 public final class Sales {
     private final Map<String, Booking> bookings = new LinkedHashMap<>();
     private final List<String> cardCharges = new ArrayList<>();

@@ -4,8 +4,14 @@ import pl.training.workshop.m8.s03_parallelrun.TicketQuery;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 2: wynik porównania trafia do VerificationReport (co, dla jakiego wejścia, ile).
- * Klient nadal dostaje wynik legacy - raport jest dowodem do decyzji o przełączeniu.
+ * Krok 2: licznik zastąpiony raportem (Extract Method {@code verify} + typowane zdarzenia).
+ * <p>
+ * Co się zmieniło: {@code verify} zwraca jedno ze zdarzeń {@link VerificationReport} - zgodność,
+ * rozbieżność z obiema cenami albo awarię kandydata z komunikatem - a {@code price} tylko je
+ * zapisuje. Raport można podać w konstruktorze, więc test (albo monitoring) go odczyta.
+ * Co bez zmian: klient nadal dostaje wynik legacy.
+ * <p>
+ * Raport jest dowodem do decyzji: widać w nim dane wejściowe i oba wyniki, a nie samą liczbę.
  */
 public final class PriceService {
     private final LegacyPriceCalculator legacy = new LegacyPriceCalculator();

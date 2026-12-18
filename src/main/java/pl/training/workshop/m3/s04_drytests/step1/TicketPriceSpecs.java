@@ -10,9 +10,15 @@ import pl.training.workshop.m3.s04_drytests.Tariff;
 import pl.training.workshop.m3.s04_drytests.TicketPrice;
 
 /**
- * Krok 1: DAMP zamiast szyfru - każdy przypadek ma nazwę i jawne dane wejściowe,
- * a komunikat mówi, co się nie zgadza. Czytelniej, ale oczekiwanie nadal liczy
- * {@link #expectedFromTariff}, czyli kopia algorytmu produkcyjnego.
+ * Krok 1: DAMP zamiast szyfru. Każdy przypadek ma nazwę zdaniem z regulaminu i jawne dane wejściowe
+ * (format, typ biletu, godzina), a {@code check} sam dopisuje komunikat z nazwą przypadku,
+ * oczekiwaną i faktyczną ceną.
+ * <p>Co jeszcze się zmieniło: wyliczenie oczekiwania trafiło do osobnej metody
+ * {@link #expectedFromTariff} (Extract Method). Teraz widać wprost, że test powtarza algorytm
+ * produkcyjny.
+ * <p>Czego ten krok nie naprawia: wyrocznia nadal nie jest niezależna. Z błędną taryfą krok 1 wciąż
+ * nic nie zgłasza (pokazuje to {@code S04SpecsTest.step1IsReadableButStillBlindToTheBug}). To
+ * zostaje na krok 2.
  */
 public final class TicketPriceSpecs {
     public List<String> run(TicketPrice price) {
@@ -26,7 +32,7 @@ public final class TicketPriceSpecs {
 
     private void check(TicketPrice price, String example, String format, String type, LocalTime start,
                        List<String> failures) {
-        BigDecimal expected = expectedFromTariff(price.tariff(), format, type, start);
+        BigDecimal expected = expectedFromTariff(price.tariff(), format, type, start); // wciąż kopia algorytmu
         BigDecimal actual = price.of(format, type, start);
         if (actual.compareTo(expected) != 0) {
             failures.add(example + ": oczekiwano " + expected + ", jest " + actual);

@@ -10,7 +10,10 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Test samego narzędzia na stałej próbce kodu. */
+/**
+ * Test samego narzędzia na stałej próbce kodu: import z własnego modułu i import z JDK nie są zależnościami,
+ * import z gwiazdką jest, a cykl wykrywa się także wtedy, gdy prowadzi przez kilka modułów.
+ */
 final class ModuleMapTest {
     @TempDir
     Path dir;
@@ -29,14 +32,16 @@ final class ModuleMapTest {
                 """);
         write("reports/Reports.java", """
                 import app.step1.sales.Sales;
+                import app.step1.loyalty.*;
                 class Reports { }
                 """);
 
         var map = new ModuleMap(dir.resolve("step1"));
 
-        assertEquals(List.of("loyalty -> sales", "reports -> sales", "sales -> loyalty"), map.dependencies());
+        assertEquals(List.of("loyalty -> sales", "reports -> loyalty", "reports -> sales", "sales -> loyalty"), map.dependencies());
         assertEquals(List.of("loyalty <-> sales"), map.cycles());
-        assertEquals(List.of("loyalty uses sales.Sales", "reports uses sales.Sales", "sales uses loyalty.Loyalty"),
+        assertEquals(List.of("loyalty uses sales.Sales", "reports uses loyalty.*", "reports uses sales.Sales",
+                        "sales uses loyalty.Loyalty"),
                 map.foreignTypes());
         assertEquals(List.of("loyalty: BOOKINGS, loyalty_points", "sales: bookings, loyalty_points"), map.tables());
     }

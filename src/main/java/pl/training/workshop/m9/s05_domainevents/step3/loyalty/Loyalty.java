@@ -7,7 +7,11 @@ import pl.training.workshop.m9.s05_domainevents.Faults;
 import pl.training.workshop.m9.s05_domainevents.step3.events.ProcessedEvents;
 import pl.training.workshop.m9.s05_domainevents.step3.sales.TicketsPaid;
 
-/** Odbiorca idempotentny: drugie dostarczenie tego samego zdarzenia niczego nie zmienia. */
+/**
+ * Krok 3: odbiorca idempotentny. Drugie dostarczenie tego samego zdarzenia niczego nie zmienia.
+ * Identyfikator dopisuje dopiero po naliczeniu punktów, więc gdy {@code checkLoyalty} rzuci wyjątek,
+ * zdarzenie zostanie obsłużone przy następnej próbie.
+ */
 public final class Loyalty {
     private final Map<String, Integer> points = new HashMap<>();
     private final ProcessedEvents processed = new ProcessedEvents();
@@ -18,6 +22,7 @@ public final class Loyalty {
     }
 
     public void on(TicketsPaid event) {
+        // bookingId jest tu identyfikatorem zdarzenia: jedna rezerwacja = jedno TicketsPaid
         if (processed.contains(event.bookingId())) {
             return;
         }

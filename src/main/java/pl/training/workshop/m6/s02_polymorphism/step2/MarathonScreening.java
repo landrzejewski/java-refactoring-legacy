@@ -2,7 +2,9 @@ package pl.training.workshop.m6.s02_polymorphism.step2;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 2: maraton - bez zmian względem kroku 1, poza konstruktorem bazy. */
+/**
+ * Krok 2: maraton - bez zmian względem kroku 1 poza wywołaniem konstruktora bazy, który przyjmuje już tylko tytuł.
+ */
 public final class MarathonScreening extends Screening {
     private final int films;
 

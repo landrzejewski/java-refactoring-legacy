@@ -1,6 +1,9 @@
 package pl.training.workshop.m6.s13_extractcomposite.step1;
 
-/** Krok 1: pole children, add i children() podciągnięte do CompositeProgramItem. */
+/**
+ * Krok 1: blok jako podklasa {@link CompositeProgramItem}. Obsługa dzieci zniknęła stąd tak samo
+ * jak z {@link Marathon}; pętla sumująca i opis są jeszcze powielone.
+ */
 public final class ShortsBlock extends CompositeProgramItem {
     private final String name;
 

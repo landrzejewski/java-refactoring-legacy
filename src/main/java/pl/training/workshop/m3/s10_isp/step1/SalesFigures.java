@@ -2,7 +2,10 @@ package pl.training.workshop.m3.s10_isp.step1;
 
 import java.math.BigDecimal;
 
-/** Krok 1: rola z perspektywy raportu. */
+/**
+ * Rola z perspektywy raportu sprzedaży: przychód dnia i liczba biletów na tytuł.
+ * <p>Powstała w kroku 1 przez Extract Interface z {@code CinemaAdminService}.
+ */
 public interface SalesFigures {
     BigDecimal dailyRevenue();
 

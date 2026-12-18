@@ -3,9 +3,13 @@ package pl.training.workshop.m7.s13_godclass.step3;
 import java.time.LocalDateTime;
 
 /**
- * Krok 3: rezerwacja jako typ zamiast Object[] {screeningId, email, phone, seats, types, web,
- * total, status, createdAt, card, ticketsSum}. Status zostaje kodem int jak w legacy -
- * zamiana na enum to kolejny, osobny krok.
+ * Rezerwacja jako typ zamiast Object[] {screeningId, email, phone, seats, types, web,
+ * total, status, createdAt, card, ticketsSum} (krok 3).
+ *
+ * Każdy magiczny indeks dostał nazwę: b[7] to status(), b[10] to ticketsSum(), b[9] to card().
+ * Od teraz pomyłkę w nazwie pola wyłapie kompilator. Status zostaje kodem int jak w legacy,
+ * bo zamiana na enum to kolejny, osobny krok. Pola web i types nikt dziś nie czyta,
+ * ale zostają, bo należały do zapisanego rekordu.
  */
 final class Booking {
     // status: 0 = NEW, 1 = PAID, 2 = USED, 3 = EXPIRED, 4 = CANCELLED

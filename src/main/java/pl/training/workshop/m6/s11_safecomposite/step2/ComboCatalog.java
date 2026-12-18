@@ -1,6 +1,12 @@
 package pl.training.workshop.m6.s11_safecomposite.step2;
 
-/** Krok 2: drzewo zapisane deklaratywnie - kształt kodu to kształt zestawu. */
+/**
+ * Krok 2: drzewo zapisane deklaratywnie - kształt kodu to kształt zestawu.
+ *
+ * <p>Zmiana względem kroku 1: zamiast ciągu {@code add} są zagnieżdżone wywołania
+ * {@code Combo.of(...)}, a prywatne metody {@code family()} i {@code duo()} zniknęły. Gdy drzew
+ * jest więcej albo powstają z danych, budowę przejmuje Budowniczy (scena s06).
+ */
 public final class ComboCatalog {
     public MenuComponent find(String code) {
         return switch (code) {

@@ -6,15 +6,21 @@ import java.util.List;
 import pl.training.workshop.m7.s07_arrowhead.BookingAttempt;
 
 /**
- * Krok 1: Extract Method - decyzja (cały grot) wydzielona do decide(), a efekt uboczny
- * (audyt) zostaje w book(). Teraz wczesne return w decide() nie ominą audytu.
+ * Krok 1: Extract Method - decyzję (cały grot) oddzielamy od efektu.
+ *
+ * Co się zmieniło: drzewo if-ów trafiło dosłownie do prywatnej decide(), a book() woła ją,
+ * zapisuje audyt i zwraca wynik.
+ *
+ * Dlaczego najpierw to: od teraz wczesne return w decide() nie ominą audytu, bo audyt
+ * zostaje w metodzie wywołującej. Bez tego kroku spłaszczanie byłoby niebezpieczne.
+ * Bez zmian: wyniki, priorytet warunków i wpisy audytu.
  */
 public final class BookingGate {
     private final List<String> audit = new ArrayList<>();
 
     public String book(BookingAttempt attempt) {
         String result = decide(attempt);
-        audit.add(attempt.email() + " -> " + result);
+        audit.add(attempt.email() + " -> " + result); // efekt na końcu: dotyczy KAŻDEJ ścieżki
         return result;
     }
 

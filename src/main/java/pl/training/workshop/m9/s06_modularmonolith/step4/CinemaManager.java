@@ -14,7 +14,8 @@ import pl.training.workshop.m9.s06_modularmonolith.step4.sales.SalesEvent;
 
 /**
  * Krok 4 (rozwiązanie): modularny monolit. Moduły wystawiają wąskie API, a ich wnętrza są prywatne dla pakietu.
- * Dozwolone zależności zapisuje test S06ArchitectureTest, więc każda nowa wymaga świadomej decyzji.
+ * Dozwolone zależności zapisuje S06ArchitectureTest, więc każda nowa wymaga świadomej decyzji. Ta klasa pozostaje
+ * fasadą starego API i miejscem składania modułów.
  */
 public class CinemaManager {
     /** Hak dla testów dodany "na chwilę" w 2019 roku. */

@@ -5,7 +5,13 @@ import java.util.List;
 
 import pl.training.workshop.shared.Money;
 
-/** Start: zestaw nadpisuje add() i children(). */
+/**
+ * Start: kompozyt - zestaw (np. "Zestaw Rodzinny") złożony z produktów i innych zestawów.
+ * Cena zestawu to suma cen elementów, liczona rekurencyjnie.
+ *
+ * <p>Zestaw nadpisuje {@code add} i {@code children} z {@link MenuComponent}. Tylko tutaj te
+ * metody mają sens, ale ich deklaracja leży w typie wspólnym z liściem.
+ */
 public final class Combo extends MenuComponent {
     private final String name;
     private final List<MenuComponent> children = new ArrayList<>();

@@ -3,7 +3,7 @@ package pl.training.workshop.m5.s04_extractsuperclass.step2;
 import java.time.LocalDateTime;
 
 /**
- * Krok 2: bez zmian - nadklasa jest gotowa na drugiego potomka.
+ * Krok 2 sceny s04: bez zmian. Nadklasa ma teraz dwóch potomków.
  */
 public abstract class HallBooking {
     private final String hall;

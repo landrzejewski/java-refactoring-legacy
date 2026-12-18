@@ -2,7 +2,12 @@ package pl.training.workshop.m7.s15_behaviourvector;
 
 import pl.training.workshop.shared.Money;
 
-/** Stabilny kontrakt sceny: rezerwacja - mutowalny stan, który też należy do wektora zachowania. */
+/**
+ * Stabilny kontrakt sceny: rezerwacja.
+ *
+ * Jej status jest mutowalnym stanem, który też należy do wektora zachowania:
+ * po udanej płatności PAID, po odrzuconej nadal NEW.
+ */
 public final class Booking {
     private final String id;
     private final String email;

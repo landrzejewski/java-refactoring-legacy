@@ -47,6 +47,18 @@ public sealed class S08ContractTest
         Assert.Equal(tooMany, Step2(["reserve 10", "release 15"]));
     }
 
+    [Fact]
+    public void ConstructorPreconditionRejectsEmptyHall()
+    {
+        Assert.Equal(0, new Training.Workshop.M7.S08DesignByContract.Start.SeatPool(0).Remaining);
+        var step1 = Assert.Throws<ArgumentException>(
+            () => new Training.Workshop.M7.S08DesignByContract.Step1.SeatPool(0));
+        Assert.Equal("capacity must be positive", step1.Message);
+        var step2 = Assert.Throws<ArgumentException>(
+            () => new Training.Workshop.M7.S08DesignByContract.Step2.SeatPool(-5));
+        Assert.Equal("capacity must be positive", step2.Message);
+    }
+
     private static string Start(IReadOnlyList<string> ops)
     {
         var pool = new Training.Workshop.M7.S08DesignByContract.Start.SeatPool(100);

@@ -33,7 +33,7 @@ describe('S09SolutionTest', () => {
     expect(new step1.Checkout().total(cart)).toEqual(Money.of('58.75'));
   });
 
-  it('overloadedEqualsIsInvisibleToCollections', () => {
+  it('startOverloadedEqualsIsInvisibleToCollections', () => {
     const cart = [new StartTicket('Diuna', IMAX)];
     const same = new StartTicket('Diuna', IMAX);
     // bezpośrednie wywołanie equals działa

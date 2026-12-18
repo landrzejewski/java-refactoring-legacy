@@ -3,10 +3,7 @@ package pl.training.workshop.m9.s05_domainevents.step3.sales;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Skrzynka nadawcza: tabela w tej samej bazie co rezerwacje. Wpis powstaje w tej samej transakcji,
- * co zmiana statusu, więc nie da się zapisać jednego bez drugiego.
- */
+/** Skrzynka nadawcza, bez zmian względem kroku 2. */
 public final class Outbox {
     private final List<TicketsPaid> pending = new ArrayList<>();
 

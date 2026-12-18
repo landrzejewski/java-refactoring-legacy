@@ -50,6 +50,9 @@ final class S12EquivalenceTest {
                         "Optional.empty sprawdzono=4 klasy=[STANDARD, ZAJETE, VIP, VIP, BRAK]")
                 .expect("lista null", new Query(null, 1),
                         "Optional.empty sprawdzono=0 klasy=[STANDARD, ZAJETE, VIP, VIP, BRAK]")
+                .expect("miejsce bez etykiety konczy szukanie pustym wynikiem",
+                        new Query(List.of(new Seat(null, 3, false), new Seat("B3", 3, false)), 1),
+                        "Optional.empty sprawdzono=1 klasy=[STANDARD, ZAJETE, VIP, VIP, BRAK]")
                 .tests();
     }
 

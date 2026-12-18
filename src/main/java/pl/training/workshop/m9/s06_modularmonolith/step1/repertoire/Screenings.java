@@ -8,7 +8,10 @@ import java.util.Set;
 
 import pl.training.workshop.m9.s06_modularmonolith.step1.LegacyDb;
 
-/** Repertuar: seanse i wolne miejsca. Seans to nadal tablica Object[] we wspólnej bazie. */
+/**
+ * Krok 1: repertuar jako moduł. Metody {@code add} i {@code freeSeats} przeniesione z fasady bez zmian.
+ * Seans to nadal tablica {@code Object[]} we wspólnej bazie, którą czytają też sprzedaż i raporty.
+ */
 public final class Screenings {
     public void add(String id, String title, int format,
             LocalDateTime start, int rows, int seatsPerRow, int vipFromRow) {

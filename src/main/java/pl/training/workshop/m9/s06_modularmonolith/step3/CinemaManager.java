@@ -13,8 +13,11 @@ import pl.training.workshop.m9.s06_modularmonolith.step3.sales.BookingService;
 import pl.training.workshop.m9.s06_modularmonolith.step3.sales.SalesEvent;
 
 /**
- * Krok 3: sprzedaż ogłasza zdarzenia, a program lojalnościowy i powiadomienia ich słuchają. Format kwot trafia
- * do małego wspólnego jądra. Cykl sprzedaż - powiadomienia znika. Kolejność odbiorców jest jawna w publish.
+ * Krok 3: sprzedaż ogłasza zdarzenia ({@code SalesEvent}), a program lojalnościowy i powiadomienia ich słuchają.
+ * Format kwot trafia do małego wspólnego jądra {@code shared}. Cykl sprzedaż - powiadomienia znika.
+ *
+ * <p>Zdarzenia są synchroniczne: {@code publish} woła odbiorców w tym samym wątku, więc golden master się nie zmienia,
+ * ale wyjątek odbiorcy nadal przerwie operację sprzedaży (sprzężenie czasowe ze sceny s05 zostaje).
  */
 public class CinemaManager {
     /** Hak dla testów dodany "na chwilę" w 2019 roku. */
@@ -26,6 +29,11 @@ public class CinemaManager {
     private final BookingService bookings = new BookingService(screenings, this::publish, () -> clock.get());
     private final ReportService reports = new ReportService(bookings, screenings);
 
+    /**
+     * Jawna lista odbiorców i ich kolejność. Dziś kolejność nie zmienia wyniku, bo maile wysyła tylko jeden odbiorca,
+     * a punkty do treści maila liczy czysta funkcja {@code pointsFor}. Zapisana w jednym miejscu będzie widoczna,
+     * gdy któryś odbiorca zacznie zależeć od skutków innego.
+     */
     private void publish(SalesEvent event) {
         loyalty.on(event);
         notifications.on(event);

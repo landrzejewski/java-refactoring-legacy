@@ -3,7 +3,11 @@ package pl.training.workshop.m3.s02_similarity.start;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** Zwroty: procent zapłaconej kwoty minus potrącenie, nie mniej niż zero. */
+/**
+ * Zwroty: procent zapłaconej kwoty minus potrącenie za zwrot, nie mniej niż zero.
+ * <p>W start potrącenie liczy wspólny {@link ServiceFee}, ten sam, z którego korzysta
+ * {@link OnlineCheckout}.
+ */
 public final class RefundDesk {
     public BigDecimal refund(BigDecimal paidForTickets, int percent) {
         BigDecimal share = paidForTickets.multiply(BigDecimal.valueOf(percent))

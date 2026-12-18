@@ -7,7 +7,10 @@ import pl.training.workshop.m9.s06_modularmonolith.step3.sales.SalesEvent;
 import pl.training.workshop.m9.s06_modularmonolith.step3.sales.SalesEvent.BookingCancelled;
 import pl.training.workshop.m9.s06_modularmonolith.step3.sales.SalesEvent.TicketsPaid;
 
-/** Właściciel punktów. Reaguje na zdarzenia sprzedaży, zamiast czekać na jej polecenia. */
+/**
+ * Krok 3: właściciel punktów reaguje na zdarzenia sprzedaży ({@code TicketsPaid}, {@code BookingCancelled}),
+ * zamiast czekać na jej polecenia {@code award} i {@code takeBack}. Dzięki temu sprzedaż nie zna modułu lojalności.
+ */
 public final class Loyalty {
     private final Map<String, Integer> points = new HashMap<>();
 

@@ -7,8 +7,18 @@ import java.util.List;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 3: operacje jako wyczerpujące switche po sealed hierarchii - bez default. Każda operacja
- * w jednym miejscu (jak Visitor), bez ceremonii accept/visit i bez double dispatch.
+ * Krok 3: alternatywa dla kroku 2 - operacje jako wyczerpujące {@code switch} po zamkniętej
+ * hierarchii, bez {@code default}.
+ *
+ * <p>Co się zmieniło względem kroku 2: interfejs odwiedzającego i trzech odwiedzających
+ * usunięto, a pozycje straciły {@code accept}. Każda operacja wróciła do drukarki jako metoda
+ * statyczna z jednym {@code switch} (w {@code line} z dekonstrukcją rekordów). Operacja nadal
+ * jest w jednym miejscu, jak w odwiedzającym, ale bez podwójnego przekazania.
+ *
+ * <p>Kiedy jednak Visitor: gdy hierarchii nie można zapieczętować (implementacje powstają w
+ * innym module albo bibliotece) albo gdy odwiedzający ma stan i logikę przechodzenia po
+ * strukturze (np. drzewo). Kiedy ani to, ani Visitor: gdy częściej dochodzą rodzaje pozycji niż
+ * operacje - wtedy lepsze są metody w samych pozycjach.
  */
 public final class ReceiptPrinter {
     public String print(List<OrderItem> items) {
@@ -25,7 +35,7 @@ public final class ReceiptPrinter {
     }
 
     static String line(OrderItem item) {
-        return switch (item) {
+        return switch (item) { // bez default: kompilator sprawdza, że obsłużono każdy rodzaj
             case TicketItem(String title, String format, Money price) ->
                     "Bilet " + title + " " + format + " " + price;
             case SnackItem(String name, Money price) -> name + " " + price;

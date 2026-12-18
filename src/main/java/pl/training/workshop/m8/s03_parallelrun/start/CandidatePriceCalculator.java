@@ -4,8 +4,12 @@ import pl.training.workshop.m8.s03_parallelrun.TicketQuery;
 import pl.training.workshop.shared.Money;
 
 /**
- * Start: nowy kalkulator (Money) napisany obok starego. Nikt jeszcze nie sprawdził,
- * czy na ruchu produkcyjnym liczy tak samo - dlatego nie wolno go po prostu włączyć.
+ * Start: nowy kalkulator (Money) napisany obok starego.
+ * <p>
+ * Ma testy jednostkowe autorów, ale nikt nie sprawdził, czy na prawdziwym ruchu liczy tak samo
+ * jak legacy. Testy obejmują przypadki, które autorzy przewidzieli; produkcja ma kombinacje,
+ * których nikt nie przewidział. Dlatego nie wolno go po prostu włączyć ani zostawić na zawsze
+ * nieużywanego. Nieznany format kończy się tu wyjątkiem, a nie ceną 0.
  */
 public final class CandidatePriceCalculator {
     private static final Money MORNING_DISCOUNT = Money.of("5.00");

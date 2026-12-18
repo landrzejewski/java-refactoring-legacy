@@ -8,9 +8,17 @@ import java.util.Locale;
 import pl.training.workshop.m4.s05_inlinevariable.Ticket;
 
 /**
- * Start: wystawianie biletów. Sześć zmiennych lokalnych - część to zbędny szum,
- * ale trzy z nich trzymają wynik, którego NIE wolno obliczyć ponownie:
- * number (efekt uboczny), issuedAt (odczyt zegara), price (typ wybiera przeciążenie money).
+ * Start: wystawianie biletów. Metoda issue ma sześć zmiennych lokalnych i część z nich wygląda
+ * na zbędny szum, bo każda jest użyta raz albo dwa razy.
+ *
+ * <p>Co tu jest do zrobienia: zmienną, której nazwa nic nie dodaje, warto wkleić (Inline Variable).
+ * Ale wklejenie zmienia, ile razy i kiedy liczy się jej wyrażenie, a jawny typ zmiennej bywa
+ * informacją dla kompilatora, a nie ozdobą.
+ *
+ * <p>Na co patrzeć przy każdej zmiennej: czy wyrażenie ma efekt uboczny (nextNumber zmienia stan
+ * obiektu), czy zależy od chwili wywołania (clock), czy typ zmiennej różni się od typu wyrażenia
+ * (zwróć uwagę na dwie metody money o tej samej nazwie). Test używa zegara, który tyka przy każdym
+ * odczycie, więc wykryje każde dodatkowe wywołanie.
  */
 public final class TicketIssuer {
     private static final Duration HOLD = Duration.ofMinutes(15);

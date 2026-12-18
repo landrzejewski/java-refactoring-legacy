@@ -8,9 +8,16 @@ import java.util.Locale;
 import pl.training.workshop.m4.s05_inlinevariable.Ticket;
 
 /**
- * Krok 2: Inline Variable {@code holdUntil} - bezpieczny, bo inicjalizator czyta ZMIENNĄ issuedAt,
- * a nie zegar. Zmiennych number i issuedAt nie wolno wkleić: każde użycie wywołałoby
- * nextNumber() albo clock.instant() od nowa.
+ * Krok 2: Inline Variable dla holdUntil.
+ *
+ * <p>Co się zmieniło: wyrażenie {@code issuedAt.plus(HOLD)} trafiło do wywołania konstruktora.
+ * Ten ruch jest bezpieczny, bo wyrażenie czyta ZMIENNĄ issuedAt, która zapamiętała jeden odczyt
+ * zegara. Gdyby wcześniej wkleić issuedAt, ten sam ruch dałby dwa różne odczyty czasu,
+ * a rezerwacja trzymałaby o sekundę za długo.
+ *
+ * <p>Bez zmian: wynik. number i issuedAt zostają. issuedAt jest użyte dwa razy, więc po wklejeniu
+ * zegar zostałby odczytany dwa razy. number jest użyte raz, ale w code, które jest użyte dwa razy:
+ * wklejenie obu dałoby dwa wywołania nextNumber() i dwa różne numery na jednym bilecie.
  */
 public final class TicketIssuer {
     private static final Duration HOLD = Duration.ofMinutes(15);

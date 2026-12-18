@@ -8,12 +8,19 @@ import java.util.Comparator;
 import pl.training.workshop.m5.s15_compatibility.Column;
 
 /**
- * Krok 1: przygotowanie refleksji PRZED ruchem w hierarchii - {@code getMethods()} widzi też
- * publiczne metody odziedziczone. Wynik bez zmian, ale kod jest gotowy na Pull Up.
+ * Krok 1 sceny s15: przygotowanie refleksji przed ruchem w hierarchii.
+ *
+ * Co się zmieniło: {@code getMethods()} zamiast {@code getDeclaredMethods()}. Zwraca wszystkie metody
+ * publiczne, także odziedziczone, więc eksporter znajdzie kolumnę niezależnie od tego, która klasa ją
+ * deklaruje. Wynik eksportu bez zmian.
+ *
+ * Po co: kod szukający metod po nazwie albo adnotacji zabezpieczamy przed ruchem, a nie po awarii.
+ * Kompromis: {@code getMethods()} widzi tylko metody publiczne.
  */
 public final class TicketExporter {
     public String export(Ticket ticket) {
         StringBuilder row = new StringBuilder(ticket.title());
+        // zmienione w kroku 1: także metody publiczne odziedziczone z nadklas
         Method[] candidates = ticket.getClass().getMethods();
         Arrays.stream(candidates)
                 .filter(method -> method.isAnnotationPresent(Column.class))

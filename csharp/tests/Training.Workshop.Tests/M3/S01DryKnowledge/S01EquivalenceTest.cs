@@ -43,7 +43,10 @@ public sealed class S01EquivalenceTest
         .Expect("2D dziecko rano, zwrot dokladnie 24h przed",
             new Case(new Ticket("2D", "CHILD", new TimeOnly(10, 0)), 24), "10.00 / 7.00")
         .Expect("3D senior wieczorem, zwrot 1h przed",
-            new Case(new Ticket("3D", "SENIOR", new TimeOnly(21, 15)), 1), "22.40 / 8.20");
+            new Case(new Ticket("3D", "SENIOR", new TimeOnly(21, 15)), 1), "22.40 / 8.20")
+        // granica poranka: kopie pytają różnie (Hour < 12 kontra porównanie z 12:00), wynik ma być ten sam
+        .Expect("IMAX dziecko dokladnie w poludnie - juz nie poranek, zwrot 2h przed",
+            new Case(new Ticket("IMAX", "CHILD", new TimeOnly(12, 0)), 2), "24.00 / 9.00");
 
     public static TheoryData<string> Cases => Scene.Tests();
 

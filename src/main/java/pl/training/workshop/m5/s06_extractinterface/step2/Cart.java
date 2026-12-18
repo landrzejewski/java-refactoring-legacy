@@ -8,12 +8,19 @@ import java.util.List;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 2: klient przechodzi na rolę - jedna lista Priceable, jedno add(Priceable), jedna pętla.
- * Źródłowo zgodne (add(ticket) nadal się kompiluje), binarnie NIE: zmienił się deskryptor add(...).
+ * Krok 2 sceny s06: klient przechodzi na rolę.
+ *
+ * Co się zmieniło: jedna lista {@code List<Priceable>}, jedno {@code add(Priceable)} i jedna pętla.
+ * Wynik bez zmian, bo VAT liczony jest dla każdej pozycji osobno, a suma nie zależy od kolejności.
+ *
+ * Kompromis: zmiana jest zgodna źródłowo ({@code cart.add(ticket)} dalej się kompiluje), ale nie binarnie.
+ * Klient skompilowany wcześniej szuka metody {@code add(Ticket)}, której już nie ma. W bibliotece
+ * zostawilibyśmy stare przeciążenie, które deleguje do nowej metody.
  */
 public final class Cart {
     private final List<Priceable> items = new ArrayList<>();
 
+    // zmienione w kroku 2: jedno add(...) dla każdej pozycji z rolą Priceable
     public void add(Priceable item) {
         items.add(item);
     }

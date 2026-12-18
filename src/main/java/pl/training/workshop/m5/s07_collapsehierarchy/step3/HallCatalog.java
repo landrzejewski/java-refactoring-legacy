@@ -2,7 +2,9 @@ package pl.training.workshop.m5.s07_collapsehierarchy.step3;
 
 import java.util.List;
 
-/** Krok 3: bez zmian - dlatego Safe Delete ImaxHall przeszło bez ostrzeżeń. */
+/**
+ * Krok 3 sceny s07: bez zmian. Dzięki krokowi 2 Safe Delete {@code ImaxHall} przeszło bez ostrzeżeń.
+ */
 public final class HallCatalog {
     private final List<Hall> halls = List.of(
             new Hall("Sala 1", 12, 15, 10),

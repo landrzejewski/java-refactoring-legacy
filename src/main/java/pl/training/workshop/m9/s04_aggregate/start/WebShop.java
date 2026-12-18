@@ -2,7 +2,13 @@ package pl.training.workshop.m9.s04_aggregate.start;
 
 import java.util.List;
 
-/** Sklep internetowy: druga kopia tych samych reguł, zapisana trochę inaczej. */
+/**
+ * Sklep internetowy: druga kopia tych samych reguł, zapisana inaczej. Zajmuje miejsca w trakcie sprawdzania,
+ * a gdy coś się nie uda, ręcznie je zwalnia.
+ *
+ * <p>Pułapka: ręczne wycofanie liczy pozycję przez {@code seats.indexOf(seat)}. Gdy klient poda to samo miejsce
+ * dwa razy, wycofanie nic nie zwalnia i miejsce zostaje zajęte bez rezerwacji. Test tego nie obejmuje.
+ */
 final class WebShop {
     private final Screening screening;
 
@@ -19,6 +25,7 @@ final class WebShop {
                 screening.getTaken().removeAll(seats.subList(0, seats.indexOf(seat)));
                 return "ERROR: no such seat " + seat;
             }
+            // add zajmuje miejsce już w trakcie sprawdzania
             if (!screening.getTaken().add(seat)) {
                 screening.getTaken().removeAll(seats.subList(0, seats.indexOf(seat)));
                 return "ERROR: seat taken " + seat;

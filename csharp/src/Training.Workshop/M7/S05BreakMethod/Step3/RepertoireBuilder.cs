@@ -4,7 +4,7 @@ using System.Text;
 namespace Training.Workshop.M7.S05BreakMethod.Step3;
 
 /// <summary>
-/// Krok 3 (rozwiązanie): Extract Method dla renderowania i Inline Variable.
+/// Krok 3 (rozwiązanie): Extract Method dla renderowania i Rename zmiennych (copy -> validated, active -> ordered).
 /// Build() opisuje algorytm na jednym poziomie abstrakcji: sprawdź, uporządkuj, wypisz.
 /// Method Object nie był potrzebny - etapy przekazują sobie po jednej wartości.
 /// </summary>

@@ -7,7 +7,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-/** Start: rejestr pluginów konfigurowany napisem "morning,vip" - "na przyszłość". */
+/**
+ * Start: rejestr pluginów konfigurowany napisem, na przykład {@code "morning,vip"}. Zbudowany "na
+ * przyszłość": rejestruje dwie reguły, sortuje je po priorytecie i rzuca wyjątek dla nieznanej
+ * nazwy, ale dopiero w czasie działania programu.
+ */
 public final class RuleRegistry {
     private final Map<String, Supplier<PricingRule>> plugins = new LinkedHashMap<>();
 

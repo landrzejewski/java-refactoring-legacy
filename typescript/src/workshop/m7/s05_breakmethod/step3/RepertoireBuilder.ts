@@ -2,7 +2,7 @@ import { IllegalArgumentError } from '../../../../shared/errors.js';
 import type { Screening } from '../Screening.js';
 
 /**
- * Krok 3 (rozwiązanie): Extract Method dla renderowania i Inline Variable.
+ * Krok 3 (rozwiązanie): Extract Method dla renderowania i Rename zmiennych (copy -> validated, active -> ordered).
  * build() opisuje algorytm na jednym poziomie abstrakcji: sprawdź, uporządkuj, wypisz.
  * Method Object nie był potrzebny - etapy przekazują sobie po jednej wartości.
  */

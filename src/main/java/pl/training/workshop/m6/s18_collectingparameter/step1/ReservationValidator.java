@@ -8,8 +8,17 @@ import java.util.Set;
 import pl.training.workshop.m6.s18_collectingparameter.ReservationDraft;
 
 /**
- * Krok 1: String zastąpiony listą - separator dokłada tylko String.join. Metody wciąż
- * tworzą własne listy, które validate skleja przez addAll.
+ * Krok 1: lista zamiast sklejania napisów - przygotowanie do Collecting Parameter.
+ *
+ * <p>Co się zmieniło: {@code checkEmail} i {@code checkSeats} zwracają {@code List<String>}
+ * z ostrzeżeniami bez separatora. {@code validate} zbiera je w {@code ArrayList} i składa wynik
+ * jednym {@code String.join("; ", ...)}. Obcinanie dwóch ostatnich znaków zniknęło.
+ *
+ * <p>Co zostało bez zmian: tekst wyniku co do znaku ({@code S18EquivalenceTest}).
+ *
+ * <p>Co zostaje na następny krok: każda metoda pomocnicza tworzy własną listę, a
+ * {@code validate} przepisuje ją do swojej ({@code addAll}). Wyniki dalej "wędrują w górę"
+ * przez wartości zwracane, zamiast trafiać od razu do jednego zbioru.
  */
 public final class ReservationValidator {
     public String validate(ReservationDraft draft) {
@@ -19,7 +28,7 @@ public final class ReservationValidator {
         if (!draft.now().isBefore(draft.showStart())) {
             warnings.add("seans juz sie rozpoczal");
         }
-        return warnings.isEmpty() ? "OK" : String.join("; ", warnings);
+        return warnings.isEmpty() ? "OK" : String.join("; ", warnings); // separator w jednym miejscu
     }
 
     private List<String> checkEmail(String email) {
@@ -36,7 +45,7 @@ public final class ReservationValidator {
         if (seats.isEmpty()) {
             return List.of("brak miejsc");
         }
-        List<String> result = new ArrayList<>();
+        List<String> result = new ArrayList<>(); // lokalna lista - zniknie w kroku 2
         Set<String> seen = new HashSet<>();
         Set<String> reported = new HashSet<>();
         for (String seat : seats) {

@@ -4,8 +4,12 @@ import pl.training.workshop.m8.s03_parallelrun.TicketQuery;
 import pl.training.workshop.shared.Money;
 
 /**
- * Start: usługa korzysta tylko ze starego kalkulatora. Kandydat leży obok nieużywany -
- * jedyne opcje to "włączyć i zobaczyć" albo wieczne testy ręczne.
+ * Start: usługa korzysta tylko ze starego kalkulatora. {@link CandidatePriceCalculator} leży obok
+ * nieużywany.
+ * <p>
+ * Dlaczego to boli: jedyne opcje to "włączyć i zobaczyć" (klienci dostaną nieznane różnice)
+ * albo wieczne testy ręczne (nikt nie sprawdzi wszystkich kombinacji). Brakuje sposobu, żeby
+ * zobaczyć, jak kandydat liczy na prawdziwym ruchu, zanim jego wynik dotrze do klienta.
  */
 public final class PriceService {
     private final LegacyPriceCalculator legacy = new LegacyPriceCalculator();

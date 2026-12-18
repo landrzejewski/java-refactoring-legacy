@@ -7,8 +7,14 @@ import java.util.List;
 import pl.training.workshop.m4.s11_encapsulatecollection.Seat;
 
 /**
- * Start: publiczna, mutowalna lista miejsc. {@code final} blokuje tylko przypisanie -
- * każdy może dodać, usunąć albo wyczyścić miejsca z pominięciem właściciela.
+ * Start: rezerwacja z publiczną, mutowalną listą miejsc.
+ *
+ * <p>Co boli: {@code final} blokuje tylko przypisanie nowej listy, a nie zmianę zawartości. Każdy może
+ * dodać, usunąć albo wyczyścić miejsca z pominięciem rezerwacji, więc Booking nie ma jak pilnować
+ * reguł o miejscach (limit, brak duplikatów, blokada po opłaceniu) ani reagować na zmianę.
+ *
+ * <p>Na co patrzeć: kto zmienia listę (SeatDesk) i co dostaje ktoś, kto listę tylko czyta.
+ * Zastanów się, czy czytelnik ma widzieć późniejsze zmiany, czy stan z chwili odczytu.
  */
 public final class Booking {
     private static final BigDecimal PRICE_2D = new BigDecimal("25.00");

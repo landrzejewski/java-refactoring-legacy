@@ -28,8 +28,9 @@ export class ReservationService {
     const expiresAt = channel === 'ONLINE'
       ? LocalDateTime.now(this.clock).plusMinutes(15)
       : null;
+    const reservation = new Reservation(id, channel, email, Object.freeze([...seats]), fee, expiresAt);
     seats.forEach((seat) => this.takenSeats.add(seat));
-    return new Reservation(id, channel, email, Object.freeze([...seats]), fee, expiresAt);
+    return reservation;
   }
 
   reserveGroup(email: string, seats: readonly string[]): Reservation {
@@ -45,7 +46,8 @@ export class ReservationService {
     const id = `R${this.sequence}`;
     const fee = Money.of('2.00').times(seats.length);
     const expiresAt = LocalDateTime.now(this.clock).plusMinutes(15);
+    const reservation = new Reservation(id, 'ONLINE', email, Object.freeze([...seats]), fee, expiresAt);
     seats.forEach((seat) => this.takenSeats.add(seat));
-    return new Reservation(id, 'ONLINE', email, Object.freeze([...seats]), fee, expiresAt);
+    return reservation;
   }
 }

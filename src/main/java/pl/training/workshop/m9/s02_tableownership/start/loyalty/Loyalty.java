@@ -3,6 +3,13 @@ package pl.training.workshop.m9.s02_tableownership.start.loyalty;
 import pl.training.workshop.m9.s02_tableownership.Database;
 import pl.training.workshop.m9.s02_tableownership.Database.Row;
 
+/**
+ * Program lojalnościowy. Poza swoimi punktami zna też tabelę rezerwacji: sprawdza jej status i sam
+ * oznacza ją jako opłaconą.
+ *
+ * <p>Dlaczego to boli: reguła „opłacić można tylko nową rezerwację” istnieje tu i w {@code Sales.pay}. Gdy sprzedaż
+ * doda nowy status, program lojalnościowy o tym nie wie, a żaden import nie pokaże, że te moduły są powiązane.
+ */
 public final class Loyalty {
     private static final int FREE_TICKET = 10;
 
@@ -18,6 +25,7 @@ public final class Loyalty {
 
     public String payWithPoints(String bookingId) {
         Row booking = database.table("bookings").find(bookingId);
+        // kopia reguły statusu, której właścicielem jest sprzedaż
         if (!"NEW".equals(booking.text("status"))) {
             return "ERROR: " + booking.text("status");
         }

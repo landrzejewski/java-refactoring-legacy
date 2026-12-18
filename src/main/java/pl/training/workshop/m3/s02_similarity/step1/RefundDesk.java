@@ -3,7 +3,12 @@ package pl.training.workshop.m3.s02_similarity.step1;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** Krok 1: Inline Method - kopia wspólnej logiki, jeszcze z przełącznikiem. */
+/**
+ * Krok 1: Inline Method. Ciało {@code ServiceFee.of} wróciło także tutaj, z rodzajem {@code REFUND}
+ * i liczbą sztuk 1.
+ * <p>Co widać: warunek jest zawsze fałszywy, a mnożenie przez 1 nic nie robi. Obie te rzeczy istniały
+ * tylko po to, żeby zwrot pasował do wspólnej metody. Zachowanie bez zmian.
+ */
 public final class RefundDesk {
     public BigDecimal refund(BigDecimal paidForTickets, int percent) {
         BigDecimal share = paidForTickets.multiply(BigDecimal.valueOf(percent))

@@ -5,8 +5,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Kod produkcyjny sceny (stabilny): taryfa - ceny formatów i zniżki typów biletów.
- * {@link #withDiscount} pozwala testom podłożyć taryfę z błędem.
+ * Kod produkcyjny sceny (stabilny): taryfa, czyli ceny formatów i procenty zniżek dla typów
+ * biletów. W tej scenie nie refaktoryzujemy produkcji, tylko specyfikację, która ją sprawdza.
+ * <p>{@link #standard()} to taryfa zgodna z regulaminem. {@link #withDiscount} pozwala testom podłożyć
+ * taryfę z błędem (np. zniżka studencka 20% zamiast 25%) i sprawdzić, czy specyfikacja go zauważy.
  */
 public record Tariff(Map<String, BigDecimal> basePrices, Map<String, Integer> discountPercents) {
     public Tariff {

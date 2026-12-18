@@ -4,8 +4,13 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
- * Krok 1: Introduce Parameter Object - nowe metody przyjmują ScreeningSlot, stare sygnatury
- * zostają jako przestarzałe i delegują (okres migracji). Walidacja nadal tu, bez zmian.
+ * Krok 1: Introduce Parameter Object - nowe metody przyjmują ScreeningSlot.
+ *
+ * Co się zmieniło: describe(ScreeningSlot) i ticketPrice(ScreeningSlot) zawierają dawną logikę.
+ * Stare sygnatury z czterema parametrami zostają jako @Deprecated i tylko delegują.
+ * To okres przejściowy: kompilator pokaże ostrzeżeniem każdego klienta, który ich jeszcze używa.
+ *
+ * Bez zmian: wyniki, komunikaty wyjątków i moment walidacji (nadal tylko w ticketPrice).
  */
 public final class ScreeningPlanner {
     /** @deprecated użyj {@link #describe(ScreeningSlot)} */

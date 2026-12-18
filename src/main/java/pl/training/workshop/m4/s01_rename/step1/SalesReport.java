@@ -12,8 +12,16 @@ import java.util.stream.Collectors;
 import pl.training.workshop.m4.s01_rename.Sale;
 
 /**
- * Krok 1: Rename zmiennych lokalnych i parametrów (s, flag, m, x, l, b, v, c).
- * Zasięg lokalny, brak użyć poza metodą - IDE robi to w pełni bezpiecznie.
+ * Krok 1: Rename zmiennych lokalnych i parametrów (⇧F6): s na sales, flag na onlineOnly,
+ * m na linesByTitle, x na sale, l na previous (agregacja) i line (drukowanie), b na csv,
+ * v na values, c na component.
+ *
+ * <p>Dlaczego to bezpieczne: zasięg lokalny, żadnego użycia poza metodą, więc IDE zmienia wszystkie
+ * wystąpienia i tylko je. Nazwy parametrów nie należą do sygnatury, której szuka refleksja
+ * w ReportJob (getMethod patrzy na nazwę metody i typy parametrów).
+ *
+ * <p>Bez zmian: treść CSV i oba kontrakty zewnętrzne. Nazwa calc2 i komponenty t, n, d zostają,
+ * bo żyją poza Javą. Zajmą się nimi kroki 2 i 3.
  */
 public final class SalesReport {
     /** Wiersz raportu. Nazwy komponentów trafiają do nagłówka CSV. */
@@ -43,6 +51,7 @@ public final class SalesReport {
     }
 
     private static String header() {
+        // pierwszy wiersz pliku dla dystrybutora powstaje z nazw komponentów rekordu Line
         return Arrays.stream(Line.class.getRecordComponents())
                 .map(RecordComponent::getName)
                 .collect(Collectors.joining(";"));

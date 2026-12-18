@@ -4,8 +4,10 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 
 /**
- * Krok 1: plakietka sama decyduje, że nieznany seans wygląda jak wyprzedany
- * (zachowanie przeniesione z pośrednika).
+ * Krok 1: plakietka sama decyduje, że nieznany seans wygląda jak wyprzedany.
+ *
+ * Zachowanie przeniesione z pośrednika do prywatnej freeSeats() klienta, który go potrzebuje.
+ * Plakietka nadal woła CinemaFacade; przełączenie na katalog to krok 2.
  */
 public final class SeatBadge {
     private final CinemaFacade cinema;

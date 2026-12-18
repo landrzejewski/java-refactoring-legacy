@@ -1,6 +1,10 @@
 package pl.training.workshop.m5.s11_constructorcall.step2;
 
-/** Krok 2: zwykła kolejność super(...), potem pola - poprawność nie zależy już od kolejności inicjalizacji. */
+/**
+ * Krok 2 sceny s11: zwykła kolejność, najpierw {@code super(seat)}, potem pole.
+ *
+ * Kolejność nie ma już wpływu na wynik, bo baza nie woła {@code describe()} w konstruktorze.
+ */
 public class VipTicket extends Ticket {
     private final String lounge;
 

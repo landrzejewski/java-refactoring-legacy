@@ -7,12 +7,22 @@ import pl.training.workshop.m7.s02_methodobject.Quote;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 3 (rozwiązanie): Extract Method wewnątrz obiektu metody. Pola niosą stan
- * między krokami, więc każdy blok stał się metodą bez parametrów, a calculate()
- * czyta się jak spis treści. Kolejność obliczeń bez zmian.
+ * Krok 3 (rozwiązanie): Extract Method wewnątrz obiektu metody.
+ *
+ * Co się zmieniło: każdy blok calculate() stał się metodą bez parametrów, bo stan niosą pola.
+ * calculate() czyta się teraz jak spis treści wyceny: warunki, bilety, VIP, rabat grupowy,
+ * opłaty, punkty. Dodatkowo switch z przypisaniem stał się wyrażeniem switch.
+ *
+ * Bez zmian: kolejność obliczeń i wyniki. Kolejność wywołań w calculate() jest teraz
+ * częścią kontraktu: addVipSeats() musi być przed applyGroupDiscount(), bo rabat grupowy
+ * obejmuje dopłatę VIP (pilnuje tego przypadek "grupa 10 osob z VIP" w teście).
+ *
+ * Na później: discountPercent() i ticketPrice() to reguły cennika, które w następnej
+ * zmianie mogą trafić do osobnej klasy. Method Object nie musi być stanem końcowym.
  */
 final class GroupQuoteCalculation {
     private final GroupOrder order;
+    // dawne zmienne lokalne: stan JEDNEGO obliczenia, dlatego obiekt jest jednorazowy
     private Money base;
     private boolean morning;
     private boolean glasses;
@@ -26,7 +36,7 @@ final class GroupQuoteCalculation {
     Quote calculate() {
         readConditions();
         addTickets();
-        addVipSeats();
+        addVipSeats();        // przed rabatem: rabat grupowy obejmuje dopłatę VIP
         applyGroupDiscount();
         Money fees = bookingFees();
         return new Quote(tickets, fees, tickets.plus(fees), loyaltyPoints());

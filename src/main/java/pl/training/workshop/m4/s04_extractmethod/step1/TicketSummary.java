@@ -5,7 +5,14 @@ import java.math.RoundingMode;
 
 import pl.training.workshop.m4.s04_extractmethod.Order;
 
-/** Krok 1: Extract Method dla bloku z jednym wejściem i jednym wyjściem. */
+/**
+ * Krok 1: Extract Method (⌥⌘M) dla bloku "cena bazowa formatu" do basePrice(Order).
+ *
+ * <p>Co się zmieniło: blok miał jedno wejście (order) i jedno wyjście (base), więc to najprostszy
+ * przypadek: parametr, wynik, gotowe. Komentarz nad blokiem stał się nazwą metody.
+ * Bez zmian: dokument co do znaku. Co zostaje: pętla z dwoma wyjściami (krok 2) i składanie
+ * tekstu (krok 3).
+ */
 public final class TicketSummary {
     public String describe(Order order) {
         BigDecimal base = basePrice(order);

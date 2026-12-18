@@ -3,9 +3,10 @@ package pl.training.workshop.m7.s10_booleanparameter.step1;
 import java.util.Objects;
 
 /**
- * Klient 2 (jeszcze niezmigrowany): kompilator ostrzega o użyciu przestarzałego book().
- * customerHasGlasses to dana z formularza, nie flaga sterująca -
- * nie każdy boolean jest zapachem.
+ * Klient 2 (jeszcze niezmigrowany): terminal w kasie.
+ *
+ * Woła przestarzałe book(...), więc kompilator zgłasza ostrzeżenie [deprecation].
+ * customerHasGlasses to dana z formularza, nie flaga sterująca - nie każdy boolean jest zapachem.
  */
 public final class BoxOfficeTerminal {
     private final TicketService tickets;

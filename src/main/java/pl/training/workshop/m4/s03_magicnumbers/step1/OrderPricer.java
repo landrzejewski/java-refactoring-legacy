@@ -7,9 +7,15 @@ import pl.training.workshop.m4.s03_magicnumbers.Order;
 import pl.training.workshop.m4.s03_magicnumbers.Ticket;
 
 /**
- * Krok 1: Extract Constant dla kwot z cennika (ceny bazowe, poranek, VIP, opłata online).
- * {@code private static final BigDecimal} - jeden właściciel, niezmienny obiekt,
- * a przy okazji koniec z tworzeniem BigDecimal w każdym obrocie pętli.
+ * Krok 1: Extract Constant (⌥⌘C) dla kwot z cennika: ceny bazowe, obniżka poranna, dopłata VIP,
+ * opłata online i brak opłaty w kasie.
+ *
+ * <p>Co się zmieniło: każda kwota ma nazwę i jedno miejsce definicji. Stałe są
+ * {@code private static final BigDecimal}: używa ich tylko ta klasa, a BigDecimal jest niezmienny,
+ * więc stała naprawdę jest stała. Przy okazji BigDecimal nie powstaje od nowa w każdym obrocie pętli.
+ *
+ * <p>Bez zmian: wynik co do grosza. Co zostaje: progi reguł (godzina, rząd, grupa, punkty)
+ * i stawki zniżek nadal są liczbami (krok 2 i 3).
  */
 public final class OrderPricer {
     private static final BigDecimal BASE_PRICE_2D = new BigDecimal("25.00");

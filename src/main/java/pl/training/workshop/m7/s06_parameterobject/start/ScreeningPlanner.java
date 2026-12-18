@@ -4,8 +4,16 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
- * Start: data clump - screeningId, date, hall, format zawsze podróżują razem.
- * Łatwo zamienić kolejność argumentów, a walidacja siedzi tylko w ticketPrice().
+ * Start: dwie metody planera przyjmują tę samą czwórkę parametrów:
+ * screeningId, date, hall, format.
+ *
+ * Co jest nie tak: ta czwórka zawsze podróżuje razem i znaczy jedno pojęcie z domeny,
+ * "termin seansu w sali", ale w kodzie nie ma ono nazwy ani typu (zlepek danych, Data Clump).
+ * Sprawdzanie sali i formatu siedzi tylko w ticketPrice(), a describe() przyjmuje wszystko.
+ *
+ * Dlaczego to boli: przy wywołaniu łatwo zamienić kolejność argumentów tego samego typu.
+ * Każda nowa metoda z tą czwórką musi pamiętać o walidacji albo ją pominie.
+ * Opis terminu i reguły poprawności są rozsiane po planerze, a nie przy danych, których dotyczą.
  */
 public final class ScreeningPlanner {
     public String describe(String screeningId, LocalDate date, int hall, String format) {

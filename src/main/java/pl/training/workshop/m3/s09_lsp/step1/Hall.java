@@ -4,10 +4,12 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /**
- * Krok 1: Hall implementuje SeatMap. Sala kinowa z miejscami 1..capacity.
- * <p>Kontrakt {@link #reserve}: dla wolnego miejsca z zakresu rezerwuje je - potem
- * {@code isFree(seat) == false}, a {@code freeSeats()} maleje o 1. Zajęte miejsce:
- * {@link IllegalStateException}. Nie ma warunku "ta sala może odmówić".
+ * Krok 1: {@code Hall} implementuje {@link SeatMap}, metody odczytu mają {@code @Override}. Poza
+ * tym bez zmian, łącznie z chronionym konstruktorem dla podklas.
+ * <p>Kontrakt {@link #reserve}: dla wolnego miejsca z zakresu 1..capacity rezerwuje je. Potem
+ * {@code isFree(seat) == false}, a {@code freeSeats()} maleje o 1. Miejsce spoza zakresu:
+ * {@link IllegalArgumentException}. Zajęte miejsce: {@link IllegalStateException}. Kontrakt nie
+ * przewiduje odmowy typu "ta sala w ogóle nie przyjmuje rezerwacji".
  */
 public class Hall implements SeatMap {
     private final int capacity;

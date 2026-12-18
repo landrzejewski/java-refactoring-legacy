@@ -5,7 +5,10 @@ import pl.training.workshop.shared.Money;
 
 /**
  * Krok 2: abstrakcja - kontrakt projektowany pod przyszłą implementację (Money, nie double).
- * To jest "gałąź" w Branch by Abstraction: w kodzie, nie w systemie kontroli wersji.
+ * <p>
+ * To jest "gałąź" w Branch by Abstraction: rozgałęzienie powstaje w kodzie, a nie w systemie
+ * kontroli wersji. Gdyby kontrakt przepisać 1:1 ze starej metody ({@code double total(...)}),
+ * nowa implementacja odziedziczyłaby problem, który ma usunąć.
  */
 public interface TicketPricing {
     Money total(BookingRequest request);

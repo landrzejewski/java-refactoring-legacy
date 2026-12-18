@@ -8,9 +8,16 @@ import java.util.List;
 import pl.training.workshop.m4.s11_encapsulatecollection.Seat;
 
 /**
- * Krok 2 (zmiana kontraktu): getter zwraca niemodyfikowalny WIDOK.
- * Klient nie zmieni członkostwa (UnsupportedOperationException), ale widzi późniejsze zmiany
- * właściciela. Bezpieczne dopiero, gdy żaden klient nie modyfikuje listy przez getter.
+ * Krok 2 (zmiana kontraktu gettera): seats() zwraca niemodyfikowalny WIDOK
+ * ({@code Collections.unmodifiableList}).
+ *
+ * <p>Co się zmieniło: klient nie zmieni już członkostwa listy (UnsupportedOperationException),
+ * ale nadal widzi późniejsze zmiany właściciela, bo widok patrzy na tę samą listę.
+ * Ten krok jest bezpieczny dopiero wtedy, gdy żaden klient nie modyfikuje listy przez getter:
+ * taki kod nadal się kompiluje, a błąd wychodzi dopiero w działaniu. Dlatego krok 1 był pierwszy.
+ *
+ * <p>Bez zmian: wynik operacji kasy. Koszt: kto przegląda widok w pętli, gdy właściciel zmienia
+ * listę, dostanie ConcurrentModificationException.
  */
 public final class Booking {
     private static final BigDecimal PRICE_2D = new BigDecimal("25.00");

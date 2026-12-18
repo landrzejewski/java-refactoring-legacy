@@ -4,9 +4,12 @@ import pl.training.workshop.m8.s06_reviewableseries.TicketQuery;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 2 (commit 2, refaktoryzacja przygotowawcza): Change Signature - discountPercent dostaje
- * całe zapytanie, bo następna reguła potrzebuje daty. "Make the change easy" - nadal bez
- * zmiany zachowania, więc recenzent sprawdza tylko mechanikę.
+ * Krok 2 (commit 2, refaktoryzacja przygotowawcza): Change Signature - {@code discountPercent}
+ * dostaje całe zapytanie zamiast samego typu, bo następna reguła potrzebuje daty.
+ * <p>
+ * "Make the change easy" (Kent Beck): nadal bez zmiany zachowania, więc recenzent sprawdza tylko
+ * mechanikę, a dowodem znowu jest test równoważności. Koszt: metoda dostaje więcej danych, niż
+ * dziś potrzebuje - uzasadnia to dopiero następny commit.
  */
 public final class PriceList {
     public Money price(TicketQuery query) {
@@ -29,7 +32,7 @@ public final class PriceList {
         };
     }
 
-    private static int discountPercent(TicketQuery query) {
+    private static int discountPercent(TicketQuery query) { // było: (String type)
         return switch (query.type()) {
             case "STUDENT" -> 25;
             case "SENIOR" -> 30;

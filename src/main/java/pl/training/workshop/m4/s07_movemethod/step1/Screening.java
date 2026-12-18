@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Krok 1: Screening przejął opis seansu (Move Method z BookingPrinter.screeningLine).
+ * Seans po kroku 1: przejął opis seansu (Move Method z BookingPrinter.screeningLine jako headline).
  *
  * @param format    legacy kod formatu: 1 = 2D, 2 = 3D, 3 = IMAX
  * @param freeSeats numery wolnych miejsc (kolejność ze starego systemu, nie zawsze rosnąca)

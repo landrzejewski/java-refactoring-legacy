@@ -2,7 +2,10 @@ package pl.training.workshop.m6.s04_encapsulatefactory.step1.tickets;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 1: bez zmian. Bilet na miejsce VIP: +10.00. Publiczna klasa z publicznym konstruktorem. */
+/**
+ * Krok 1: bez zmian względem {@code start} - bilet VIP (+10.00), wciąż publiczny.
+ * Widoczność ograniczamy dopiero w kroku 3.
+ */
 public final class VipTicket implements Ticket {
     private final String title;
     private final Money base;

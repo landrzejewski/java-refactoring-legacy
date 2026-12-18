@@ -1,5 +1,7 @@
 /**
- * Start: zwrot za anulowaną rezerwację na number (double) - dokładnie tak jak w starym CinemaManager.
+ * Start: zwrot za anulowaną rezerwację na number (double) - arytmetyka, zaokrąglenie i format jak w starym CinemaManager.
+ * Uproszczenie: czas przed seansem to pełne minuty. Legacy porównuje chwile, więc anulowanie
+ * na mniej niż minutę przed seansem daje tam 50%, a tu (minutesBeforeStart = 0) daje 0.00.
  * >= 24h przed seansem 100%, mniej 50%, po starcie 0; potrącenie 3.00, nie poniżej zera.
  * Kontrakt to także FORMAT wyniku: zawsze dwa miejsca po przecinku, np. "0.00".
  */

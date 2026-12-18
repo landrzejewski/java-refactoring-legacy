@@ -1,10 +1,13 @@
 using Training.Workshop.M2.S02Coverage;
+using Training.Workshop.Tests.Support;
 
 namespace Training.Workshop.Tests.M2.S02Coverage;
 
 /// <summary>Ten sam kod produkcyjny, cztery zestawy testów: pokrycie kontra liczba wykrytych mutantów.</summary>
 public sealed class S02CoverageTest
 {
+    private static readonly string Start = SourceFiles.Workshop("M2", "S02Coverage", "Start");
+
     private static readonly IReadOnlyList<(string Name, Func<IRefundPolicy, IReadOnlyList<string>> Run)> Suites =
     [
         ("start", new Training.Workshop.M2.S02Coverage.Start.RefundSuite().Run),
@@ -31,6 +34,21 @@ public sealed class S02CoverageTest
     {
         var suite = Suites.Single(candidate => test.StartsWith(candidate.Name + ":", StringComparison.Ordinal));
         Assert.Empty(suite.Run(new TracedRefundPolicy(new Coverage())));
+    }
+
+    /// <summary>
+    /// Teza sceny: pełne pokrycie linii i ani jednego wykrytego błędu. Gdy Start ma już asercje
+    /// (późniejszy krok albo praca na żywo), test kończy się bez sprawdzeń (xUnit 2 nie ma odpowiednika assumeTrue).
+    /// </summary>
+    [Fact]
+    public void StartCoversEveryLineAndCatchesNothing()
+    {
+        if (File.ReadAllText(Path.Combine(Start, "RefundSuite.cs")).Contains("checks.Equal(", StringComparison.Ordinal))
+        {
+            return; // Start ma już asercje
+        }
+        Assert.Equal("linie 5/5, gałęzie 2/4, mutanty 0/5",
+            Quality(new Training.Workshop.M2.S02Coverage.Start.RefundSuite().Run));
     }
 
     [Fact]

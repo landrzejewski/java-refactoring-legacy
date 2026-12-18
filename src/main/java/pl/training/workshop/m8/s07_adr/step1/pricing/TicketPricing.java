@@ -1,8 +1,11 @@
 package pl.training.workshop.m8.s07_adr.step1.pricing;
 
 /**
- * Krok 1: spełnienie R1 - cennik nie zna powiadomień. Zwraca Quote z flagą rabatu,
- * a decyzję o mailu podejmuje BookingService. R2 (double) nadal naruszona.
+ * Krok 1: spełnienie R1 - cennik nie zna powiadomień (Change Signature, wynik zamiast efektu ubocznego).
+ * <p>
+ * Co się zmieniło: zniknęły pole mailera, konstruktor, parametr {@code organizer} i import
+ * pakietu {@code notification}; metoda zwraca {@link Quote} z flagą rabatu. Co bez zmian:
+ * kwota i zaokrąglenie. R2 jest nadal naruszona - to osobny krok z osobnym dowodem.
  */
 public final class TicketPricing {
     public Quote total(int tickets, double unitPrice) {

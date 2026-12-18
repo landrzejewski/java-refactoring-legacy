@@ -7,8 +7,11 @@ import pl.training.workshop.m9.s02_tableownership.step3.reporting.Reports;
 import pl.training.workshop.m9.s02_tableownership.step3.sales.Sales;
 
 /**
- * Krok 3 (rozwiązanie): nadal jedna baza, ale każdy moduł dostaje tylko swój schemat. Próba użycia
- * cudzej tabeli kończy się błędem od razu, a nie dopiero na przeglądzie kodu.
+ * Krok 3 (rozwiązanie): nadal jedna baza, ale każdy moduł dostaje tylko swój {@link Schema}. Uprawnienia
+ * przydziela jedno miejsce składania aplikacji. Próba użycia cudzej tabeli kończy się wyjątkiem od razu, a nie
+ * dopiero na przeglądzie kodu.
+ *
+ * <p>Raport nie dostaje schematu wcale: nie ma własnych tabel, a dane bierze od sprzedaży.
  */
 public final class CinemaApp implements CinemaApi {
     private final Database database = new Database();

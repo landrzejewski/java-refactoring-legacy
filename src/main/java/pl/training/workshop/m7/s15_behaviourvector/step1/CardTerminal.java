@@ -4,7 +4,10 @@ import pl.training.workshop.shared.Money;
 
 /**
  * Statyczny terminal płatniczy. Karty kończące się na 0000 są odrzucane.
- * Obciążeń nie da się podejrzeć z testu.
+ *
+ * Rola w scenie: obciążenie karty to efekt uboczny, którego test nie widzi, dopóki wywołanie
+ * jest statyczne. Klasa jest taka sama w start i każdym kroku; od kroku 3 produkcja
+ * podstawia CardTerminal::charge jako PaymentGateway.
  */
 public final class CardTerminal {
     private CardTerminal() {

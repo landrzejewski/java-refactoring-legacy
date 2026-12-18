@@ -8,8 +8,12 @@ import pl.training.workshop.m6.s05_extractfactory.Reservation;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 2: Extract Factory Class - cała wiedza o budowie rezerwacji (numeracja, opłata,
- * termin ważności) w jednej klasie. Pole sequence i zegar przeniesione razem z metodą.
+ * Krok 2: Extract Class (u Kerievsky'ego: Move Creation Knowledge to Factory) - cała wiedza o budowie
+ * rezerwacji w jednej klasie: numeracja, opłata, termin ważności i walidacja kanału.
+ *
+ * <p>Metoda {@code newReservation} przeszła tu bez zmian jako {@code create}, razem z polami, których używa
+ * ({@code clock}, {@code sequence}). Fabryka ma stan (licznik), więc nie jest zbiorem metod statycznych -
+ * to zwykły obiekt, który można utworzyć w teście z dowolnym zegarem.
  */
 public final class ReservationFactory {
     private final Clock clock;
@@ -20,7 +24,7 @@ public final class ReservationFactory {
     }
 
     public Reservation create(String channel, String email, List<String> seats) {
-        sequence++;
+        sequence++; // kolejność bez zmian: numer przed walidacją kanału
         String id = "R" + sequence;
         if (!channel.equals("ONLINE") && !channel.equals("BOX_OFFICE")) {
             throw new IllegalArgumentException("unknown channel: " + channel);

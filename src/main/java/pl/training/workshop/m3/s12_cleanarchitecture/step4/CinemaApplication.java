@@ -8,9 +8,10 @@ import pl.training.workshop.m3.s12_cleanarchitecture.step4.adapter.RowStoreReser
 import pl.training.workshop.m3.s12_cleanarchitecture.step4.app.BookSeats;
 
 /**
- * Krok 4 (rozwiązanie): composition root - jedyne miejsce, które zna wszystkie konkrety
- * i składa graf ręcznymi konstruktorami. Nie zawiera reguł biznesowych.
- * Podmiana adaptera (np. inna baza) = zmiana tylko tutaj.
+ * Krok 4 (rozwiązanie): composition root. Jedyne miejsce, które zna wszystkie konkretne klasy, i
+ * składa graf ręcznymi konstruktorami: adaptery wyjściowe, przypadek użycia, kontroler.
+ * <p>Nie zawiera reguł biznesowych. Podmiana adaptera (np. inna baza) to zmiana tylko tutaj. Kontener
+ * DI nie jest potrzebny.
  */
 public final class CinemaApplication {
     private CinemaApplication() {

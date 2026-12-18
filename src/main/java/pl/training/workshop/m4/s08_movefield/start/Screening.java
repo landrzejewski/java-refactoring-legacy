@@ -1,8 +1,15 @@
 package pl.training.workshop.m4.s08_movefield.start;
 
 /**
- * Start: próg VIP to cecha SALI, a jest polem SEANSU. Każdy seans w tej samej sali niesie
- * własną kopię i nic nie pilnuje, żeby kopie były zgodne. SeatPricer czyta pole bezpośrednio.
+ * Start: próg VIP (vipFromRow) jest polem SEANSU, choć opisuje układ SALI.
+ *
+ * <p>Co boli: każdy seans w tej samej sali niesie własną kopię progu i nic nie pilnuje, żeby kopie były
+ * zgodne. Ten sam fotel bywa VIP na jednym seansie i zwykły na drugim
+ * (S08SingleSourceOfTruthTest.startLetsScreeningsInOneHallDisagree).
+ *
+ * <p>Na co patrzeć: kto czyta pole. Jest pakietowe (bez private), więc SeatPricer czyta je bezpośrednio,
+ * z pominięciem metody isVip. Zanim pole zmieni właściciela, sprawdź, w ilu miejscach ktoś czyta
+ * je wprost.
  */
 public final class Screening {
     private final Hall hall;

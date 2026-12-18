@@ -7,8 +7,16 @@ import java.util.List;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: accept + interfejs Visitora, pierwsza operacja (linia paragonu) przeniesiona
- * do ReceiptLineVisitor. Kwota i VAT jeszcze na instanceof.
+ * Krok 1: {@code accept} w pozycjach, interfejs odwiedzającego i pierwsza operacja (linia
+ * paragonu) przeniesiona do {@link ReceiptLineVisitor}.
+ *
+ * <p>Co się zmieniło: metoda {@code line} zniknęła, drukarka woła {@code item.accept(lines)}.
+ * Co zostało: {@code amount} i {@code vat} dalej na {@code instanceof} - przenosimy operacje po
+ * jednej, z zielonym testem po każdej. Gdyby coś poszło źle, wiemy, która operacja to zepsuła.
+ *
+ * <p>Ten krok i następny odpowiadają ruchowi Move Accumulation to Visitor (Kerievsky). U
+ * Kerievsky'ego odwiedzający sam gromadzi wynik w polu. Tu odwiedzający zwracają wartość, a
+ * sumowanie zostaje w {@link #print} - to prostsze i bezstanowe.
  */
 public final class ReceiptPrinter {
     private final ReceiptLineVisitor lines = new ReceiptLineVisitor();
@@ -18,7 +26,7 @@ public final class ReceiptPrinter {
         Money total = Money.ZERO;
         Money vat = Money.ZERO;
         for (OrderItem item : items) {
-            text.append(item.accept(lines)).append('\n');
+            text.append(item.accept(lines)).append('\n'); // double dispatch zamiast instanceof
             total = total.plus(amount(item));
             vat = vat.plus(vat(item));
         }

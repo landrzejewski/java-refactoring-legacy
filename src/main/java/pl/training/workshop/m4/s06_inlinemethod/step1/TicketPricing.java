@@ -6,8 +6,12 @@ import java.time.LocalTime;
 import pl.training.workshop.m4.s06_inlinemethod.Ticket;
 
 /**
- * Krok 1: Inline Method {@code base} - prywatny, niepolimorficzny delegat z jednym wywołaniem.
- * Nie dodawał znaczenia ponad basePrice, więc to najbezpieczniejszy możliwy Inline.
+ * Krok 1: Inline Method (⌥⌘N) dla prywatnego delegata base(Ticket).
+ *
+ * <p>Co się zmieniło: price woła od razu {@code basePrice(ticket.format())}, a base zniknęło.
+ * To najbezpieczniejszy możliwy przypadek: metoda prywatna (nikt jej nie nadpisze), jedno wywołanie,
+ * a nazwa base nie mówiła nic ponad basePrice.
+ * Bez zmian: kwoty w kasie i w internecie. Co zostaje: addFee (krok 2) i hak bookingFee.
  */
 public class TicketPricing {
     private static final BigDecimal MORNING_REDUCTION = new BigDecimal("5.00");

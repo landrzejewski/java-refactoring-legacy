@@ -5,10 +5,17 @@ import java.math.RoundingMode;
 
 /**
  * Krok 3 (rozwiązanie): świadoma decyzja zamiast "przy okazji".
- * - Format "0.00" to kontrakt (paragony, e-maile) - przywrócony: setScale PO max().
- * - Zaokrąglenie HALF_UP na BigDecimal to reguła domeny; różnica groszowa względem double
- *   została uzgodniona z księgowością i zatwierdzona jako ZMIANA KONTRAKTU w osobnym commicie
- *   (test S14ContractTest ma dla niej jawnie nowe oczekiwanie).
+ *
+ * Co się zmieniło względem kroku 2: max(ZERO) stoi przed setScale(2), więc zero znów
+ * drukuje się jako "0.00". Format to kontrakt (paragony, maile) i nikt nie zgodził się go zmienić.
+ *
+ * Co świadomie zostaje zmienione względem start: HALF_UP na dokładnej wartości BigDecimal.
+ * Różnicę groszową (64.35 anulowane 2 godziny przed seansem: 29.18 zamiast 29.17) uzgodniono
+ * z księgowością i zatwierdzono jako ZMIANĘ KONTRAKTU w osobnym commicie. S14ContractTest
+ * ma dla niej jawne, nowe oczekiwanie.
+ *
+ * Pułapka: BigDecimal.valueOf(double), a nie new BigDecimal(double). Konstruktor wziąłby
+ * binarne rozwinięcie 64.3499999... i zaokrąglił inaczej.
  */
 public final class RefundCalculator {
     private static final BigDecimal FEE = new BigDecimal("3.00");
@@ -18,7 +25,7 @@ public final class RefundCalculator {
                 .multiply(share(minutesBeforeStart))
                 .subtract(FEE)
                 .max(BigDecimal.ZERO)
-                .setScale(2, RoundingMode.HALF_UP);
+                .setScale(2, RoundingMode.HALF_UP); // po max(): zero też ma skalę 2, czyli "0.00"
         return refund.toPlainString();
     }
 

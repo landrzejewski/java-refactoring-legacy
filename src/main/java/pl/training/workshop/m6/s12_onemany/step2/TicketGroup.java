@@ -6,7 +6,14 @@ import java.util.List;
 import pl.training.workshop.m6.s12_onemany.TicketData;
 import pl.training.workshop.shared.Money;
 
-/** Krok 2: węzeł - suma zwrotów elementów; pusta grupa daje 0.00. */
+/**
+ * Krok 2: kompozyt - grupa biletów, która sama też jest {@link Refundable}.
+ *
+ * <p>Wynik to suma elementów w kolejności z listy. Grupa może zawierać inne grupy (np. bilety
+ * rodziny w zamówieniu). Pusta grupa daje 0.00, a po potrąceniu w serwisie też 0.00 - tak
+ * samo jak {@code refundAll(List.of())} w start. Wynik dla pustej grupy jest częścią
+ * definicji kompozytu, dlatego test go sprawdza.
+ */
 public record TicketGroup(List<Refundable> items) implements Refundable {
     public TicketGroup {
         items = List.copyOf(items);

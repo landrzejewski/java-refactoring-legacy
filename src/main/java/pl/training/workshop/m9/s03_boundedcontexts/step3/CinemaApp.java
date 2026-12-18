@@ -8,7 +8,10 @@ import pl.training.workshop.shared.Money;
 
 /**
  * Krok 3 (rozwiązanie): tabelę zna tylko repertuar, jej właściciel. Pozostałe konteksty dostają od niego
- * opublikowany ScreeningDetails i tłumaczą go na swój język we własnej warstwie antykorupcyjnej.
+ * opublikowany {@code ScreeningDetails} i tłumaczą go na swój język we własnej warstwie antykorupcyjnej.
+ *
+ * <p>Mapa kontekstów zapisana w S03ContextMapTest: repertuar jest dostawcą, sprzedaż i rozliczenia odbiorcami.
+ * Cena kroku: więcej klas i pole {@code guestVisit} w kontrakcie, które każdy odbiorca rozumie po swojemu.
  */
 public final class CinemaApp implements CinemaApi {
     private final Repertoire repertoire = new Repertoire();

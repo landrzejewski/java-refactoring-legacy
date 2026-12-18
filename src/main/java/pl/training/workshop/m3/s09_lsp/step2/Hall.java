@@ -4,11 +4,12 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /**
- * Krok 2: Hall jest final - nikt już nie dziedziczy, żeby "wyłączyć" rezerwację.
- * Chroniony konstruktor dla podklasy zniknął.
- * <p>Kontrakt {@link #reserve}: dla wolnego miejsca z zakresu rezerwuje je - potem
- * {@code isFree(seat) == false}, a {@code freeSeats()} maleje o 1. Zajęte miejsce:
- * {@link IllegalStateException}.
+ * Krok 2: {@code Hall} jest {@code final}. Nikt już nie dziedziczy po niej po to, żeby "wyłączyć"
+ * rezerwację, więc chroniony konstruktor dla podklasy zniknął.
+ * <p>Kontrakt {@link #reserve}: dla wolnego miejsca z zakresu 1..capacity rezerwuje je. Potem
+ * {@code isFree(seat) == false}, a {@code freeSeats()} maleje o 1. Miejsce spoza zakresu:
+ * {@link IllegalArgumentException}. Zajęte miejsce: {@link IllegalStateException}. Kontrakt nie
+ * przewiduje odmowy typu "ta sala w ogóle nie przyjmuje rezerwacji".
  */
 public final class Hall implements SeatMap {
     private final int capacity;

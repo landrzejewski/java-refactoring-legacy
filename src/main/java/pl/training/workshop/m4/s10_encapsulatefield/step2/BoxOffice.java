@@ -1,6 +1,9 @@
 package pl.training.workshop.m4.s10_encapsulatefield.step2;
 
-/** Krok 2: kasa tylko deleguje - reguły przejść mają jednego właściciela. */
+/**
+ * Kasa od kroku 2: tylko wywołuje operacje rezerwacji i nie zna żadnego statusu.
+ * Reguły przejść mają jednego właściciela (Reservation), więc kolejne kroki nie dotykają już kasy.
+ */
 public final class BoxOffice {
     public void pay(Reservation r) {
         r.pay();

@@ -30,7 +30,7 @@ public sealed class S09SolutionTest
     }
 
     [Fact]
-    public void OverloadedEqualsIsInvisibleToCollections()
+    public void StartOverloadedEqualsIsInvisibleToCollections()
     {
         IReadOnlyList<Start.Ticket> cart = [new Start.Ticket("Diuna", Imax)];
         var same = new Start.Ticket("Diuna", Imax);

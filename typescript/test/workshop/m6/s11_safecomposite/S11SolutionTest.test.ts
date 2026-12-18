@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { UnsupportedOperationError } from '../../../../src/shared/errors.js';
 import * as startProduct from '../../../../src/workshop/m6/s11_safecomposite/start/Product.js';
+import * as step1Combo from '../../../../src/workshop/m6/s11_safecomposite/step1/Combo.js';
 import * as step1Component from '../../../../src/workshop/m6/s11_safecomposite/step1/MenuComponent.js';
 import * as step1Product from '../../../../src/workshop/m6/s11_safecomposite/step1/Product.js';
 import type { MenuComponent } from '../../../../src/workshop/m6/s11_safecomposite/step2/MenuComponent.js';
@@ -33,11 +34,14 @@ describe('S11SolutionTest', () => {
 
   it('safeCompositeHasNoAddOnLeafOrCommonType', () => {
     expect(findMethod(step1Product.Product, 'add')).toBeUndefined();
+    expect(findMethod(step1Component.MenuComponent, 'add')).toBeUndefined();
     expect(findMethod(step1Component.MenuComponent, 'children')).toBeUndefined();
+    expect(findMethod(step1Combo.Combo, 'add')).toBeDefined();
   });
 
   it('immutableCompositeHasNoAddAtAll', () => {
     const combo = Combo.of('Zestaw');
+    expect(findMethod(Combo, 'add')).toBeUndefined();
     expect(() => (combo.children as MenuComponent[]).push(combo)).toThrow(TypeError);
   });
 });

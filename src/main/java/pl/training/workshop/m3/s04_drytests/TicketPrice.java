@@ -4,7 +4,12 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalTime;
 
-/** Kod produkcyjny sceny (stabilny): cena biletu według taryfy, minus 5.00 za seans poranny. */
+/**
+ * Kod produkcyjny sceny (stabilny): cena biletu według taryfy, minus 5.00 za seans poranny. To jest
+ * "algorytm produkcyjny", który specyfikacja {@code TicketPriceSpecs} ma sprawdzać.
+ * <p>Udostępnia swoją taryfę przez {@link #tariff()}. Właśnie z tej furtki korzysta specyfikacja w
+ * start, żeby wyliczyć oczekiwaną cenę, i przez to traci niezależność.
+ */
 public final class TicketPrice {
     private final Tariff tariff;
 

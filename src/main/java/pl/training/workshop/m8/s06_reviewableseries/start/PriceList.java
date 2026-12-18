@@ -6,9 +6,15 @@ import pl.training.workshop.m8.s06_reviewableseries.TicketQuery;
 import pl.training.workshop.shared.Money;
 
 /**
- * Start: cennik, do którego trzeba dodać promocję "Tani wtorek" (NORMAL -20% we wtorek).
- * Zniżki są wplecione w jedną metodę i zależą tylko od typu biletu - nowa reguła
- * potrzebuje daty. Pokusa: jeden duży commit "porządki + tani wtorek".
+ * Start: cennik, do którego trzeba dodać promocję "Tani wtorek" (NORMAL -20% ceny bazowej we wtorek).
+ * <p>
+ * Co jest nie tak: wybór ceny bazowej, wybór zniżki i dopłaty są wplecione w jedną metodę,
+ * a zniżka zależy tylko od typu biletu. Nowa reguła potrzebuje także dnia tygodnia, więc trzeba
+ * ją wpleść w łańcuch {@code if}, który już dziś trudno przeczytać.
+ * <p>
+ * Pułapka: jeden duży commit "porządki + tani wtorek". Recenzent dostaje wtedy mieszankę ruchów,
+ * które nie mogą zmienić zachowania, i jednej reguły, która ma je zmienić, i nie odróżni jednych
+ * od drugich. Zastanów się, jaki dowód poprawności ma każda część tej pracy.
  */
 public final class PriceList {
     public Money price(TicketQuery q) {
@@ -20,7 +26,7 @@ public final class PriceList {
         } else {
             p = new BigDecimal("25.00");
         }
-        BigDecimal d;
+        BigDecimal d; // zniżka zależy tylko od typu biletu
         if (q.type().equals("STUDENT")) {
             d = p.multiply(new BigDecimal("0.25"));
         } else if (q.type().equals("SENIOR")) {

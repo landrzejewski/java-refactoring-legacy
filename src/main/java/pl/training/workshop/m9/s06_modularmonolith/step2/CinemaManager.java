@@ -12,8 +12,12 @@ import pl.training.workshop.m9.s06_modularmonolith.step2.reporting.ReportService
 import pl.training.workshop.m9.s06_modularmonolith.step2.sales.BookingService;
 
 /**
- * Krok 2: globalna baza LegacyDb znika. Seanse, rezerwacje i punkty mają po jednym właścicielu,
- * a pozostałe moduły proszą go o operację albo czytają dane, które opublikował.
+ * Krok 2: globalna baza {@code LegacyDb} znika (Safe Delete). Seanse, rezerwacje i punkty mają po jednym
+ * właścicielu: {@code Screenings}, {@code BookingRepository} w sprzedaży i {@code Loyalty}. Pozostałe moduły proszą
+ * właściciela o operację albo czytają dane, które opublikował.
+ *
+ * <p>Efekt uboczny: nie ma globalnego stanu, więc każdy test dostaje świeży system bez czyszczenia map.
+ * Co zostaje: cykl sprzedaż - powiadomienia (krok 3) i publiczne wnętrza modułów (krok 4).
  */
 public class CinemaManager {
     /** Hak dla testów dodany "na chwilę" w 2019 roku. */

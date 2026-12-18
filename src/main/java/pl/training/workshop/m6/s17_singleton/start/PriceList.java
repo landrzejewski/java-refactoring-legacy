@@ -7,13 +7,26 @@ import java.util.concurrent.atomic.AtomicInteger;
 import pl.training.workshop.shared.Money;
 
 /**
- * Start: cennik parsowany w konstruktorze. Jest niemutowalny, więc każda instancja jest
- * równoważna - a mimo to klienci tworzą nową przy każdym wywołaniu. Licznik służy do pomiaru.
+ * Start: cennik cen bazowych formatów, parsowany z tekstu taryfy w konstruktorze.
+ *
+ * <p>Obserwacja: po zbudowaniu obiekt się nie zmienia (jest tylko {@link #basePrice}), więc
+ * każde dwie instancje są równoważne - zwracają te same ceny. Mimo to {@link TicketDesk} tworzy
+ * nową instancję i parsuje taryfę przy każdej wycenie. Tu parsowanie jest tanie, ale w
+ * prawdziwym systemie taryfa przychodzi z pliku albo bazy.
+ *
+ * <p>Licznik {@link #created()} to <b>przyrząd pomiarowy</b>, nie logika biznesowa. Pokazuje,
+ * ile cenników powstaje ({@code S17SolutionTest.startCreatesAPriceListForEveryQuote}). Decyzję
+ * o ograniczeniu liczby instancji podejmuje się dopiero po pomiarze. Sam licznik instancji nie
+ * mówi jeszcze, ile to kosztuje - to sprawdza profiler.
+ *
+ * <p>Pytania do zadania: czy wszystkie instancje są naprawdę równoważne? Kto powinien
+ * decydować, ile ich powstaje - sam cennik czy kod, który go używa?
  */
 public final class PriceList {
     private static final String TARIFF = "2D=25.00;3D=32.00;IMAX=40.00";
     private static final AtomicInteger CREATED = new AtomicInteger();
 
+    // mapa zapisywana tylko w konstruktorze - z zewnątrz obiekt jest niezmienny
     private final Map<String, Money> prices = new HashMap<>();
 
     public PriceList() {
@@ -21,7 +34,7 @@ public final class PriceList {
             String[] pair = entry.split("=");
             prices.put(pair[0], Money.of(pair[1]));
         }
-        CREATED.incrementAndGet();
+        CREATED.incrementAndGet(); // pomiar: każda instancja to jedno parsowanie taryfy
     }
 
     public static int created() {

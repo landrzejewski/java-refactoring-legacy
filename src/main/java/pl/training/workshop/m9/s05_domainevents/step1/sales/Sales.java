@@ -7,7 +7,13 @@ import java.util.Map;
 
 import pl.training.workshop.m9.s05_domainevents.step1.events.EventBus;
 
-/** Sprzedaż ogłasza, że bilety opłacono. Nie wie, kto tego słucha. */
+/**
+ * Krok 1: sprzedaż ogłasza, że bilety opłacono, i nie wie, kto tego słucha. Metody {@code emailOf}
+ * i {@code amountOf} zniknęły, bo zdarzenie niesie te dane.
+ *
+ * <p>Kolejność w {@code pay} jest taka jak w start: karta, zdarzenie, status. Dlatego awaria odbiorcy nadal zostawia
+ * obciążoną kartę i status NEW.
+ */
 public final class Sales {
     private final Map<String, Booking> bookings = new LinkedHashMap<>();
     private final List<String> cardCharges = new ArrayList<>();
@@ -29,6 +35,7 @@ public final class Sales {
             return "ERROR: " + booking.status;
         }
         cardCharges.add(booking.id + " " + booking.amount);
+        // synchronicznie: wyjątek odbiorcy wraca tutaj, zanim status zmieni się na PAID
         events.publish(new TicketsPaid(booking.id, booking.email, booking.amount));
         booking.status = "PAID";
         return "PAID " + booking.amount;

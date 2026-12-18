@@ -5,7 +5,7 @@ import java.util.List;
 import pl.training.workshop.m9.s02_tableownership.step3.sales.PaidBooking;
 import pl.training.workshop.m9.s02_tableownership.step3.sales.Sales;
 
-/** Raport czyta opublikowane dane sprzedaży. Zmiana kolumn w tabeli bookings już go nie zepsuje. */
+/** Krok 3: bez zmian względem kroku 2. Raport nie ma dostępu do bazy w ogóle. */
 public final class Reports {
     private final Sales sales;
 

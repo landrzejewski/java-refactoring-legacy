@@ -3,7 +3,11 @@ package pl.training.workshop.m9.s06_modularmonolith.step2.loyalty;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Właściciel punktów i reguły "punkt za każde pełne 10 zł za bilety". */
+/**
+ * Krok 2: właściciel punktów i reguły „punkt za każde pełne 10 zł za bilety”. Sprzedaż prosi o
+ * {@code award} i {@code takeBack}, zamiast pisać do mapy. Liczy na {@code double} tak jak stary kod, żeby golden
+ * master się nie zmienił.
+ */
 public final class Loyalty {
     private final Map<String, Integer> points = new HashMap<>();
 

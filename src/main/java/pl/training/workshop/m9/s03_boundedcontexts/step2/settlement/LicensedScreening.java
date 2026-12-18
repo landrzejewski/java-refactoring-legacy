@@ -2,7 +2,7 @@ package pl.training.workshop.m9.s03_boundedcontexts.step2.settlement;
 
 import pl.training.workshop.shared.Money;
 
-/** Seans w języku rozliczeń: ma dystrybutora, tytuł z umowy i tydzień licencji. Nie wie nic o sali ani cenie. */
+/** Seans w języku rozliczeń. Bez zmian względem kroku 1. */
 record LicensedScreening(String distributor, String contractTitle, int week, boolean flatRate) {
     Money distributorShare(Money revenue) {
         return revenue.percent(sharePercent());

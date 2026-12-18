@@ -6,9 +6,14 @@ import java.util.Optional;
 import pl.training.workshop.m7.s12_returnasap.Seat;
 
 /**
- * Krok 2 (rozwiązanie): Return ASAP w pętli - zwracamy tam, gdzie wynik jest ostateczny.
- * Flaga found i zmienna result zniknęły. inspected++ zostaje PRZED return (mutacja zachowana),
- * a size()/get(index) zostają - iterator zmieniłby sposób dostępu do listy.
+ * Krok 2 (rozwiązanie): Return ASAP w pętli.
+ *
+ * Co się zmieniło: firstFree() zwraca wynik w miejscu, w którym jest ostateczny. Zniknęły
+ * flaga found i zmienna result, a pętla while stała się zwykłą pętlą for z indeksem.
+ *
+ * Bez zmian: licznik inspected (inkrementacja stoi PRZED return), sposób czytania listy
+ * (size() i get(index); iterator albo strumień to osobna zmiana) i wynik dla miejsca
+ * bez etykiety (ofNullable, jak w start). seatClass() jak w kroku 1.
  */
 public final class SeatFinder {
     private int inspected;
@@ -32,9 +37,9 @@ public final class SeatFinder {
         }
         for (int index = 0; index < seats.size(); index++) {
             Seat seat = seats.get(index);
-            inspected++;
+            inspected++; // przed return: sprawdzone miejsce liczy się także wtedy, gdy jest wynikiem
             if (seat.row() >= minRow && !seat.taken()) {
-                return Optional.of(seat.label());
+                return Optional.ofNullable(seat.label()); // ofNullable, nie of: start dawał pusty wynik dla null
             }
         }
         return Optional.empty();

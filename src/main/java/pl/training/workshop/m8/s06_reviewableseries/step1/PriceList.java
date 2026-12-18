@@ -4,8 +4,15 @@ import pl.training.workshop.m8.s06_reviewableseries.TicketQuery;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1 (commit 1, refaktoryzacja): Extract Method basePrice i discountPercent, Money zamiast
- * BigDecimal. Zachowanie bez zmian - dowodem jest test równoważności, nie opis w commicie.
+ * Krok 1 (commit 1, refaktoryzacja): Extract Method {@code basePrice} i {@code discountPercent},
+ * Money zamiast BigDecimal, Rename {@code q} na {@code query}.
+ * <p>
+ * Jedna intencja: "refaktoryzacja bez zmiany zachowania". Kilka ruchów mechanicznych mieści się
+ * w niej, bo recenzent sprawdza je jednym kryterium. Dowodem jest test równoważności, a nie opis
+ * w commicie. Zniżka zwracana jest teraz jako procent, a kwotę liczy {@code Money.percent} -
+ * dla cen tej sceny wynik jest identyczny co do grosza.
+ * <p>
+ * Co zostaje na następny krok: {@code discountPercent} nadal widzi tylko typ biletu.
  */
 public final class PriceList {
     public Money price(TicketQuery query) {

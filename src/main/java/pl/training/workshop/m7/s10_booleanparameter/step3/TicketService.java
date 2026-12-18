@@ -3,10 +3,13 @@ package pl.training.workshop.m7.s10_booleanparameter.step3;
 import java.math.BigDecimal;
 
 /**
- * Krok 3: TicketService bez zmian względem kroku 2 - migrują klienci (MobileApp, BoxOfficeTerminal).
- * Krok 2: druga flaga (ownGlasses) w nowych metodach zamieniona na enum Glasses.
- * Nie dokładamy metody na każdą kombinację (4 metody) - kanał to metoda, okulary to wartość.
- * Stara metoda @Deprecated tłumaczy boolean na Glasses.
+ * Kanał to metoda, okulary to wartość (krok 2; w kroku 3 TicketService bez zmian).
+ *
+ * Krok 2: w nowych metodach flagę ownGlasses zastąpił enum Glasses. Nie dokładamy metody
+ * na każdą kombinację (bookOnlineWithOwnGlasses i trzy podobne), bo dwie flagi dałyby
+ * cztery metody, a trzecia osiem. Stara metoda @Deprecated tłumaczy boolean na Glasses.
+ *
+ * Krok 3: migrują klienci (MobileApp, BoxOfficeTerminal), ta klasa się nie zmienia.
  */
 public final class TicketService {
     private static final BigDecimal GLASSES = new BigDecimal("3.00");

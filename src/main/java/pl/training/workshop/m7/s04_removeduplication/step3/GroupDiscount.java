@@ -5,8 +5,11 @@ import java.math.RoundingMode;
 import java.util.List;
 
 /**
- * Krok 3: Extract Class - reguła "10+ biletów = -10%, rabat zaokrąglany HALF_UP" ma
- * jednego właściciela. Opłata rezerwacyjna nie jest częścią reguły i zostaje w WebShop.
+ * Krok 3: jedyne miejsce reguły "10 i więcej biletów = -10%, rabat zaokrąglany HALF_UP".
+ *
+ * Powstała przez Extract Method w obu klasach i przeniesienie do nowej klasy (Move Method).
+ * Łączymy dopiero teraz, bo po kroku 2 oba zapisy są identyczne, więc połączenie nie zmienia
+ * żadnego wyniku. Zmiana progu albo procentu rabatu to od teraz jedna linia.
  */
 final class GroupDiscount {
     private static final int GROUP_SIZE = 10;

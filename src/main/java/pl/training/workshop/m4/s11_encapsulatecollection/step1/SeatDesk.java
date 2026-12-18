@@ -2,7 +2,10 @@ package pl.training.workshop.m4.s11_encapsulatecollection.step1;
 
 import pl.training.workshop.m4.s11_encapsulatecollection.Seat;
 
-/** Od kroku 1: klient przepisany na operacje właściciela - nie dotyka już listy. */
+/**
+ * Klient od kroku 1: woła operacje właściciela (addSeat, removeSeat) i nie dotyka już listy.
+ * Dlatego kolejne kroki mogą zmienić to, co zwraca getter, bez zmian w tej klasie.
+ */
 public final class SeatDesk {
     public void select(Booking booking, Seat seat) {
         booking.addSeat(seat);

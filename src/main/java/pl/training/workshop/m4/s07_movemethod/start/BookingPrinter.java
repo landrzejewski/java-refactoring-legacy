@@ -4,8 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Start: wydruk rezerwacji. screeningLine i remainingSeats używają WYŁĄCZNIE danych Screening
- * (Feature Envy). print koordynuje Booking i Screening - ona zostaje tutaj.
+ * Start: wydruk rezerwacji dla klienta.
+ *
+ * <p>Co boli: klasa wie o seansie więcej niż sam seans. Formatowanie opisu seansu i liczenie wolnych
+ * miejsc mieszkają tutaj, a Screening to sam worek danych. Każda klasa, która chce opisać seans,
+ * musi albo zależeć od drukarki rezerwacji, albo skopiować ten kod.
+ *
+ * <p>Na co patrzeć: dla każdej metody sprawdź, z danych której klasy korzysta (zapach Feature Envy,
+ * slajd 4.5). Metoda, która składa wynik z kilku obiektów, to co innego niż metoda, która czyta
+ * tylko jeden obiekt. Uważaj na typy parametrów: {@code List<Integer>} ma dwie metody remove.
  */
 public final class BookingPrinter {
     public String print(Booking booking) {
@@ -27,7 +34,7 @@ public final class BookingPrinter {
 
     private List<Integer> remainingSeats(Screening s, Integer seat) {
         List<Integer> free = new ArrayList<>(s.freeSeats());
-        free.remove(seat);
+        free.remove(seat); // Integer: remove(Object), czyli usuń miejsce o tym numerze
         return free;
     }
 }

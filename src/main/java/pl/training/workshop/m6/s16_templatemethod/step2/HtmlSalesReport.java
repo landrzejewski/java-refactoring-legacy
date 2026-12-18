@@ -3,7 +3,13 @@ package pl.training.workshop.m6.s16_templatemethod.step2;
 import pl.training.workshop.m6.s16_templatemethod.Sale;
 import pl.training.workshop.shared.Money;
 
-/** Krok 2: raport HTML to już tylko trzy metody formatujące. */
+/**
+ * Krok 2: raport HTML to już tylko trzy metody formatujące.
+ *
+ * <p>Nowy format (np. Markdown w {@code S16SolutionTest}) to kolejna podklasa z tymi trzema
+ * metodami. Cena: każdy format musi dostarczyć wszystkie trzy, nawet jeśli np. nie potrzebuje
+ * stopki.
+ */
 public final class HtmlSalesReport extends SalesReport {
     @Override
     protected String header() {

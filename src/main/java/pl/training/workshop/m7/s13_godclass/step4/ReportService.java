@@ -7,9 +7,14 @@ import java.util.Objects;
 import java.util.TreeMap;
 
 /**
- * Krok 4: raporty mają jednego właściciela. Czytają rezerwacje przez BookingRepository
- * (nie przez Object[]), więc kolejny krok może zmienić magazyn bez dotykania raportów.
- * Kod metod przeniesiony dosłownie - kolejność sumowania double bez zmian.
+ * Raport dzienny i rozliczenie z dystrybutorem (krok 4, Extract Class + Move Method).
+ *
+ * Rezerwacje czyta przez BookingRepository, a nie przez Object[], więc zmiana magazynu
+ * rezerwacji nie dotknie raportów. Seanse nadal czyta z LegacyDb.SCREENINGS po indeksach
+ * (s[0] tytuł, s[2] start) - typ Screening to kandydat na następny wycinek.
+ *
+ * Kod metod przeniesiony dosłownie, łącznie z kolejnością sumowania double, więc raport
+ * jest identyczny co do grosza.
  */
 final class ReportService {
     private final BookingRepository bookings;

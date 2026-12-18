@@ -6,6 +6,10 @@ import java.util.Map;
 import pl.training.workshop.m9.s05_domainevents.Faults;
 import pl.training.workshop.m9.s05_domainevents.start.sales.Sales;
 
+/**
+ * Program lojalnościowy. Dostaje od sprzedaży sam identyfikator rezerwacji, więc musi do niej wrócić
+ * po adres i kwotę ({@code sales.emailOf}, {@code sales.amountOf}). Stąd zależność w obie strony.
+ */
 public final class Loyalty {
     private final Map<String, Integer> points = new HashMap<>();
     private final Faults faults;

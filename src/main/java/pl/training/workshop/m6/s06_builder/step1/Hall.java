@@ -3,7 +3,7 @@ package pl.training.workshop.m6.s06_builder.step1;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Krok 1: bez zmian - mutowalny węzeł: sala z listą seansów. */
+/** Krok 1: bez zmian - mutowalny węzeł: sala z listą seansów. Z {@code add} korzysta już tylko builder. */
 public final class Hall {
     private final String name;
     private final List<Screening> screenings = new ArrayList<>();

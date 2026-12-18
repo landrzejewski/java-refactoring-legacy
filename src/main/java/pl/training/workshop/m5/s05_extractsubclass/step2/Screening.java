@@ -3,8 +3,14 @@ package pl.training.workshop.m5.s05_extractsubclass.step2;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 2: Extract Subclass - fabryka premiere(...) tworzy PremiereScreening.
- * Klasa staje się sealed (jedyny dozwolony podtyp), konstruktor protected. Logika jeszcze bez zmian.
+ * Krok 2 sceny s05: Extract Subclass.
+ *
+ * Co się zmieniło: fabryka {@code premiere(...)} tworzy {@link PremiereScreening}. Klasa przestała
+ * być {@code final}, jest {@code sealed} z jedynym dozwolonym podtypem, a konstruktor jest
+ * {@code protected}, żeby podklasa mogła go wywołać.
+ *
+ * Co bez zmian: logika ceny i opisu, flaga i pole {@code guest}. Zmieniła się tylko klasa runtime
+ * premier, co widzą {@code getClass()}, {@code equals} oparte na klasie, ORM i serializacja.
  */
 public sealed class Screening permits PremiereScreening {
     private final String title;
@@ -24,6 +30,7 @@ public sealed class Screening permits PremiereScreening {
     }
 
     public static Screening premiere(String title, String format, String guest) {
+        // zmienione w kroku 2: fabryka wybiera klasę runtime
         return new PremiereScreening(title, format, guest);
     }
 

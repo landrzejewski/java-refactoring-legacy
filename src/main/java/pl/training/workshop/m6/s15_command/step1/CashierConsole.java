@@ -5,7 +5,17 @@ import java.util.Map;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 1: Extract Method - ciało każdej gałęzi w osobnej metodzie o tej samej sygnaturze. */
+/**
+ * Krok 1: Extract Method - ciało każdej gałęzi w osobnej metodzie o tej samej sygnaturze.
+ *
+ * <p>Zmiana względem start: gałęzie SELL, REFUND i REPORT są metodami {@code sell},
+ * {@code refund} i {@code report}, każda {@code String -> String}. {@code report} dostaje
+ * {@code args}, choć ich nie używa - wspólna sygnatura to przygotowanie interfejsu polecenia.
+ *
+ * <p>Bez zmian: rozbiór polecenia, normalizacja nazwy, komunikaty i stan kasy (test sesji).
+ * Zostaje na następny krok: metody nadal pracują na polach konsoli, więc nie da się ich
+ * wynieść do osobnych klas bez wydzielenia stanu.
+ */
 public final class CashierConsole {
     private static final Map<String, Money> PRICES = Map.of(
             "Diuna", Money.of("40.00"),
@@ -58,6 +68,7 @@ public final class CashierConsole {
         return "Zwrot 1 x " + args + " = " + price;
     }
 
+    // args nieużywane, ale sygnatura ta sama co sell i refund - to przyszły interfejs komendy.
     private String report(String args) {
         return "Kasa: " + cash + ", biletow: " + tickets;
     }

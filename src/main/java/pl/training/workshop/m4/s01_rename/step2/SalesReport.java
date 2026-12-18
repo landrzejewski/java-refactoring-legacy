@@ -12,9 +12,16 @@ import java.util.stream.Collectors;
 import pl.training.workshop.m4.s01_rename.Sale;
 
 /**
- * Krok 2: Rename metody calc2 -> revenueCsv. IDE poprawiło wywołania w Javie, ale nie konfigurację
- * ReportJob (tekst, a w produkcji plik na serwerze) - test zadania to wyłapał.
- * Strategia migracji: stara nazwa zostaje jako przestarzały delegat, dopóki konfiguracja jej używa.
+ * Krok 2: Rename metody calc2 na revenueCsv ze starą nazwą jako przestarzałym delegatem
+ * (wariant migracyjny Change Function Declaration ze slajdu 4.4).
+ *
+ * <p>Co się zmieniło: treść metody ma teraz nazwę revenueCsv, a calc2 tylko ją wywołuje i ma
+ * {@code @Deprecated}. Zwykły Rename w IDE poprawiłby wywołania w Javie, ale nie tekst
+ * "report.method=calc2" w ReportJob, i zadanie nocne skończyłoby się NoSuchMethodException.
+ *
+ * <p>Koszt: delegat, który wygląda na nieużywany, bo woła go tylko refleksja. Usunąć go wolno dopiero
+ * wtedy, gdy żaden serwer nie ma starej nazwy w konfiguracji. Bez zmian: treść CSV
+ * i komponenty t, n, d (krok 3).
  */
 public final class SalesReport {
     /** Wiersz raportu. Nazwy komponentów trafiają do nagłówka CSV. */
@@ -52,6 +59,7 @@ public final class SalesReport {
     }
 
     private static String header() {
+        // pierwszy wiersz pliku dla dystrybutora powstaje z nazw komponentów rekordu Line
         return Arrays.stream(Line.class.getRecordComponents())
                 .map(RecordComponent::getName)
                 .collect(Collectors.joining(";"));

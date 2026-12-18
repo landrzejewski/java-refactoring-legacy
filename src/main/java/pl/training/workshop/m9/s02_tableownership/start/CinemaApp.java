@@ -7,8 +7,12 @@ import pl.training.workshop.m9.s02_tableownership.start.reporting.Reports;
 import pl.training.workshop.m9.s02_tableownership.start.sales.Sales;
 
 /**
- * Start: pakiety są już podzielone na moduły i nie mają między sobą ani jednego importu.
- * Mimo to moduły są mocno sprzężone, bo spotykają się w tabelach wspólnej bazy.
+ * Start: pakiety są już podzielone na moduły i nie mają między sobą ani jednego importu. Test architektury
+ * oparty na importach powiedziałby „wszystko w porządku”.
+ *
+ * <p>Mimo to moduły są mocno sprzężone, bo spotykają się w tabelach wspólnej bazy: wszystkie trzy dostają tę samą
+ * {@link Database}. Gdzie patrzeć: kto zmienia {@code bookings} i kto zmienia {@code loyalty_points}. Odpowiedź
+ * jest w {@code Sales.pay}, {@code Loyalty.payWithPoints} i {@code Reports.revenue}.
  */
 public final class CinemaApp implements CinemaApi {
     private final Database database = new Database();

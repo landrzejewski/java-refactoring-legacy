@@ -4,9 +4,13 @@ import java.math.BigDecimal;
 import java.util.List;
 
 /**
- * Krok 3 (rozwiązanie): Extract Constant z nazwą w języku domeny, u właściciela reguły.
- * Opłata rezerwacyjna należy do sprzedaży online i zmienia się z jej powodów
- * (promocje, konkurencja). Nie ma nic wspólnego z potrąceniem przy zwrocie.
+ * Krok 3 (rozwiązanie): Extract Constant u właściciela reguły. Opłata rezerwacyjna to
+ * {@link #BOOKING_FEE_PER_TICKET}, prywatna stała sprzedaży online.
+ * <p>Dlaczego nie we wspólnej klasie: ta kwota zmienia się z powodów sprzedaży (promocje, konkurencja)
+ * i nie ma nic wspólnego z potrąceniem przy zwrocie. Gdy marketing zniesie opłatę, edytuje tylko tę
+ * klasę.
+ * <p>Kompromis: {@link RefundDesk} ma podobnie wyglądającą stałą i podobny wzór. To świadome
+ * powtórzenie kodu, a nie wiedzy.
  */
 public final class OnlineCheckout {
     private static final BigDecimal BOOKING_FEE_PER_TICKET = new BigDecimal("2.00");

@@ -4,9 +4,17 @@ import java.math.BigDecimal;
 import java.util.Locale;
 
 /**
- * Krok 1: pola klienta przeniesione do {@link Customer} (Move Field x3). Logika nadal tutaj
- * i sięga po dane przez gettery: {@code customer.email()}, {@code customer.phone()}.
- * Konstruktor i publiczne API bez zmian - klienci Booking nic nie zauważyli.
+ * Krok 1 (ZŁY WYNIK POŚREDNI, celowo): Extract Class przeniosło tylko DANE klienta do Customer.
+ *
+ * <p>Co się zmieniło: trzy pola customer* zastąpiło jedno pole customer (w IntelliJ: Extract Delegate,
+ * potem Convert to record). Konstruktor i publiczne API są bez zmian, więc klienci Booking
+ * nic nie zauważyli.
+ *
+ * <p>Dlaczego to zły wynik: contact i formattedPhone zostały tutaj i sięgają po cudze dane przez
+ * akcesory customer.name(), customer.email(), customer.phone(). Customer to klasa-worek
+ * bez żadnego zachowania (sprawdza to S09StructureTest.step1CustomerIsADataBagWithoutBehaviour).
+ * Dane się przeniosły, odpowiedzialność nie. Gdyby tu się zatrzymać, mamy o jedną klasę więcej
+ * i nic z tego. Krok 2 to naprawia.
  */
 public final class Booking {
     private final String id;
@@ -23,6 +31,7 @@ public final class Booking {
     }
 
     public String contact() {
+        // Feature Envy: ta logika czyta wyłącznie dane Customer (naprawi to krok 2)
         return customer.name() + " <" + customer.email().trim().toLowerCase(Locale.ROOT) + ">, tel. "
                 + formattedPhone();
     }

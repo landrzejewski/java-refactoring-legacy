@@ -3,8 +3,13 @@ package pl.training.workshop.m5.s05_extractsubclass.step4;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 4 (rozwiązanie): flaga premiere usunięta - wariant wyraża klasa runtime.
- * Baza zna tylko zwykły seans; dopłatę premierową dodaje override price() w podklasie.
+ * Krok 4 sceny s05 (rozwiązanie): flaga {@code premiere} usunięta.
+ *
+ * Co się zmieniło: {@code price()} liczy tylko cenę formatu, a dopłatę premierową dodaje override
+ * w {@link PremiereScreening}. Pole flagi i parametr konstruktora zniknęły (Remove Flag Argument,
+ * Safe Delete). Wariant wyraża teraz klasa runtime, a nie pole.
+ *
+ * Zachowanie bez zmian. Klasa jest {@code sealed}, więc {@code switch} po seansach może być wyczerpujący.
  */
 public sealed class Screening permits PremiereScreening {
     private final String title;

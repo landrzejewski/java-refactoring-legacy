@@ -4,7 +4,12 @@ import java.math.BigDecimal;
 
 import pl.training.workshop.m7.s03_breakresponsibilities.BookingRequest;
 
-/** Krok 2: Extract Class - cennik ma jednego właściciela i zwraca wynik zamiast dwóch zmiennych. */
+/**
+ * Cennik rezerwacji - właściciel: dział finansów (krok 2, Extract Class).
+ *
+ * Kod przeniesiony dosłownie z BookingDesk: cena formatu za miejsce plus 10.00 za miejsce VIP
+ * (numer 10 i wyżej). Zmiana cennika dotyka teraz tylko tej klasy.
+ */
 final class TicketPricer {
     Pricing price(BookingRequest request) {
         BigDecimal base = switch (request.format()) {

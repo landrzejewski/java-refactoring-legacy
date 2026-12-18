@@ -6,7 +6,12 @@ import java.util.List;
 
 import pl.training.workshop.m3.s07_srp.Sale;
 
-/** Krok 3: aktor - księgowość. Zmienia się, gdy zmieniają się stawki VAT lub wymogi sprawozdań. */
+/**
+ * Krok 3: sekcja aktora "księgowość". Zmienia się, gdy zmieniają się stawki VAT albo wymogi
+ * sprawozdań. Ma trzy metody i to jest w porządku: wszystkie zmieniają się dla tego samego aktora.
+ * <p>Przeniesiona bez zmian treści z {@code DailyReport.accountingSection} (pod nazwą {@code render})
+ * razem z {@code revenue} i {@code net}.
+ */
 final class AccountingSection {
     String render(List<Sale> sales) {
         StringBuilder out = new StringBuilder();

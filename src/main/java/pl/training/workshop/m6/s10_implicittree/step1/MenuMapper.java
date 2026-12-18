@@ -6,8 +6,16 @@ import java.util.List;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: mapper starego formatu (zagnieżdżone listy) na Composite. Zachowuje komunikaty
- * błędów starego kodu - to też jest obserwowalne zachowanie.
+ * Krok 1: mapper (konwerter) starego formatu - zagnieżdżonych list - na jawny Kompozyt.
+ *
+ * <p>Stary format zostaje formatem wejściowym (trwałym), a mapper jest jedynym miejscem,
+ * które go rozumie. Dla danych, których nie da się wiernie odwzorować, zgłasza błąd zamiast
+ * je pomijać, i to z tymi samymi komunikatami co start - to też obserwowalne zachowanie.
+ *
+ * <p>Różnica wobec start: mapper sprawdza całe drzewo, zanim cokolwiek zostanie policzone
+ * albo wydrukowane. Dlatego pusta lista przekazana wprost do {@code render} daje
+ * „combo needs a name”, a start rzucał tam wyjątek indeksu (scena tego nie testuje, bo test
+ * woła najpierw {@code price}).
  */
 public final class MenuMapper {
     private MenuMapper() {
@@ -22,7 +30,9 @@ public final class MenuMapper {
             items.add(switch (element) {
                 case String product -> product(product);
                 case List<?> nested -> fromNested(nested);
-                default -> throw new IllegalArgumentException("unsupported element: " + element);
+                // case null: switch z wzorcami bez niego rzuciłby NullPointerException,
+                // a start dla null zgłaszał "unsupported element: null".
+                case null, default -> throw new IllegalArgumentException("unsupported element: " + element);
             });
         }
         return new Combo(name, items);

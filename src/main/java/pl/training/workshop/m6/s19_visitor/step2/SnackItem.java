@@ -2,7 +2,7 @@ package pl.training.workshop.m6.s19_visitor.step2;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 2: produkt baru (VAT 23%) z accept. */
+/** Krok 2: bez zmian względem kroku 1 - produkt baru (VAT 23%) z accept. */
 public record SnackItem(String name, Money price) implements OrderItem {
     @Override
     public <R> R accept(OrderItemVisitor<R> visitor) {

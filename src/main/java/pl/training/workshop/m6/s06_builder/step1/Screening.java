@@ -2,7 +2,7 @@ package pl.training.workshop.m6.s06_builder.step1;
 
 import java.time.LocalTime;
 
-/** Krok 1: bez zmian - liść drzewa repertuaru. */
+/** Krok 1: bez zmian - liść drzewa repertuaru: tytuł i godzina rozpoczęcia. */
 public final class Screening {
     private final String title;
     private final LocalTime start;

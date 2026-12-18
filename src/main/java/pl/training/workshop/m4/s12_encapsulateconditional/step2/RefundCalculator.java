@@ -6,8 +6,13 @@ import pl.training.workshop.m4.s12_encapsulateconditional.Booking;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 2: Encapsulate Conditional - cały warunek jako {@code isRefundable(b, now)}.
- * if pyta teraz o regułę biznesową; szczegóły (status, czas, promocja) są w jednym miejscu.
+ * Krok 2: Encapsulate Conditional dla całego warunku zewnętrznego ifa: isRefundable(b, now).
+ *
+ * <p>Co się zmieniło: if pyta o regułę z regulaminu ("czy przysługuje zwrot"), a szczegóły
+ * (status, czas, promocja) są w jednym miejscu. Kolejność trzech sprawdzeń w {@code &&} jest
+ * ta sama, więc ten sam jest też zbiór wywoływanych metod i ewentualne wyjątki.
+ *
+ * <p>Bez zmian: kwoty zwrotu. Co zostaje: podwójne zaprzeczenie w warunku gałęzi (krok 3).
  */
 public final class RefundCalculator {
     private static final Money CANCELLATION_FEE = Money.of("3.00");

@@ -6,8 +6,12 @@ import java.util.List;
 import pl.training.workshop.shared.Money;
 
 /**
- * Wspólna baza rezerwacji. W trakcie duszenia stary i nowy kod korzystają z tych samych danych,
+ * Wspólna baza rezerwacji sceny. W trakcie duszenia stary i nowy kod korzystają z tych samych danych,
  * dlatego raport legacy widzi rezerwacje przyjęte już przez nowy moduł.
+ * <p>
+ * Format wiersza ({@link Booking}) jest kontraktem, którego żadna strona nie może zmienić
+ * jednostronnie, dopóki obie piszą i czytają tę bazę. Numeracja {@code B1, B2, ...} jest wspólna,
+ * więc identyfikatory nie zależą od tego, kto przyjął rezerwację.
  */
 public final class BookingLedger {
     private final List<Booking> bookings = new ArrayList<>();

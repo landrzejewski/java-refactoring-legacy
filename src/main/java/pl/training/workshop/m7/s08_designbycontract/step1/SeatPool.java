@@ -1,9 +1,15 @@
 package pl.training.workshop.m7.s08_designbycontract.step1;
 
 /**
- * Krok 1: warunki wstępne (preconditions) przed pierwszą mutacją. To NIE jest refaktoryzacja:
- * dla niepoprawnych wejść zachowanie się zmienia (wyjątek zamiast cichego zepsucia stanu).
- * Dla poprawnych wejść - bez zmian, łącznie z "false" przy braku miejsc.
+ * Krok 1: warunki wstępne (preconditions) na początku konstruktora i metod.
+ *
+ * To NIE jest refaktoryzacja: dla niepoprawnych wejść zachowanie się zmienia. Zamiast
+ * cichego zepsucia stanu klient dostaje IllegalArgumentException. Dlatego osobny commit
+ * i test, który pokazuje nową odpowiedź (preconditionsRejectInvalidInputAndLeaveStateUntouched).
+ *
+ * Kontrola stoi PRZED pierwszą zmianą pola, więc wyjątek zostawia obiekt nietknięty.
+ * Bez zmian dla poprawnych wejść, łącznie z odpowiedzią false przy braku miejsc.
+ * Na następny krok zostają warunki końcowe i niezmiennik.
  */
 public final class SeatPool {
     private final int capacity;

@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Krok 1: bez zmian - klient jeszcze nie korzysta z nowego typu. */
+/**
+ * Krok 1 sceny s04: bez zmian. Planer jeszcze nie korzysta z nowego typu.
+ */
 public final class HallPlanner {
     public List<String> conflicts(List<Screening> screenings, List<PrivateEvent> events) {
         List<String> result = new ArrayList<>();

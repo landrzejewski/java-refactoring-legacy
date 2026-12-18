@@ -2,7 +2,10 @@ package pl.training.workshop.m6.s04_encapsulatefactory.start.tickets;
 
 import pl.training.workshop.shared.Money;
 
-/** Bilet na miejsce VIP: +10.00. Publiczna klasa z publicznym konstruktorem. */
+/**
+ * Start: bilet na miejsce VIP - cena bazowa plus 10.00. Publiczna klasa z publicznym konstruktorem:
+ * to, który bilet powstaje, decyduje klient.
+ */
 public final class VipTicket implements Ticket {
     private final String title;
     private final Money base;

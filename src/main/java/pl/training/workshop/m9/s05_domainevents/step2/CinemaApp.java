@@ -13,8 +13,9 @@ import pl.training.workshop.m9.s05_domainevents.step2.sales.Sales;
 import pl.training.workshop.m9.s05_domainevents.step2.sales.TicketsPaid;
 
 /**
- * Krok 2 (celowa zmiana zachowania): zdarzenia trafiają do skrzynki nadawczej, a odbiorcy dostają je później.
- * Awaria programu lojalnościowego nie psuje już płatności. Ceną są punkty widoczne z opóźnieniem.
+ * Krok 2 (celowa zmiana zachowania): zdarzenia trafiają do skrzynki nadawczej, a odbiorcy dostają je później,
+ * gdy ktoś uruchomi {@code deliverEvents}. Awaria programu lojalnościowego nie psuje już płatności.
+ * Ceną są punkty i maile widoczne z opóźnieniem. Tę zmianę musi zaakceptować biznes.
  */
 public final class CinemaApp implements CinemaApi {
     private final Loyalty loyalty;

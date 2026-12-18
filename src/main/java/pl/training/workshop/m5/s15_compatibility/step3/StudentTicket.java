@@ -2,7 +2,9 @@ package pl.training.workshop.m5.s15_compatibility.step3;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: bez zmian. */
+/**
+ * Krok 3 sceny s15: bez zmian.
+ */
 public final class StudentTicket extends Ticket {
     public StudentTicket(String title, Money basePrice) {
         super(title, basePrice);

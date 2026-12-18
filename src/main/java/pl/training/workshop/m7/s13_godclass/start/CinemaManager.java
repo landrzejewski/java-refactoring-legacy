@@ -13,10 +13,23 @@ import java.util.TreeMap;
 import java.util.function.Supplier;
 
 /**
- * Start: KOPIA legacy CinemaManager (wraz z LegacyDb, LegacyMailer, LegacyPaymentGateway),
- * na której prowadzimy kampanię Remove God Class. Klasa robi wszystko: rezerwacje, cennik,
- * płatności, zwroty, lojalność, powiadomienia, raporty i rozliczenia. Każdy krok wycina
- * JEDEN pionowy fragment, a S13GoldenMasterTest pilnuje identycznego wektora zachowania.
+ * Start: KOPIA starego CinemaManager z pakietu legacy (razem z LegacyDb, LegacyMailer
+ * i LegacyPaymentGateway), na której prowadzimy kampanię Remove God Class.
+ * Oryginał i jego golden master zostają nietknięte.
+ *
+ * Co jest nie tak: jedna klasa robi wszystko - rezerwacje i miejsca, cennik, płatności,
+ * zwroty, punkty lojalnościowe, maile i SMS-y, raporty dzienne i rozliczenia z dystrybutorami.
+ * Dane żyją w globalnych mapach LegacyDb jako tablice Object[] z magicznymi indeksami
+ * (b[7] to status, b[10] to suma biletów), a statusy i formaty to liczby.
+ *
+ * Dlaczego to boli: prawie każde zgłoszenie, z każdego działu, zmienia tę klasę. Nie da się
+ * zmienić cennika bez czytania płatności, a błąd w indeksie tablicy kompilator przepuści.
+ * Przepisanie od nowa zgubiłoby reguły, których nikt nie spisał (np. zwrot pomniejszony o 3.00,
+ * punkty odbierane przy anulowaniu).
+ *
+ * Gdzie patrzeć: zanim cokolwiek ruszysz, narysuj mapę - metody, pola LegacyDb, które czytają
+ * i zmieniają, oraz efekty (mail, SMS, bramka). S13GoldenMasterTest pilnuje pełnego wektora
+ * zachowania, łącznie z błędami starego kodu (np. kwoty na double).
  */
 public class CinemaManager {
     // format: 1 = 2D, 2 = 3D, 3 = IMAX

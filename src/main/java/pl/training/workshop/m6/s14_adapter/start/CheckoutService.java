@@ -9,7 +9,17 @@ import pl.training.workshop.shared.Money;
 
 /**
  * Start: serwis kasy mówi dwoma językami - składa XML w groszach dla starej bramki i woła
- * API REST w złotych dla nowej. Szczegóły obu integracji wymieszane z logiką kasy.
+ * API REST w złotych dla nowej. Szczegóły obu integracji są wymieszane z logiką kasy.
+ *
+ * <p>Fowler nazywa ten objaw "Alternative Classes with Different Interfaces": dwie klasy
+ * robią to samo (obciążają kartę), ale każda ma inny interfejs. Co boli w utrzymaniu:
+ * <ul>
+ *   <li>serwis zna jednostki, format i sposób zgłaszania odmowy obu dostawców: grosze kontra
+ *       złote, XML kontra obiekt żądania, atrybut {@code status} kontra wyjątek;</li>
+ *   <li>trzeci dostawca to kolejna gałąź {@code else if} w tej samej metodzie;</li>
+ *   <li>logiki kasy nie da się sprawdzić bez prawdziwych klas bramek, bo serwis tworzy
+ *       żądania do nich sam.</li>
+ * </ul>
  */
 public final class CheckoutService {
     private final XmlPayGateway xml;
@@ -22,6 +32,7 @@ public final class CheckoutService {
 
     public PaymentResult pay(String provider, String reservationId, Money amount) {
         if (provider.equals("XML")) {
+            // Język starej bramki: złote na grosze, XML jako tekst, odmowa w atrybucie odpowiedzi.
             long grosze = amount.amount().movePointRight(2).longValueExact();
             String request = "<charge ref='" + reservationId + "' amount='" + grosze + "'/>";
             String response = xml.submit(request);
@@ -30,6 +41,7 @@ public final class CheckoutService {
             }
             return PaymentResult.declined(attribute(response, "code"));
         } else if (provider.equals("REST")) {
+            // Język nowej bramki: złote, obiekt żądania, odmowa jako wyjątek.
             try {
                 return PaymentResult.accepted(
                         rest.charge(new ChargeRequest(amount.amount(), "PLN", reservationId))

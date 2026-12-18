@@ -4,7 +4,12 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** "Baza danych" starego systemu - globalne, mutowalne mapy. Krok 3: rezerwacje jako typ Booking. */
+/**
+ * "Baza danych" starego systemu - globalne, mutowalne mapy.
+ *
+ * Od kroku 3 rezerwacje są typem Booking zamiast Object[] (seanse nadal są tablicami).
+ * Magazyn pozostaje globalny: zmiana współdzielenia i czasu życia stanu to osobna decyzja.
+ */
 public final class LegacyDb {
     public static final Map<String, Object[]> SCREENINGS = new LinkedHashMap<>();
     public static final Map<String, Booking> BOOKINGS = new LinkedHashMap<>();

@@ -30,4 +30,16 @@ public sealed class S05DependencyTest
         Assert.Equal(["Loyalty -> Sales", "Notifications -> Sales", "Sales -> Events"], map.Dependencies());
         Assert.Empty(map.Cycles());
     }
+
+    [Fact]
+    public void OutboxKeepsSalesIndependentOfItsReceivers()
+    {
+        // sprzedaż nie używa już nic z innych modułów: skrzynka jest jej tabelą, a dostarczaniem zajmuje się Events
+        Assert.Equal(["Events -> Sales", "Loyalty -> Sales", "Notifications -> Sales"],
+            new ModuleMap(Scene("Step2")).Dependencies());
+        var step3 = new ModuleMap(Scene("Step3"));
+        Assert.Equal(["Events -> Sales", "Loyalty -> Events", "Loyalty -> Sales",
+            "Notifications -> Events", "Notifications -> Sales"], step3.Dependencies());
+        Assert.Empty(step3.Cycles());
+    }
 }

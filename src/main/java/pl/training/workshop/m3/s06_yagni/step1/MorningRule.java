@@ -4,7 +4,9 @@ import java.math.BigDecimal;
 import java.time.LocalTime;
 import java.util.Map;
 
-/** Seans poranny -5.00. */
+/**
+ * Seans poranny -5.00. W kroku 1 bez priorytetu, wciąż z rzutowaniem z mapy kontekstu.
+ */
 public final class MorningRule implements PricingRule {
     @Override
     public boolean appliesTo(Map<String, Object> context) {

@@ -9,10 +9,15 @@ import java.util.TreeMap;
 import pl.training.workshop.m3.s07_srp.Sale;
 
 /**
- * Start: raport dzienny obsługuje dwóch aktorów - księgowość (VAT, przychód brutto)
- * i marketing (hit dnia, liczba biletów). Obie części korzystają ze wspólnego helpera
- * {@code revenue}. Gdy marketing poprosi "hit dnia licz bez baru", poprawka helpera
- * po cichu zmieni też sumę dla księgowości.
+ * Start: raport dzienny dla dwóch aktorów naraz. Księgowość potrzebuje przychodu brutto i netto
+ * według stawek VAT (8% bilety, 23% bar). Marketing potrzebuje hitu dnia i liczby sprzedanych
+ * biletów. Obie części siedzą w jednej metodzie {@link #render} i korzystają ze wspólnego helpera
+ * {@code revenue}.
+ * <p>Dlaczego to boli: marketing poprosi "hit dnia licz bez baru". Programista poprawi
+ * {@code revenue}, testy rankingu przejdą, a "Razem brutto" w części księgowej po cichu zmieni się
+ * bez wiedzy księgowości. Do tego zgłoszenia obu działów zmieniają ten sam plik.
+ * <p>Gdzie patrzeć: komentarze w {@code render} już nazywają aktorów. Sprawdź, kto korzysta z
+ * {@code revenue} i dla kogo.
  */
 public final class DailyReport {
     public String render(List<Sale> sales) {
@@ -54,6 +59,7 @@ public final class DailyReport {
         return out.toString();
     }
 
+    // wspólny helper dwóch aktorów: zmiana "dla marketingu" zmienia też kwoty księgowości
     private BigDecimal revenue(Sale sale) {
         return sale.ticketRevenue().add(sale.barRevenue());
     }

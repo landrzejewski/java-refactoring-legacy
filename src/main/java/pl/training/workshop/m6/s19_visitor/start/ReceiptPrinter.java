@@ -7,8 +7,18 @@ import java.util.List;
 import pl.training.workshop.shared.Money;
 
 /**
- * Start: trzy operacje (linia paragonu, kwota, VAT), każda z łańcuchem instanceof zakończonym
- * wyjątkiem w runtime. Nowy rodzaj pozycji kompiluje się bez błędu - i wybucha na kasie.
+ * Start: drukarka paragonu - linie pozycji, suma do zapłaty i VAT zawarty w cenach.
+ *
+ * <p>Zapach: trzy operacje ({@code line}, {@code amount}, {@code vat}) i w każdej ten sam łańcuch
+ * {@code instanceof} po rodzajach pozycji, zakończony {@code throw} w czasie działania.
+ *
+ * <p>Dlaczego to boli: nowy rodzaj pozycji (np. karta podarunkowa) kompiluje się bez błędu, a
+ * wybucha dopiero na kasie, w pierwszej operacji, o której ktoś zapomniał. Kod jednej operacji
+ * jest w jednym miejscu, ale nic nie pilnuje, że obsługuje wszystkie rodzaje.
+ *
+ * <p>Kontrakt do zachowania: tekst linii, suma (nie mniej niż 0.00, gdy voucher przewyższa
+ * zakupy) i VAT liczony od ceny brutto każdej pozycji osobno, zaokrąglany do grosza przed
+ * sumowaniem. Voucher działa jak forma płatności: zmniejsza kwotę do zapłaty, ale nie VAT.
  */
 public final class ReceiptPrinter {
     public String print(List<OrderItem> items) {
@@ -20,6 +30,7 @@ public final class ReceiptPrinter {
             total = total.plus(amount(item));
             vat = vat.plus(vat(item));
         }
+        // suma nie spada poniżej zera, gdy voucher jest większy niż zakupy
         return text.append("Razem: ").append(total.max(Money.ZERO)).append('\n')
                 .append("VAT: ").append(vat).append('\n').toString();
     }
@@ -32,6 +43,7 @@ public final class ReceiptPrinter {
         } else if (item instanceof VoucherItem voucher) {
             return "Voucher " + voucher.code() + " -" + voucher.value();
         }
+        // nowy rodzaj pozycji przechodzi kompilację i trafia tutaj dopiero na kasie
         throw new IllegalArgumentException("unknown item: " + item);
     }
 

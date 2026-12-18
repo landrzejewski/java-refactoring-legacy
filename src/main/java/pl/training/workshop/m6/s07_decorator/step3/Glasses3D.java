@@ -2,7 +2,12 @@ package pl.training.workshop.m6.s07_decorator.step3;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: okulary 3D jako dekorator; decyzja "czy potrzebne" została w fabryce. */
+/**
+ * Krok 3: okulary 3D jako Dekorator (+3.00, " +okulary 3D").
+ *
+ * <p>Dekorator nie sprawdza formatu ani tego, czy klient ma własne okulary. Ta decyzja
+ * zostaje w {@link TicketAssembler}: dekorator dokłada dodatek, a nie decyduje, czy się należy.
+ */
 public record Glasses3D(PricedTicket inner) implements PricedTicket {
     @Override
     public Money price() {

@@ -4,16 +4,19 @@ import pl.training.workshop.m8.s01_branchbyabstraction.BookingRequest;
 import pl.training.workshop.m8.s01_branchbyabstraction.Screening;
 
 /**
- * Krok 1: Extract Method + Move - stary cennik bez zmian w osobnej klasie.
- * Kod jest brzydki, ale ma już jedno wejście i jedno wyjście. Nic w nim nie poprawiamy.
+ * Krok 1: Extract Method + Move Method - stary cennik bez zmian w osobnej klasie.
+ * <p>
+ * Kod jest brzydki, ale ma już jedno wejście (żądanie) i jedno wyjście (kwota). Nic w nim nie
+ * poprawiamy, bo każda "poprawka" przy przenoszeniu to zmiana zachowania ukryta w refaktoryzacji.
+ * Izolujemy stary kod po to, żeby za chwilę dało się go zastąpić, a nie po to, żeby go ulepszyć.
  */
 public final class LegacyTicketPricing {
     public double total(BookingRequest request) {
         Screening s = request.screening();
-        double sum = 0;
+        double sum = 0; // kwoty w double - zaokrąglenie dopiero na samym końcu
         for (int i = 0; i < request.seats().size(); i++) {
             double p = 0;
-            int f = s.format();
+            int f = s.format(); // 1 = 2D, 2 = 3D, 3 = IMAX; nieznany kod daje cenę 0
             if (f == 1) {
                 p = 25.00;
             } else if (f == 2) {
@@ -43,7 +46,7 @@ public final class LegacyTicketPricing {
         if (request.seats().size() >= 10) {
             sum = sum - sum * 0.10;
         }
-        sum = Math.round(sum * 100) / 100.0;
+        sum = Math.round(sum * 100) / 100.0; // jedno zaokrąglenie dla całej sumy
         double total = sum;
         if (request.web()) {
             total = total + 2.00 * request.seats().size();

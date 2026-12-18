@@ -1,9 +1,16 @@
 package pl.training.workshop.m7.s08_designbycontract.step2;
 
 /**
- * Krok 2 (rozwiązanie): warunki końcowe (ensure) i niezmiennik 0 <= remaining <= capacity.
- * Niezmiennik sprawdzamy dla nowej wartości PRZED przypisaniem - naruszenie nie zmienia obiektu.
- * Dla poprawnych wejść zachowanie identyczne jak w kroku 1; kontrole chronią przyszłe zmiany.
+ * Krok 2 (rozwiązanie): warunki końcowe (ensure) i niezmiennik {@code 0 <= remaining <= capacity}.
+ *
+ * Co się zmieniło: każda mutacja liczy nową wartość w zmiennej, sprawdza niezmiennik
+ * dla tej wartości i dopiero wtedy przypisuje pole. Po przypisaniu ensure sprawdza,
+ * że pole zmieniło się dokładnie o liczbę miejsc.
+ *
+ * Bez zmian: dla poprawnych wejść zachowanie identyczne jak w kroku 1. Dziś te kontrole
+ * nigdy nie zawiodą, bo warunki wstępne już wykluczają złe dane. Ich wartość jest
+ * w przyszłości: jeśli ktoś zmieni arytmetykę w reserve() albo release(), błąd
+ * wyjdzie od razu, w miejscu powstania, a nie w raporcie po tygodniu.
  */
 public final class SeatPool {
     private final int capacity;
@@ -23,7 +30,7 @@ public final class SeatPool {
         }
         int previous = remaining;
         int next = previous - seats;
-        checkInvariant(next);
+        checkInvariant(next); // PRZED przypisaniem: naruszenie nie zostawia zepsutego obiektu
         remaining = next;
         Contracts.ensure(remaining == previous - seats, "reserve must reduce remaining by seats");
         return true;

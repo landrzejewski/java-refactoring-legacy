@@ -2,7 +2,11 @@ package pl.training.workshop.m5.s07_collapsehierarchy.start;
 
 import java.util.List;
 
-/** Start: katalog sal kina - jedyny klient ImaxHall. */
+/**
+ * Stan wyjściowy sceny s07: katalog sal kina, jedyny klient {@link ImaxHall}.
+ *
+ * Trzyma sale jako {@code List<Hall>}, więc z podtypu korzysta tylko przy tworzeniu.
+ */
 public final class HallCatalog {
     private final List<Hall> halls = List.of(
             new Hall("Sala 1", 12, 15, 10),

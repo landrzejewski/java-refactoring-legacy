@@ -5,8 +5,17 @@ import pl.training.workshop.m8.s01_branchbyabstraction.Screening;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 3: nowa implementacja obok starej - Money, nazwane reguły, jawne kody.
- * Powstaje i jest testowana za tą samą abstrakcją, zanim ktokolwiek jej użyje.
+ * Krok 3: nowa implementacja obok starej - Money, nazwane stałe, kody tłumaczone instrukcją switch.
+ * <p>
+ * Powstaje w głównej gałęzi i jest testowana za tą samą abstrakcją ({@code S01SolutionTest}
+ * porównuje obie implementacje na tych samych żądaniach), zanim jakikolwiek klient jej użyje.
+ * <p>
+ * Dwie świadome różnice względem legacy, które trzeba uzgodnić przed przełączeniem:
+ * <ul>
+ *   <li>każdy procent jest zaokrąglany osobno (Money, HALF_UP), a legacy zaokrągla dopiero sumę -
+ *       przy kwotach z połową grosza wyniki mogą się różnić o 0.01;</li>
+ *   <li>nieznany kod formatu kończy się wyjątkiem, a legacy przyjmuje wtedy cenę bazową 0.</li>
+ * </ul>
  */
 public final class ModernTicketPricing implements TicketPricing {
     private static final Money MORNING_DISCOUNT = Money.of("5.00");
@@ -23,7 +32,7 @@ public final class ModernTicketPricing implements TicketPricing {
         }
         int count = request.seats().size();
         if (count >= GROUP_SIZE) {
-            tickets = tickets.minus(tickets.percent(10));
+            tickets = tickets.minus(tickets.percent(10)); // procent zaokrąglony od razu, legacy dopiero sumę
         }
         Money fees = request.web() ? ONLINE_FEE.times(count) : Money.ZERO;
         return tickets.plus(fees);
@@ -50,7 +59,7 @@ public final class ModernTicketPricing implements TicketPricing {
             case 1 -> Money.of("25.00");
             case 2 -> Money.of("32.00");
             case 3 -> Money.of("40.00");
-            default -> throw new IllegalArgumentException("Nieznany format: " + format);
+            default -> throw new IllegalArgumentException("Nieznany format: " + format); // legacy: cena 0
         };
     }
 

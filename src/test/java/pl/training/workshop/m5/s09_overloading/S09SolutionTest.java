@@ -32,7 +32,7 @@ final class S09SolutionTest {
     }
 
     @Test
-    void overloadedEqualsIsInvisibleToCollections() {
+    void startOverloadedEqualsIsInvisibleToCollections() {
         List<pl.training.workshop.m5.s09_overloading.start.Ticket> cart = List.of(new pl.training.workshop.m5.s09_overloading.start.Ticket("Diuna", IMAX));
         pl.training.workshop.m5.s09_overloading.start.Ticket same = new pl.training.workshop.m5.s09_overloading.start.Ticket("Diuna", IMAX);
         assertTrue(cart.get(0).equals(same), "wywołanie z typem Ticket wybiera przeciążenie");

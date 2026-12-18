@@ -2,7 +2,10 @@ package pl.training.workshop.m9.s01_packagebymodule.step3.loyalty;
 
 import pl.training.workshop.shared.Money;
 
-/** Publiczne API programu lojalnościowego. Reguła "punkt za każde pełne 10 zł" ma tu jedynego właściciela. */
+/**
+ * Krok 3: jedyna publiczna klasa modułu lojalności. Sama tworzy swoje repozytorium, więc nikt z zewnątrz
+ * nie dostaje do niego referencji.
+ */
 public final class Loyalty {
     private final LoyaltyRepository points = new LoyaltyRepository();
 

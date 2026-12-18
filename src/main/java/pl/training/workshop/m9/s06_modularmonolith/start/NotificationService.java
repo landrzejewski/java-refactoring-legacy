@@ -1,6 +1,9 @@
 package pl.training.workshop.m9.s06_modularmonolith.start;
 
-/** Treść powiadomień i statyczny LegacyMailer. */
+/**
+ * Treść powiadomień i statyczny {@code LegacyMailer}, wydzielone w m7/s13. Fasada woła tu jedną metodę
+ * na każdy fakt biznesowy.
+ */
 final class NotificationService {
     void bookingCreated(String email, String bookingId, String title, String[] seats, double total) {
         LegacyMailer.send(email, "Rezerwacja " + bookingId,

@@ -3,8 +3,11 @@ package pl.training.workshop.m3.s11_dip.step3.infra;
 import pl.training.workshop.m3.s11_dip.step3.app.CustomerNotifier;
 
 /**
- * Krok 3: adapter - implementuje port polityki (import infra -&gt; app) i tłumaczy
- * go na protokół: składa MIME, interpretuje kod SMTP, zamienia go na błąd kontraktu.
+ * Krok 3: adapter. Implementuje port polityki, więc to on importuje {@code app} (zależność
+ * {@code infra -> app}). Tłumaczy potrzebę na protokół: składa MIME, wysyła przez
+ * {@link SmtpMailSender} i zamienia kod SMTP inny niż 250 na błąd kontraktu.
+ * <p>Ciało {@code notifyCustomer} przeniesione bez zmian z prywatnej metody {@code ConfirmReservation}
+ * z kroku 2 (Move Method).
  */
 public final class SmtpCustomerNotifier implements CustomerNotifier {
     private final SmtpMailSender mail;

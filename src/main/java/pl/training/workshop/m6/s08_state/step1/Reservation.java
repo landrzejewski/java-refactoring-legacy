@@ -8,8 +8,22 @@ import pl.training.workshop.m6.s08_state.ReservationActions;
 import pl.training.workshop.m6.s08_state.Status;
 
 /**
- * Krok 1: pole status zastąpione obiektem stanu (na razie zna tylko swój Status).
- * Warunki bez zmian - porównują state.status(). Efekty i zmiana stanu w metodach pomocniczych.
+ * Krok 1: pole {@code Status status} zastąpione obiektem stanu (rola Kontekstu i Stanu
+ * jeszcze bez zachowania).
+ *
+ * <p>Co się zmieniło:
+ * <ul>
+ *   <li>pole {@code state} typu {@code ReservationState}; na razie stan zna tylko swój
+ *       {@link Status}, więc warunki w operacjach porównują {@code state.status()};</li>
+ *   <li>stany to stałe enum: {@code NewState}, {@code PaidState} i jeden {@code ClosedState}
+ *       dla trzech stanów końcowych, bo zachowują się tak samo (każde przejście jest błędem);</li>
+ *   <li>Extract Method: {@code charge()}, {@code moveTo(next)} i {@code record(effect)} -
+ *       to jedyne rzeczy, które stany będą robić z kontekstem.</li>
+ * </ul>
+ *
+ * <p>Co bez zmian: wszystkie warunki, komunikaty, kolejność "bramka - status - efekt".
+ * Ten krok niczego jeszcze nie upraszcza; przygotowuje miejsce, do którego krok 2 i 3
+ * przeniosą gałęzie warunków.
  */
 public final class Reservation implements ReservationActions {
     private final String id;
@@ -86,6 +100,7 @@ public final class Reservation implements ReservationActions {
         effects.add(effect);
     }
 
+    /** Stan - na razie tylko etykieta; operacje dostanie w krokach 2 i 3. */
     private sealed interface ReservationState permits NewState, PaidState, ClosedState {
         Status status();
     }

@@ -6,9 +6,16 @@ import pl.training.workshop.m7.s15_behaviourvector.Booking;
 import pl.training.workshop.m7.s15_behaviourvector.BookingStatus;
 
 /**
- * Krok 3 (rozwiązanie): drugi seam - PaymentGateway. Test zapisuje maile i obciążenia
- * do JEDNEGO dziennika, więc widzi też ich kolejność. Razem ze stanem rezerwacji
- * i wyjątkami to pełny wektor obserwowalnego zachowania tej metody.
+ * Krok 3 (rozwiązanie): drugi seam - PaymentGateway - i pełny wektor zachowania.
+ *
+ * Co się zmieniło: obciążenie karty idzie przez PaymentGateway z konstruktora. Test zapisuje
+ * maile i obciążenia do JEDNEGO dziennika, więc widzi też ich kolejność. Domyślny konstruktor
+ * składa CinemaMailer::send i CardTerminal::charge, czyli to samo co wcześniej.
+ *
+ * Wektor zachowania tej metody to: wynik albo wyjątek (typ i komunikat), efekty uboczne
+ * w kolejności (obciążenie, potem mail), stan rezerwacji po operacji (PAID albo NEW)
+ * oraz brak efektów przy błędzie (rezerwacja już opłacona, brak karty).
+ * Test, który widzi wszystkie te wymiary, nie przepuści regresji z start.
  */
 public final class TicketCheckout {
     private final Mailer mailer;

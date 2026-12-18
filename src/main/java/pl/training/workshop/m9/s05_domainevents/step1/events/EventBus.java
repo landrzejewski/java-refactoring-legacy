@@ -4,7 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Najprostsza szyna zdarzeń: w tym samym procesie i wątku, w kolejności zapisania odbiorców. */
+/**
+ * Najprostsza szyna zdarzeń: w tym samym procesie i wątku, w kolejności zapisania odbiorców. Wyjątek odbiorcy
+ * przerywa publikację i wraca do nadawcy, więc szyna odwraca zależność, ale nie usuwa sprzężenia czasowego.
+ */
 public final class EventBus<E> {
     private final List<Consumer<E>> subscribers = new ArrayList<>();
 

@@ -8,12 +8,18 @@ import java.util.Comparator;
 import pl.training.workshop.m5.s15_compatibility.Column;
 
 /**
- * Start: legacy eksporter szuka kolumn tylko w klasie runtime ({@code getDeclaredMethods()}).
- * Działa wyłącznie dlatego, że każda podklasa sama deklaruje price(). Po Pull Up przestanie.
+ * Stan wyjściowy sceny s15: eksporter wierszy CSV.
+ *
+ * Co jest kruche: kolumny szuka przez {@code getDeclaredMethods()} klasy runtime, czyli tylko wśród metod
+ * zadeklarowanych w samej podklasie. Działa wyłącznie dlatego, że każda podklasa sama deklaruje
+ * {@code price()}. To ukryty kontrakt na typ deklarujący metody, którego kompilator nie pilnuje.
+ *
+ * Gdzie patrzeć: co zwróci {@code getDeclaredMethods()}, jeśli metoda z adnotacją przejdzie do nadklasy?
  */
 public final class TicketExporter {
     public String export(Ticket ticket) {
         StringBuilder row = new StringBuilder(ticket.title());
+        // kruche: tylko metody zadeklarowane w klasie runtime, bez odziedziczonych
         Method[] candidates = ticket.getClass().getDeclaredMethods();
         Arrays.stream(candidates)
                 .filter(method -> method.isAnnotationPresent(Column.class))

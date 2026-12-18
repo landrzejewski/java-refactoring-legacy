@@ -3,7 +3,12 @@ package pl.training.workshop.m6.s06_builder.step3;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 
-/** Krok 3: wcięcia kodu odpowiadają poziomom drzewa dzień - sala - seans. */
+/**
+ * Krok 3: wcięcia kodu odpowiadają poziomom drzewa dzień - sala - seans.
+ *
+ * <p>Każda sala ma własny blok, a warunki weekendowe są wewnątrz bloku sali, której dotyczą.
+ * Planer nie zna już klas {@code Hall} ani {@code Screening} - opisuje tylko kształt repertuaru.
+ */
 public final class WeekendPlanner {
     public DaySchedule plan(LocalDate date) {
         DayOfWeek dayOfWeek = date.getDayOfWeek();

@@ -2,7 +2,13 @@ package pl.training.workshop.m9.s01_packagebymodule.step2.loyalty;
 
 import pl.training.workshop.shared.Money;
 
-/** Publiczne API programu lojalnościowego. Reguła "punkt za każde pełne 10 zł" ma tu jedynego właściciela. */
+/**
+ * Krok 2: publiczne API programu lojalnościowego (dawny {@code LoyaltyService}). Reguła „punkt za każde pełne
+ * 10 zł” przeszła tu ze sprzedaży (Move Method) i ma jedynego właściciela.
+ *
+ * <p>Metoda {@code award} mówi, co ma się stać, a nie jak to zapisać: sprzedaż podaje kwotę, a moduł sam decyduje
+ * o liczbie punktów i sam je zapisuje.
+ */
 public final class Loyalty {
     private final LoyaltyRepository points;
 

@@ -5,8 +5,8 @@ import pl.training.workshop.m9.s05_domainevents.step3.sales.Outbox;
 import pl.training.workshop.m9.s05_domainevents.step3.sales.TicketsPaid;
 
 /**
- * Osobny proces, który przenosi zdarzenia ze skrzynki do odbiorców. Najpierw dostarcza, potem zapisuje,
- * że dostarczył, więc po awarii wyśle zdarzenie ponownie (dostarczenie co najmniej raz).
+ * Proces dostarczający bez zmian względem kroku 2: co najmniej raz, w kolejności, pierwszy błąd zatrzymuje
+ * pracę do następnego uruchomienia. Krok 3 nie zmienia nadawcy, tylko odbiorców.
  */
 public final class OutboxRelay {
     private final Outbox outbox;

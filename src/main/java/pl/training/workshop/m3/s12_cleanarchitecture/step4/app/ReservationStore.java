@@ -1,8 +1,10 @@
 package pl.training.workshop.m3.s12_cleanarchitecture.step4.app;
 
 /**
- * Krok 2: port wyjściowy zdefiniowany przez potrzebę przypadku użycia.
- * Zwraca identyfikator; gdy nie da się zapisać - {@link IllegalStateException}.
+ * Port wyjściowy zdefiniowany przez potrzebę przypadku użycia: "zapisz rezerwację". Zwraca
+ * identyfikator. Gdy nie da się zapisać, rzuca {@link IllegalStateException}, bez szczegółów bazy w
+ * kontrakcie.
+ * <p>Powstał w kroku 2. Do końca sceny zmienia się tylko jego pakiet.
  */
 public interface ReservationStore {
     String save(NewReservation reservation);

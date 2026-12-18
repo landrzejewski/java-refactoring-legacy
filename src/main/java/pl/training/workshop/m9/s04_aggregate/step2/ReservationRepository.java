@@ -3,6 +3,10 @@ package pl.training.workshop.m9.s04_aggregate.step2;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Krok 2: repozytorium rezerwacji. Rezerwacja nie ma reguł obejmujących inne rezerwacje, więc wystarczy zwykły
+ * zapis.
+ */
 public final class ReservationRepository {
     private final Map<String, Reservation> rows = new HashMap<>();
 

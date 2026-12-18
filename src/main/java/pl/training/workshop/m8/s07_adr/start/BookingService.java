@@ -6,7 +6,10 @@ import java.util.Locale;
 import pl.training.workshop.m8.s07_adr.start.notification.GroupMailer;
 import pl.training.workshop.m8.s07_adr.start.pricing.TicketPricing;
 
-/** Start: warstwa aplikacji - składa cennik z powiadomieniami i formatuje odpowiedź. */
+/**
+ * Start: warstwa aplikacji - tworzy cennik, podaje mu mailer i formatuje odpowiedź.
+ * Sama nie decyduje o mailu o rabacie grupowym: robi to za nią cennik, ukryty w środku obliczenia.
+ */
 public final class BookingService {
     private final GroupMailer mailer = new GroupMailer();
     private final TicketPricing pricing = new TicketPricing(mailer);

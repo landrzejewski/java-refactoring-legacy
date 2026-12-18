@@ -70,6 +70,12 @@ describe('S08ContractTest', () => {
       .toBe('reserve 10 -> true, zostalo 90; release 15 -> zostalo 105');
   });
 
+  it('constructorPreconditionRejectsEmptyHall', () => {
+    expect(new start.SeatPool(0).remaining()).toBe(0);
+    expect(() => new step1.SeatPool(0)).toThrow(new IllegalArgumentError('capacity must be positive'));
+    expect(() => new step2.SeatPool(-5)).toThrow(new IllegalArgumentError('capacity must be positive'));
+  });
+
   it('preconditionsRejectInvalidInputAndLeaveStateUntouched', () => {
     const negative = 'reserve -2 -> IllegalArgumentError: seats must be positive, zostalo 100';
     expect(runStep1(['reserve -2'])).toBe(negative);

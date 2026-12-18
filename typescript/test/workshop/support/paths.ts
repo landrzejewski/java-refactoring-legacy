@@ -8,7 +8,7 @@ export function workshopDir(...parts: string[]): string {
   return fileURLToPath(new URL(['../../../src/workshop', ...parts].join('/'), import.meta.url));
 }
 
-// Katalog typescript/test/workshop, np. testDir('m8', 's10_qualitygate').
+// Katalog typescript/test/workshop, np. testDir('m8', 's08_qualitygate').
 export function testDir(...parts: string[]): string {
   return fileURLToPath(new URL(['..', ...parts].join('/'), import.meta.url));
 }

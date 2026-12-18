@@ -4,7 +4,13 @@ import java.math.BigDecimal;
 
 import pl.training.workshop.shared.Money;
 
-/** Start: konto lojalnościowe klienta - 1 pkt za pełne 10.00, 100 pkt = darmowy bilet 2D. */
+/**
+ * Stan wyjściowy sceny s14: konto lojalnościowe klienta kina.
+ *
+ * Reguły: 1 punkt za każde pełne 10.00 zapłacone za bilety, 100 punktów to darmowy bilet 2D.
+ * Klasa łączy dwie rzeczy: arytmetykę punktów (naliczanie, wydawanie) i kontrakt konta klienta
+ * (wymiana punktów na bilet). Ma podklasę {@link CorporateAccount}, która chce tylko pierwszej z nich.
+ */
 public class LoyaltyAccount {
     private final String owner;
     private int points;

@@ -7,8 +7,13 @@ import java.util.List;
 import pl.training.workshop.m3.s06_yagni.TicketQuote;
 
 /**
- * Krok 2: Change Signature - reguły dostają {@link TicketQuote} zamiast generycznej
- * mapy "kontekstu". Znika budowanie mapy i rzutowania; kompilator pilnuje nazw pól.
+ * Krok 2: Change Signature. Reguły dostają {@link TicketQuote} zamiast generycznej mapy
+ * "kontekstu", a {@code apply} nie przyjmuje już kontekstu wcale. Zniknęło budowanie mapy w
+ * {@link #price} i wszystkie rzutowania.
+ * <p>Po co: generyczny kontekst to typowa spekulacja "reguła może potrzebować czegokolwiek". Teraz
+ * kompilator pilnuje nazw i typów pól. Zachowanie bez zmian.
+ * <p>Co zostaje: interfejs z dwiema implementacjami i pętla. Krok 3 sprawdzi, czy są jeszcze
+ * potrzebne.
  */
 public final class TicketPricer {
     private final List<PricingRule> rules = List.of(new MorningRule(), new VipRule());

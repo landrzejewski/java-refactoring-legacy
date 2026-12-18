@@ -1,8 +1,13 @@
 package pl.training.workshop.m5.s05_extractsubclass.step3;
 
 /**
- * Krok 3: Push Down - najpierw zachowanie (override describe()), potem stan (pole guest).
- * Gość jest wymagany w każdej premierze - null nie ma już gdzie się schować.
+ * Krok 3 sceny s05: najpierw zachowanie, potem stan (ta sama kolejność co w Push Down ze sceny s03).
+ *
+ * Co się zmieniło: override {@code describe()} dokleja do opisu bazy informację o premierze i gościu,
+ * a pole {@code guest} przyszło tu z bazy. Opis jest identyczny jak wcześniej.
+ *
+ * Uwaga: fabryka nie sprawdza, czy gość nie jest {@code null}. Klient {@code Programme} i tak wybiera
+ * premierę tylko wtedy, gdy gość jest podany.
  */
 public final class PremiereScreening extends Screening {
     private final String guest;
@@ -14,6 +19,7 @@ public final class PremiereScreening extends Screening {
 
     @Override
     public String describe() {
+        // przeniesione w kroku 3 z gałęzi if (premiere) w Screening.describe()
         return super.describe() + " - premiera, gość: " + guest;
     }
 }

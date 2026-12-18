@@ -7,8 +7,8 @@ import pl.training.workshop.m8.s03_parallelrun.TicketQuery;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 3 (bez zmian): raport rozbieżności - zgodność, rozbieżność albo awaria kandydata.
- * Każde porównanie to typowane zdarzenie, a nie wpis w logu do parsowania.
+ * Krok 3 (bez zmian od kroku 2): raport rozbieżności - zgodność, rozbieżność albo awaria
+ * kandydata. Każde porównanie to typowane zdarzenie, a nie wpis w logu do parsowania.
  */
 public final class VerificationReport {
     public sealed interface Verification {

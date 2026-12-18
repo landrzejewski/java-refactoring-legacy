@@ -6,15 +6,21 @@ import java.time.LocalTime;
 import pl.training.workshop.m4.s06_inlinemethod.Ticket;
 
 /**
- * Krok 2 (rozwiązanie): Inline Method {@code addFee}. Wklejamy WYWOŁANIE {@code bookingFee()},
- * więc dynamiczna dyspozycja zostaje i OnlineTicketPricing nadal dolicza 2.00.
- * {@code bookingFee} NIE inline'ujemy: wklejenie jego ciała z klasy bazowej zabiłoby nadpisanie.
+ * Krok 2 (rozwiązanie): Inline Method dla addFee. Wklejamy jego treść, czyli WYWOŁANIE bookingFee(),
+ * a nie treść samego bookingFee.
+ *
+ * <p>Dlaczego tak: bookingFee jest chroniony i nadpisany w OnlineTicketPricing. Wywołanie jest
+ * polimorficzne, więc internet nadal dolicza 2.00. Wklejenie treści bookingFee z klasy bazowej
+ * (new BigDecimal("0.00")) skompilowałoby się, podklasa z poprawnym @Override też, ale nikt
+ * by już jej metody nie wołał i internet sprzedawałby bez opłaty.
+ *
+ * <p>Bez zmian: kwoty w kasie i w internecie. Zostaje: bookingFee jako hak dla podklas.
  */
 public class TicketPricing {
     private static final BigDecimal MORNING_REDUCTION = new BigDecimal("5.00");
 
     public BigDecimal total(Ticket ticket) {
-        return price(ticket).add(bookingFee());
+        return price(ticket).add(bookingFee()); // wywołanie haka, nie jego treść
     }
 
     public BigDecimal price(Ticket ticket) {

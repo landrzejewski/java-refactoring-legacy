@@ -9,8 +9,17 @@ import pl.training.workshop.m6.s09_observer.Payment;
 import pl.training.workshop.m6.s09_observer.SmsGateway;
 
 /**
- * Krok 2: Replace Hard-coded Notifications with Observer - odbiorcy jako lista PaymentListener.
- * Konstruktor bez zmian, lista w starej kolejności, pętla bez try/catch (fail-fast jak w start).
+ * Krok 2: Replace Hard-coded Notifications with Observer - odbiorcy jako lista {@link PaymentListener}.
+ *
+ * <p>Co się zmieniło: pola {@code mailer}, {@code sms}, {@code loyalty} zastąpiła lista
+ * obserwatorów, a {@link #notifyPaid} jest pętlą po niej. Każde dawne wywołanie przeszło do
+ * osobnego obserwatora konkretnego.
+ *
+ * <p>Co bez zmian: konstruktor (ta sama sygnatura), zestaw i kolejność odbiorców, fail-fast.
+ * Pętla celowo nie ma {@code try/catch} - złapanie wyjątku zmieniłoby politykę błędów.
+ *
+ * <p>Zostaje: serwis nadal sam tworzy obserwatorów i importuje porty. Krok 3 przenosi
+ * wybór odbiorców do korzenia kompozycji.
  */
 public final class PaymentService {
     private final List<PaymentListener> listeners;
@@ -31,7 +40,7 @@ public final class PaymentService {
     }
 
     private void notifyPaid(ReservationPaid event) {
-        for (PaymentListener listener : listeners) {
+        for (PaymentListener listener : listeners) { // bez try/catch: fail-fast jak w start
             listener.onPaid(event);
         }
     }

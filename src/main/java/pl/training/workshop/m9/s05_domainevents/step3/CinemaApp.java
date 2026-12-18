@@ -13,8 +13,9 @@ import pl.training.workshop.m9.s05_domainevents.step3.sales.Sales;
 import pl.training.workshop.m9.s05_domainevents.step3.sales.TicketsPaid;
 
 /**
- * Krok 3 (rozwiązanie): składanie modułów bez zmian. Odbiorcy pamiętają obsłużone zdarzenia,
- * więc ponowne dostarczenie po awarii nie dolicza punktów drugi raz i nie wysyła drugiego maila.
+ * Krok 3 (rozwiązanie): składanie modułów bez zmian. Odbiorcy pamiętają obsłużone zdarzenia, więc ponowne
+ * dostarczenie po awarii nie dolicza punktów drugi raz i nie wysyła drugiego maila. „Dokładnie raz” w praktyce
+ * oznacza „co najmniej raz i idempotentny odbiorca”.
  */
 public final class CinemaApp implements CinemaApi {
     private final Loyalty loyalty;

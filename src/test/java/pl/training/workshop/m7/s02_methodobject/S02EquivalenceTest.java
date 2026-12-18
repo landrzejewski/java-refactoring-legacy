@@ -10,7 +10,12 @@ import org.junit.jupiter.api.TestFactory;
 import pl.training.workshop.shared.Money;
 import pl.training.workshop.support.Scene;
 
-/** Test równoważności: start i każdy krok wyceniają zamówienia identycznie. */
+/**
+ * Test równoważności: start i każdy krok wyceniają zamówienia identycznie.
+ * Przypadek "grupa 10 osob z VIP" pilnuje kolejności kroków w obiekcie metody:
+ * dopłata VIP jest doliczana PRZED rabatem grupowym (260.00 - 26.00 = 234.00).
+ * Zamiana kolejności dałaby 235.00 i ten przypadek zrobiłby się czerwony.
+ */
 final class S02EquivalenceTest {
     private static final LocalTime EVENING = LocalTime.of(20, 0);
     private static final LocalTime MORNING = LocalTime.of(11, 0);
@@ -38,6 +43,10 @@ final class S02EquivalenceTest {
                                 List.of("STUDENT", "STUDENT", "STUDENT", "NORMAL", "NORMAL", "NORMAL", "NORMAL",
                                         "NORMAL", "NORMAL", "NORMAL"), 0, false, false),
                         quote("208.12", "0.00", "208.12", 20))
+                .expect("grupa 10 osob z VIP: rabat 10% liczony takze od doplaty VIP",
+                        new GroupOrder("2D", EVENING, List.of("NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL",
+                                "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL"), 1, false, false),
+                        quote("234.00", "0.00", "234.00", 23))
                 .expect("3D z wlasnymi okularami",
                         new GroupOrder("3D", EVENING, List.of("NORMAL"), 0, true, false),
                         quote("32.00", "0.00", "32.00", 3))

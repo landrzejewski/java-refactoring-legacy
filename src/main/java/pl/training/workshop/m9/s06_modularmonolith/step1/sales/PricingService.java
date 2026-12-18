@@ -2,7 +2,7 @@ package pl.training.workshop.m9.s06_modularmonolith.step1.sales;
 
 import java.time.LocalDateTime;
 
-/** Cennik wydzielony z CinemaManager w kampanii m7/s13. */
+/** Krok 1: cennik w module sprzedaży, kod bez zmian. Widoczny tylko w pakiecie, bo używa go tylko sprzedaż. */
 final class PricingService {
     // format: 1 = 2D, 2 = 3D, 3 = IMAX; typ biletu: N, S, E, C
 

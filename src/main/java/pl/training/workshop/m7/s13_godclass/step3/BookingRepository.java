@@ -3,8 +3,11 @@ package pl.training.workshop.m7.s13_godclass.step3;
 import java.util.Collection;
 
 /**
- * Krok 3: jedyny właściciel dostępu do rezerwacji. Pod spodem nadal globalna mapa LegacyDb
- * (zachowana kolejność wstawiania i współdzielenie) - zmiana magazynu to osobny krok.
+ * Jedyny właściciel dostępu do rezerwacji (krok 3).
+ *
+ * Pod spodem nadal globalna mapa LegacyDb: kolejność wstawiania i współdzielenie stanu
+ * między instancjami CinemaManager zostają takie jak w start. Zmiana magazynu
+ * (np. na bazę albo pamięć instancji) to osobny krok, który dotknie już tylko tej klasy.
  */
 final class BookingRepository {
     String nextId() {

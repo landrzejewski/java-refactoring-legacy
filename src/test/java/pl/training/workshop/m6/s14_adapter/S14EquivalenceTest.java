@@ -10,7 +10,10 @@ import org.junit.jupiter.api.TestFactory;
 import pl.training.workshop.shared.Money;
 import pl.training.workshop.support.Scene;
 
-/** Wejście: [dostawca, rezerwacja, kwota]. Obie bramki, sukces i odmowa, nieznany dostawca. */
+/**
+ * Wejście: [dostawca, rezerwacja, kwota]. Obie bramki: sukces, odmowa, granica 500.00 włącznie,
+ * błędny dokument XML (status ERROR też jest odmową) i nieznany dostawca.
+ */
 final class S14EquivalenceTest {
     @TestFactory
     Stream<DynamicTest> everyStepPaysTheSameWay() {
@@ -26,7 +29,9 @@ final class S14EquivalenceTest {
                 .expect("XML odmowa", List.of("XML", "R3", "600.00"), "DECLINED 51")
                 .expect("REST sukces", List.of("REST", "R4", "40.00"), "OK T-R4")
                 .expect("REST odmowa jako wyjątek biblioteki", List.of("REST", "R5", "600.00"), "DECLINED LIMIT")
-                .expect("granica 500.00 włącznie", List.of("REST", "R6", "500.00"), "OK T-R6")
+                .expect("REST granica 500.00 włącznie", List.of("REST", "R6", "500.00"), "OK T-R6")
+                .expect("XML granica 500.00 włącznie", List.of("XML", "R8", "500.00"), "OK X-R8")
+                .expect("XML błędny dokument - odmowa z kodem XML", List.of("XML", "R'9", "40.00"), "DECLINED XML")
                 .expect("nieznany dostawca", List.of("SWIFT", "R7", "40.00"), "ERROR unknown provider: SWIFT")
                 .tests();
     }

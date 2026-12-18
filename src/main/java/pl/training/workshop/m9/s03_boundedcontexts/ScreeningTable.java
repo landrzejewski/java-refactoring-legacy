@@ -2,7 +2,10 @@ package pl.training.workshop.m9.s03_boundedcontexts;
 
 import java.util.Map;
 
-/** Wspólna baza sceny (stabilna). */
+/**
+ * Wspólna tabela seansów, wspólna dla wszystkich wariantów. Kto woła {@code ScreeningTable.find}, ten zna
+ * kształt tabeli. S03ContextMapTest liczy takie pliki: w kroku 2 są trzy, w kroku 3 został jeden.
+ */
 public final class ScreeningTable {
     private static final Map<String, ScreeningRow> ROWS = Map.of(
             "S1", new ScreeningRow("S1", "Diuna", "Dune", "Sala 1", "IMAX", 10, "Warner", 1, false),

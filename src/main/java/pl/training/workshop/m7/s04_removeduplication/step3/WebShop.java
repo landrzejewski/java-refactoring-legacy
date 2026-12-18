@@ -5,8 +5,11 @@ import java.math.RoundingMode;
 import java.util.List;
 
 /**
- * Krok 3 (rozwiązanie): sklep korzysta ze wspólnej reguły GroupDiscount; różnica
- * względem kasy (opłata 2.00 za bilet) zostaje jawna, w tej klasie.
+ * Krok 3 (rozwiązanie): sklep korzysta ze wspólnej reguły GroupDiscount.
+ *
+ * Celowa różnica kanału, opłata 2.00 za bilet, zostaje jawnie tutaj, poza wspólną regułą.
+ * Nie dodajemy do GroupDiscount parametru "tryb zaokrąglenia dla sklepu": taki parametr
+ * utrwaliłby przypadkową różnicę jako regułę.
  */
 public final class WebShop {
     private static final BigDecimal FEE = new BigDecimal("2.00");

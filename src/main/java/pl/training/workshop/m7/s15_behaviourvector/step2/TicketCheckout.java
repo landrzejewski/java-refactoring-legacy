@@ -6,8 +6,15 @@ import pl.training.workshop.m7.s15_behaviourvector.Booking;
 import pl.training.workshop.m7.s15_behaviourvector.BookingStatus;
 
 /**
- * Krok 2: naprawa regresji pod ochroną testu z kroku 1 - mail potwierdzający wraca
- * do gałęzi sukcesu. Wynik metody się nie zmienia, zmienia się efekt uboczny.
+ * Krok 2: naprawa regresji pod ochroną testu z kroku 1.
+ *
+ * Co się zmieniło: potwierdzenie "Bilety oplacone" wróciło do gałęzi sukcesu, a gałąź odmowy
+ * wysyła tylko "Platnosc odrzucona". To zmiana zachowania (naprawa błędu), nie refaktoryzacja,
+ * więc osobny commit.
+ *
+ * Bez zmian: wynik metody w każdym przypadku (S15ResultOnlyTest nadal zielony) i kolejność:
+ * najpierw obciążenie, potem zmiana statusu, potem mail. Na następny krok zostaje obciążenie
+ * karty, którego test wciąż nie widzi.
  */
 public final class TicketCheckout {
     private final Mailer mailer;

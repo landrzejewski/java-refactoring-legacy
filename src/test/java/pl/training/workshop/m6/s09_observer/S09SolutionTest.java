@@ -27,17 +27,23 @@ final class S09SolutionTest {
         assertEquals(List.of("R7", "R7"), log);
     }
 
+    /**
+     * Ten sam odbiorca A jest zapisany przed i po B. Zamykamy drugą rejestrację A (dwa razy).
+     * Usuwanie "po równości" zdjęłoby pierwszą pasującą rejestrację i dało kolejność B, A.
+     */
     @Test
     void closingSubscriptionIsIdempotentAndRemovesOnlyItsOwnRegistration() {
         List<String> log = new ArrayList<>();
-        PaymentListener listener = event -> log.add(event.reservationId());
+        PaymentListener a = event -> log.add("A");
+        PaymentListener b = event -> log.add("B");
         PaymentService service = new PaymentService();
-        Subscription first = service.subscribe(listener);
-        service.subscribe(listener);
-        first.close();
-        first.close();
+        service.subscribe(a);
+        service.subscribe(b);
+        Subscription secondA = service.subscribe(a);
+        secondA.close();
+        secondA.close();
         service.confirm(payment);
-        assertEquals(List.of("R7"), log);
+        assertEquals(List.of("A", "B"), log);
     }
 
     @Test

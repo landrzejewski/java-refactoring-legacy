@@ -10,7 +10,8 @@ import pl.training.workshop.m8.s02_stranglerfig.CinemaApi;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1 (bez zmian): stary system. Od kroku 1 klienci widzą go tylko przez CinemaFacade.
+ * Krok 1 (bez zmian): stary system. Od tego kroku klienci widzą go tylko przez {@link CinemaFacade},
+ * która przekazuje mu każde wywołanie 1:1.
  */
 public final class LegacyCinema implements CinemaApi {
     private final BookingLedger ledger;
@@ -24,13 +25,14 @@ public final class LegacyCinema implements CinemaApi {
         if (tickets <= 0) {
             return "ERROR: no seats";
         }
-        double p = format == 1 ? 25.00 : format == 2 ? 32.00 : 40.00;
+        double p = format == 1 ? 25.00 : format == 2 ? 32.00 : 40.00; // każdy inny kod to IMAX
         double sum = p * tickets;
         if (tickets >= 10) {
             sum = sum - sum * 0.10;
         }
         double fees = web ? 2.00 * tickets : 0;
         String id = ledger.nextId();
+        // format wiersza w BookingLedger jest wspólnym kontraktem z każdym, kto czyta tę bazę
         ledger.add(new BookingLedger.Booking(id, email, title, tickets,
                 new Money(BigDecimal.valueOf(sum)), new Money(BigDecimal.valueOf(fees))));
         return id;
@@ -38,7 +40,7 @@ public final class LegacyCinema implements CinemaApi {
 
     @Override
     public String report() {
-        Map<String, double[]> byTitle = new TreeMap<>();
+        Map<String, double[]> byTitle = new TreeMap<>(); // [0] = liczba biletów, [1] = wartość
         double fees = 0;
         int count = 0;
         for (BookingLedger.Booking b : ledger.all()) {

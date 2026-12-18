@@ -2,7 +2,9 @@ package pl.training.workshop.m5.s04_extractsuperclass.step3;
 
 import java.time.LocalDateTime;
 
-/** Krok 3: PrivateEvent podaje tylko swoją nazwę do opisu konfliktu. */
+/**
+ * Krok 3 sceny s04: wynajem podaje swoją nazwę do opisu kolizji ("Wynajem: " i nazwa klienta).
+ */
 public final class PrivateEvent extends HallBooking {
     private final String client;
 

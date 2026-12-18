@@ -7,8 +7,14 @@ import pl.training.workshop.m7.s11_middleman.Screening;
 import pl.training.workshop.m7.s11_middleman.ScreeningCatalog;
 
 /**
- * Krok 1: pośrednik jest już czystym forwarderem - tłumaczenie "brak seansu" -> 0
- * przeniesione do jedynego klienta, który na nim polega (SeatBadge).
+ * Pośrednik jako czysty forwarder (krok 1; w kroku 2 bez zmian, zostaje mu jeden klient).
+ *
+ * Krok 1: tłumaczenie "brak seansu -> 0" przenieśliśmy do jedynego klienta, który na nim
+ * polega (SeatBadge). Teraz każda metoda deleguje 1:1, więc pośrednika można usunąć
+ * bez utraty zachowania. Zmiana freeSeats() jest bezpieczna tylko dlatego, że
+ * Find Usages pokazał jednego wywołującego.
+ *
+ * Krok 2: SeatBadge rozmawia już z katalogiem. Pośrednik został tylko dla DailyBoard.
  */
 public final class CinemaFacade {
     private final ScreeningCatalog catalog;

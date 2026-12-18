@@ -6,7 +6,10 @@ import java.util.TreeMap;
 import pl.training.workshop.m8.s02_stranglerfig.BookingLedger;
 import pl.training.workshop.shared.Money;
 
-/** Krok 4 (bez zmian): nowy moduł raportów - ten sam format wyjścia, sumy w Money zamiast double. */
+/**
+ * Krok 4 (bez zmian od kroku 3): moduł raportów - ten sam format wyjścia co dawny raport legacy,
+ * sumy w Money.
+ */
 public final class ReportModule {
     private final BookingLedger ledger;
 
@@ -15,7 +18,7 @@ public final class ReportModule {
     }
 
     public String report() {
-        Map<String, TitleSales> byTitle = new TreeMap<>();
+        Map<String, TitleSales> byTitle = new TreeMap<>(); // TreeMap: tytuły alfabetycznie, jak w legacy
         for (BookingLedger.Booking booking : ledger.all()) {
             byTitle.merge(booking.title(), new TitleSales(booking.tickets(), booking.ticketsValue()),
                     TitleSales::plus);

@@ -22,4 +22,15 @@ describe('S05DependencyTest', () => {
     expect(map.dependencies()).toEqual(['loyalty -> sales', 'notifications -> sales', 'sales -> events']);
     expect(map.cycles()).toEqual([]);
   });
+
+  it('outboxKeepsSalesIndependentOfItsReceivers', () => {
+    // sprzedaż nie importuje już nic: skrzynka jest jej tabelą, a dostarczaniem zajmuje się events
+    expect(new ModuleMap(scene('step2')).dependencies())
+      .toEqual(['events -> sales', 'loyalty -> sales', 'notifications -> sales']);
+    const step3 = new ModuleMap(scene('step3'));
+    expect(step3.dependencies()).toEqual([
+      'events -> sales', 'loyalty -> events', 'loyalty -> sales', 'notifications -> events', 'notifications -> sales',
+    ]);
+    expect(step3.cycles()).toEqual([]);
+  });
 });

@@ -6,7 +6,14 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Seans zamiast Object[]: sam pilnuje, które miejsca istnieją i które są zajęte. */
+/**
+ * Krok 2: seans zamiast {@code Object[]} (Replace Array with Object). Sam pilnuje, które miejsca istnieją
+ * i które są zajęte, więc rzutowania po indeksach znikają.
+ *
+ * <p>Kompromis: klasa i metody {@code take}, {@code release} są publiczne, bo sprzedaż dostaje seans przez
+ * {@code Screenings.find}. Każdy moduł, który ma seans, może więc zmienić miejsca. Krok 4 to zamyka.
+ * Sprawdzenie ({@code refusal}) i zmiana ({@code take}) to dwa wywołania: w jednym wątku to bezpieczne.
+ */
 public final class Screening {
     private final String title;
     private final int format;

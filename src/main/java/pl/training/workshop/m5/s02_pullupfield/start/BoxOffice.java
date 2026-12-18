@@ -1,6 +1,11 @@
 package pl.training.workshop.m5.s02_pullupfield.start;
 
-/** Start: klient tworzy bilet normalny w dwóch krokach (konstruktor + setter). */
+/**
+ * Stan wyjściowy sceny s02: klient tworzy bilety.
+ *
+ * Bilet normalny powstaje w dwóch krokach (konstruktor, potem setter), a pozostałe w jednym.
+ * Klient musi znać tę różnicę w cyklu życia.
+ */
 public final class BoxOffice {
     public String describe(String kind, String seat, String studentId) {
         return switch (kind) {

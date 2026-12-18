@@ -8,8 +8,14 @@ import pl.training.workshop.m6.s05_extractfactory.Reservation;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 3: fabryka bez zmian - teraz składana w korzeniu kompozycji (numeracja,
- * opłata, termin ważności). To zwykła zależność, nie globalny rejestr.
+ * Krok 3: fabryka bez zmian względem kroku 2 - zmienił się tylko sposób, w jaki trafia do serwisu.
+ *
+ * <p>To zwykła zależność przekazywana przez konstruktor, a nie globalny rejestr ani klasa ze statycznym
+ * licznikiem. O tym, czy dwa serwisy dzielą numerację, decyduje kod, który je składa
+ * (test {@code twoServicesSharingOneFactoryShareNumbering}).
+ *
+ * <p>Uwaga: licznik {@code sequence} nie jest bezpieczny dla wątków - tak samo jak w {@code start}.
+ * Kiedy to przesada: fabryka, która woła jeden konstruktor bez żadnej reguły, jest zbędną warstwą.
  */
 public final class ReservationFactory {
     private final Clock clock;

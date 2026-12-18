@@ -2,7 +2,7 @@ package pl.training.workshop.m9.s06_modularmonolith.step4.shared;
 
 import java.util.Locale;
 
-/** Format kwot ("114.00"). Wspólne jądro: mały kod bez reguł biznesowych, którego może używać każdy moduł. */
+/** Wspólne jądro: format kwot bez reguł biznesowych. Bez zmian względem kroku 3. */
 public final class Formats {
     private Formats() {
     }

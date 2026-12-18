@@ -7,8 +7,13 @@ import java.time.LocalTime;
 import pl.training.workshop.m4.s02_extractvariable.TicketRequest;
 
 /**
- * Krok 3 (rozwiązanie): Extract Variable dla kwot dopłat i obniżek.
- * Ostatnia instrukcja czyta się jak paragon: cena po zniżce - poranek + VIP + okulary.
+ * Krok 3 (rozwiązanie): Extract Variable dla kwot: morningReduction, vipSurcharge, glassesFee.
+ *
+ * <p>Co się zmieniło: ostatnia instrukcja czyta się jak paragon: cena po zniżce minus poranek
+ * plus VIP plus okulary, w tej samej kolejności co w start. Bez zmian: wynik i miejsce zaokrąglenia.
+ *
+ * <p>Co zostaje na później: liczby nadal są literałami (scena s03, Replace Magic Literal),
+ * a wybór ceny bazowej i zniżki prosi się o własne metody (scena s04, Extract Method).
  */
 public final class TicketPrice {
     public BigDecimal price(TicketRequest r) {
@@ -20,7 +25,7 @@ public final class TicketPrice {
                 .multiply(BigDecimal.valueOf(100 - discountPercent))
                 .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
         boolean morning = r.start().isBefore(LocalTime.NOON);
-        boolean vipSeat = r.row() != null && r.row() >= 10;
+        boolean vipSeat = r.row() != null && r.row() >= 10; // osłona null razem z porównaniem
         boolean needsGlasses = r.format() == 2 && !r.ownGlasses();
         BigDecimal morningReduction = morning ? new BigDecimal("5.00") : BigDecimal.ZERO;
         BigDecimal vipSurcharge = vipSeat ? new BigDecimal("10.00") : BigDecimal.ZERO;

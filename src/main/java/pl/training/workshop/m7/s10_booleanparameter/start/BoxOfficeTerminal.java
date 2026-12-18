@@ -3,8 +3,10 @@ package pl.training.workshop.m7.s10_booleanparameter.start;
 import java.util.Objects;
 
 /**
- * Klient 2: terminal w kasie. customerHasGlasses to dana z formularza, nie flaga sterująca -
- * nie każdy boolean jest zapachem.
+ * Klient 2: terminal w kasie - zawsze sprzedaje w kasie.
+ *
+ * customerHasGlasses to dana z formularza kasjera, a nie flaga sterująca: opisuje klienta,
+ * a nie wybiera algorytm. Taki boolean może zostać booleanem na granicy systemu.
  */
 public final class BoxOfficeTerminal {
     private final TicketService tickets;

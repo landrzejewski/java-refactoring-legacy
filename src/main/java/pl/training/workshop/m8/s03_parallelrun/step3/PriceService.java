@@ -4,8 +4,8 @@ import pl.training.workshop.m8.s03_parallelrun.TicketQuery;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 3 (bez zmian): tryb shadow z raportem. Po poprawce kandydata raport nie ma rozbieżności,
- * zostaje tylko świadomie zaakceptowana różnica dla nieznanego formatu.
+ * Krok 3 (bez zmian od kroku 2): tryb cienia z raportem. Zmienił się tylko kandydat - po jego
+ * poprawce raport nie ma rozbieżności, zostaje świadomie zaakceptowana różnica dla 4DX.
  */
 public final class PriceService {
     private final LegacyPriceCalculator legacy = new LegacyPriceCalculator();

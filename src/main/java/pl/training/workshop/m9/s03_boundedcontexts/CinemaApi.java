@@ -1,6 +1,10 @@
 package pl.training.workshop.m9.s03_boundedcontexts;
 
-/** Stabilny kontrakt sceny: plakat (repertuar), cena biletu (sprzedaż), rozliczenie z dystrybutorem (rozliczenia). */
+/**
+ * Stabilny kontrakt sceny: plakat (repertuar), cena biletu (sprzedaż) i rozliczenie z dystrybutorem
+ * (rozliczenia). Trzy działy pytają o ten sam seans, każdy o co innego. S03EquivalenceTest sprawdza, że rozdzielenie
+ * modeli nie zmienia żadnej odpowiedzi.
+ */
 public interface CinemaApi {
     String poster(String screeningId);
 

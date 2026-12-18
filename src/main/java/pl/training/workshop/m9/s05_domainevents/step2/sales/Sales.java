@@ -5,7 +5,13 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Sprzedaż kończy swoją pracę sama: obciąża kartę, zmienia status i zapisuje zdarzenie do wysłania. */
+/**
+ * Krok 2: sprzedaż kończy swoją pracę sama: obciąża kartę, zmienia status i zapisuje zdarzenie do wysłania.
+ * Nie zna ani szyny, ani odbiorców.
+ *
+ * <p>Uczciwie: obciążenie karty to wywołanie zewnętrzne i transakcja bazy go nie obejmuje. Skrzynka chroni
+ * przed rozjechaniem się statusu i zdarzenia, a nie przed awarią bramki płatności.
+ */
 public final class Sales {
     private final Map<String, Booking> bookings = new LinkedHashMap<>();
     private final List<String> cardCharges = new ArrayList<>();

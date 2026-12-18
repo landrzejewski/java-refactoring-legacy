@@ -4,7 +4,14 @@ import java.util.List;
 
 import pl.training.workshop.m9.s04_aggregate.CinemaApi;
 
-/** Start: spójności miejsc pilnują trzy klasy (kasa, sklep i anulowanie tutaj), każda po swojemu. */
+/**
+ * Start: spójności miejsc pilnują trzy miejsca naraz: kasa, sklep i anulowanie w tej klasie, każde po swojemu.
+ * {@code Screening} jest workiem na dane, a {@code Reservation} trzyma cały seans, więc wszystko jest jednym
+ * grafem obiektów.
+ *
+ * <p>Gdzie patrzeć: porównaj {@code BoxOffice.reserve} z {@code WebShop.reserve} i zobacz, kto zmienia
+ * {@code getTaken()} i {@code getReservations()}. Nowy kanał sprzedaży musiałby powtórzyć wszystkie reguły.
+ */
 public final class CinemaApp implements CinemaApi {
     private final Screening screening = new Screening();
     private final BoxOffice boxOffice = new BoxOffice(screening);
@@ -25,6 +32,7 @@ public final class CinemaApp implements CinemaApi {
     public String cancel(String reservationId) {
         for (Reservation reservation : screening.getReservations()) {
             if (reservation.id().equals(reservationId)) {
+                // trzecie miejsce, które zmienia kolekcje seansu
                 screening.getTaken().removeAll(reservation.seats());
                 screening.getReservations().remove(reservation);
                 return "CANCELLED " + reservationId;

@@ -5,8 +5,12 @@ import java.util.List;
 import pl.training.workshop.m9.s04_aggregate.CinemaApi;
 
 /**
- * Krok 2: jeden graf obiektów rozpada się na dwa małe agregaty połączone identyfikatorem. Każdy ma własne
- * repozytorium. Repozytorium nie wykrywa jednak, że ktoś zmienił seans między odczytem a zapisem.
+ * Krok 2: jeden graf obiektów rozpada się na dwa małe agregaty połączone identyfikatorem: {@code Screening}
+ * (kto zajmuje które miejsce) i {@code Reservation} (dane rezerwacji). Każdy ma własne repozytorium, które jak
+ * baza danych oddaje kopię i zapisuje całość.
+ *
+ * <p>Co zostaje: repozytorium nie wykrywa, że ktoś zmienił seans między odczytem a zapisem. Wygrywa ostatni zapis,
+ * co pokazuje S04ConcurrencyTest.step2LosesTheFirstReservation. Naprawa w kroku 3.
  */
 public final class CinemaApp implements CinemaApi {
     private static final String SCREENING = "S1";
@@ -52,6 +56,7 @@ public final class CinemaApp implements CinemaApi {
         } catch (ReservationRefused refused) {
             return "ERROR: " + refused.getMessage();
         }
+        // drugi agregat, osobny zapis: gdyby proces padł tutaj, zostałyby zajęte miejsca bez rezerwacji
         reservations.save(new Reservation(id, SCREENING, customer, List.copyOf(seats)));
         return id + " " + String.join(",", seats);
     }

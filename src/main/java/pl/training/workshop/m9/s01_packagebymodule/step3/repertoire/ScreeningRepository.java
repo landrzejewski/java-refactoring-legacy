@@ -6,6 +6,7 @@ import java.util.Map;
 
 import pl.training.workshop.shared.Money;
 
+/** Krok 3: wnętrze repertuaru, widoczne tylko w pakiecie. */
 final class ScreeningRepository {
     private final Map<String, Screening> rows = new LinkedHashMap<>();
 

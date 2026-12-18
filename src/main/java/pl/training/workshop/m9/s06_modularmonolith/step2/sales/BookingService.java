@@ -11,7 +11,13 @@ import pl.training.workshop.m9.s06_modularmonolith.step2.payments.LegacyPaymentG
 import pl.training.workshop.m9.s06_modularmonolith.step2.repertoire.Screening;
 import pl.training.workshop.m9.s06_modularmonolith.step2.repertoire.Screenings;
 
-/** Sprzedaż: rezerwacje i ich cykl życia. O miejsca prosi repertuar, o punkty program lojalnościowy. */
+/**
+ * Krok 2: sprzedaż prosi repertuar o miejsca i program lojalnościowy o punkty. Nowa metoda
+ * {@code soldTickets} publikuje odczyt dla raportów.
+ *
+ * <p>Uwaga: przy okazji {@code book} dostał klauzule strażnicze zamiast trzech zagnieżdżonych {@code if}
+ * (Replace Nested Conditional with Guard Clauses). Kolejność sprawdzeń i komunikaty są te same.
+ */
 public final class BookingService {
     private final PricingService pricing = new PricingService();
     private final BookingRepository bookings = new BookingRepository();
@@ -75,6 +81,7 @@ public final class BookingService {
             return "ERROR: payment declined";
         }
         b.markPaid(card);
+        // było: reguła punktów i zapis do mapy LOYALTY w środku płatności
         loyalty.award(b.email(), b.ticketsSum());
         notifications.ticketsPaid(b.email(), b.phone(), bookingId, b.total(), loyalty.pointsFor(b.ticketsSum()));
         return "OK";

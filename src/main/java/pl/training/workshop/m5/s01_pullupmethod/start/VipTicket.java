@@ -2,7 +2,11 @@ package pl.training.workshop.m5.s01_pullupmethod.start;
 
 import pl.training.workshop.shared.Money;
 
-/** Start: bilet na miejsce VIP (+10.00) - ta sama etykieta, ale przez StringBuilder. */
+/**
+ * Stan wyjściowy sceny s01: bilet na miejsce VIP, dopłata 10.00.
+ *
+ * Etykieta znów ma ten sam wynik, tym razem zbudowany przez {@code StringBuilder}.
+ */
 public final class VipTicket extends Ticket {
     public VipTicket(String title, Money basePrice) {
         super(title, basePrice);
@@ -13,6 +17,7 @@ public final class VipTicket extends Ticket {
     }
 
     public String label() {
+        // append(Object) też woła toString(), więc tekst jest identyczny jak w pozostałych biletach
         return new StringBuilder(title()).append(": ").append(price()).toString();
     }
 }

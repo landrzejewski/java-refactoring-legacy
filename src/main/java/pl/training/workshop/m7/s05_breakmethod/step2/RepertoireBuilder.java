@@ -7,8 +7,13 @@ import java.util.List;
 import pl.training.workshop.m7.s05_breakmethod.Screening;
 
 /**
- * Krok 2: Extract Method dla etapu porządkowania - filtrowanie odwołanych i sortowanie
- * w order(). Sortujemy kopię, więc lista klienta nadal pozostaje nietknięta.
+ * Krok 2: Extract Method dla etapu porządkowania.
+ *
+ * Co się zmieniło: filtrowanie odwołanych i sortowanie po godzinie i tytule trafiły do order().
+ * Etap znowu ma jedno wejście (kopię) i jeden wynik (listę aktywnych seansów).
+ *
+ * Bez zmian: sortujemy nową listę, więc lista klienta nadal pozostaje nietknięta.
+ * Na ostatni krok zostaje renderowanie tekstu.
  */
 public final class RepertoireBuilder {
     public String build(List<Screening> screenings) {
@@ -26,6 +31,10 @@ public final class RepertoireBuilder {
         return text.toString();
     }
 
+    /**
+     * Etap 1: kontrola wejścia i kopia. Pętla przeniesiona dosłownie: List.copyOf rzuciłby
+     * NullPointerException zamiast IllegalArgumentException z tym komunikatem.
+     */
     private List<Screening> validateAndCopy(List<Screening> screenings) {
         List<Screening> copy = new ArrayList<>();
         for (Screening screening : screenings) {
@@ -37,6 +46,7 @@ public final class RepertoireBuilder {
         return copy;
     }
 
+    /** Etap 2: pomija odwołane i sortuje NOWĄ listę, więc lista klienta zostaje nietknięta. */
     private List<Screening> order(List<Screening> screenings) {
         List<Screening> active = new ArrayList<>();
         for (Screening screening : screenings) {

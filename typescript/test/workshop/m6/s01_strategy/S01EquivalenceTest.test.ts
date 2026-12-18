@@ -24,7 +24,7 @@ function run(price: () => Money): string {
   }
 }
 
-/** Tabela decyzji programu zniżek: każda gałąź, typ nieznany, program nieznany i null. */
+/** Tabela decyzji programu zniżek: każda gałąź, typ nieznany, program nieznany, null i ujemna cena przy znanym programie. */
 describe('S01EquivalenceTest', () => {
   describe('everyStepPricesTheSame', () => {
     Scene.variants<PriceRequest, string>()
@@ -43,6 +43,7 @@ describe('S01EquivalenceTest', () => {
       .expect('STANDARD nieznany typ', request('25.00', 'X', 'STANDARD'), 'ERROR: unknown ticket type: X')
       .expect('nieznany program', request('25.00', 'N', 'BLACK_FRIDAY'), 'ERROR: unknown program: BLACK_FRIDAY')
       .expect('program null', request('25.00', 'N', null), 'ERROR: program must not be null')
+      .expect('ujemna cena, znany program', request('-1.00', 'N', 'STANDARD'), 'ERROR: base price must not be negative')
       .tests();
   });
 });

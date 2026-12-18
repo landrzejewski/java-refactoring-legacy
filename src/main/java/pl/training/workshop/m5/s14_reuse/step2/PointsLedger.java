@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 2: bez zmian - teraz używają jej dwie niezależne klasy.
+ * Krok 2 sceny s14: bez zmian. Teraz używają jej dwie niezależne klasy kont.
  */
 public final class PointsLedger {
     private int points;

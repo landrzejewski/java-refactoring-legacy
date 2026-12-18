@@ -3,7 +3,7 @@ package pl.training.workshop.m9.s06_modularmonolith.step4.notifications;
 import java.util.ArrayList;
 import java.util.List;
 
-/** "Serwer SMTP" starego systemu - statyczna skrzynka nadawcza. */
+/** Krok 4: bez zmian względem poprzedniego kroku. */
 public final class LegacyMailer {
     public static final List<String> SENT = new ArrayList<>();
 

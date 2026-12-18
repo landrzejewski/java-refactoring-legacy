@@ -15,6 +15,16 @@ describe('S13SolutionTest', () => {
     }
   });
 
+  /** Obsługa dzieci jest tylko w nadklasie; reguła czasu zostaje w każdej podklasie. */
+  it('childManagementLivesOnlyInTheBaseClass', () => {
+    for (const container of [Marathon, ShortsBlock]) {
+      const methods = Object.getOwnPropertyNames(container.prototype);
+      expect(methods).not.toContain('add');
+      expect(methods).not.toContain('children');
+      expect(methods).toContain('minutes');
+    }
+  });
+
   it('childrenViewIsACopy', () => {
     const marathon = new Marathon('M');
     expect(() => (marathon.children() as ProgramItem[]).push(marathon)).toThrow(TypeError);

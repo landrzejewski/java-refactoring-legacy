@@ -1,6 +1,10 @@
 package pl.training.workshop.m5.s02_pullupfield.step3;
 
-/** Krok 3: seat w bazie; studentId ma inne znaczenie, więc zostaje w podklasie. */
+/**
+ * Krok 3 sceny s02: miejsce przeszło do bazy.
+ *
+ * {@code studentId} zostaje tutaj, bo znaczy coś innego niż miejsce. Ten sam typ to za mało, żeby łączyć pola.
+ */
 public final class StudentTicket extends Ticket {
     private final String studentId;
 

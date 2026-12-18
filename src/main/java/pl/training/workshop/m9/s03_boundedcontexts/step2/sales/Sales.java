@@ -4,6 +4,7 @@ import pl.training.workshop.m9.s03_boundedcontexts.ScreeningRow;
 import pl.training.workshop.m9.s03_boundedcontexts.ScreeningTable;
 import pl.training.workshop.shared.Money;
 
+/** Krok 2: sprzedaż tłumaczy wiersz tabeli prosto na swój model. Zna jednak kształt cudzej tabeli. */
 public final class Sales {
     public String ticketPrice(String screeningId, int row) {
         return priced(ScreeningTable.find(screeningId)).priceFor(row).toString();

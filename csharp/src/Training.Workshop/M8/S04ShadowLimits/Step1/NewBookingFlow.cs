@@ -3,7 +3,7 @@ using Training.Workshop.Shared;
 namespace Training.Workshop.M8.S04ShadowLimits.Step1;
 
 /// <summary>
-/// Krok 1: Parameterize Constructor - efekty przez port IEffects zamiast Infrastructure.
+/// Krok 1: Extract Interface - efekty przez port IEffects zamiast Infrastructure.
 /// Refaktoryzacja przygotowawcza: z prawdziwym adapterem zachowanie (także błędne) jest takie samo.
 /// </summary>
 public sealed class NewBookingFlow

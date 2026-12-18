@@ -8,7 +8,8 @@ import java.util.List;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: bez zmian - interfejs już jest, klient jeszcze z niego nie korzysta.
+ * Krok 1 sceny s06: bez zmian. Interfejs już jest, ale koszyk jeszcze z niego nie korzysta;
+ * przestawimy go osobnym krokiem.
  */
 public final class Cart {
     private final List<Ticket> tickets = new ArrayList<>();

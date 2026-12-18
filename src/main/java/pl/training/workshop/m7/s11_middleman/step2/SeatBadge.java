@@ -5,7 +5,13 @@ import java.util.Objects;
 
 import pl.training.workshop.m7.s11_middleman.ScreeningCatalog;
 
-/** Krok 2: Remove Middle Man dla pierwszego klienta - plakietka rozmawia bezpośrednio z katalogiem. */
+/**
+ * Klient 1 po Remove Middle Man (krok 2; w kroku 3 bez zmian): plakietka rozmawia
+ * bezpośrednio z ScreeningCatalog.
+ *
+ * Tłumaczenie "brak seansu -> 0" mieszka tutaj od kroku 1, więc nieznany seans
+ * nadal daje "WYPRZEDANE", jak w start.
+ */
 public final class SeatBadge {
     private final ScreeningCatalog catalog;
 

@@ -2,7 +2,9 @@ package pl.training.workshop.m5.s06_extractinterface.step3;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: bez zmian - implementacje nie musiały nic robić, by dostać vatAmount(). */
+/**
+ * Krok 3 sceny s06: bez zmian. Bilet dostał {@code vatAmount()} z interfejsu bez żadnej pracy.
+ */
 public final class Ticket implements Priceable {
     private final String title;
     private final String seat;

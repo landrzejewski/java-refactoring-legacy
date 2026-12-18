@@ -3,8 +3,14 @@ package pl.training.workshop.m4.s09_extractclass.step2;
 import java.math.BigDecimal;
 
 /**
- * Krok 2: {@code contact()} deleguje do {@link Customer#contactLine()} - zostaje jako fasada,
- * bo jest częścią publicznego API rezerwacji. Płatność nadal wymieszana z rezerwacją.
+ * Krok 2: Move Method, czyli zachowanie idzie za danymi.
+ *
+ * <p>Co się zmieniło: treść contact trafiła do Customer.contactLine (Extract Method, potem Move Method),
+ * a za nią poszło formattedPhone. contact zostaje jako jednolinijkowy delegat, bo jest częścią
+ * publicznego API rezerwacji.
+ *
+ * <p>Bez zmian: podsumowanie i komunikaty. Co zostaje: płatność (karta, status, maskowanie) nadal jest
+ * wymieszana z rezerwacją (krok 3).
  */
 public final class Booking {
     private final String id;

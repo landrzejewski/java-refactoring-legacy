@@ -9,8 +9,10 @@ import pl.training.workshop.m9.s05_domainevents.start.notifications.Notification
 import pl.training.workshop.m9.s05_domainevents.start.sales.Sales;
 
 /**
- * Start: płatność wywołuje wprost program lojalnościowy i powiadomienia. Moduły tworzą cykl,
- * a awaria programu lojalnościowego przerywa płatność po obciążeniu karty.
+ * Start: płatność wywołuje wprost program lojalnościowy i powiadomienia. Moduły tworzą cykl, więc nie da się ich
+ * złożyć zwykłymi konstruktorami: potrzebne jest dopięcie przez {@code loyalty.connect(sales)}.
+ *
+ * <p>Gdzie patrzeć: {@code Sales.pay} i to, co się stanie, gdy {@code Loyalty.awardFor} rzuci wyjątek.
  */
 public final class CinemaApp implements CinemaApi {
     private final Loyalty loyalty;
@@ -20,6 +22,7 @@ public final class CinemaApp implements CinemaApi {
     public CinemaApp(Faults faults) {
         loyalty = new Loyalty(faults);
         sales = new Sales(loyalty, notifications);
+        // dopięcie po fakcie: objaw cyklu między sprzedażą a programem lojalnościowym
         loyalty.connect(sales);
     }
 

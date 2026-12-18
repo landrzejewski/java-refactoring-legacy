@@ -4,7 +4,10 @@ using Training.Workshop.Tests.Support;
 
 namespace Training.Workshop.Tests.M6.S14Adapter;
 
-/// <summary>Wejście: [dostawca, rezerwacja, kwota]. Obie bramki, sukces i odmowa, nieznany dostawca.</summary>
+/// <summary>
+/// Wejście: [dostawca, rezerwacja, kwota]. Obie bramki: sukces, odmowa, granica 500.00 włącznie,
+/// błędny dokument XML (status ERROR też jest odmową) i nieznany dostawca.
+/// </summary>
 public sealed class S14EquivalenceTest
 {
     private static readonly Scene<IReadOnlyList<string>, string> Scene = BuildScene();
@@ -29,7 +32,9 @@ public sealed class S14EquivalenceTest
             .Expect("XML odmowa", ["XML", "R3", "600.00"], "DECLINED 51")
             .Expect("REST sukces", ["REST", "R4", "40.00"], "OK T-R4")
             .Expect("REST odmowa jako wyjątek biblioteki", ["REST", "R5", "600.00"], "DECLINED LIMIT")
-            .Expect("granica 500.00 włącznie", ["REST", "R6", "500.00"], "OK T-R6")
+            .Expect("REST granica 500.00 włącznie", ["REST", "R6", "500.00"], "OK T-R6")
+            .Expect("XML granica 500.00 włącznie", ["XML", "R8", "500.00"], "OK X-R8")
+            .Expect("XML błędny dokument - odmowa z kodem XML", ["XML", "R'9", "40.00"], "DECLINED XML")
             .Expect("nieznany dostawca", ["SWIFT", "R7", "40.00"], "ERROR unknown provider: SWIFT");
     }
 

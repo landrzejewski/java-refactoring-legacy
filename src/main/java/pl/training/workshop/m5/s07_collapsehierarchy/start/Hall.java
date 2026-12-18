@@ -1,6 +1,12 @@
 package pl.training.workshop.m5.s07_collapsehierarchy.start;
 
-/** Start: zwykła sala. Ma jednego potomka, który prawie niczego nie dodaje. */
+/**
+ * Stan wyjściowy sceny s07: sala kinowa.
+ *
+ * Klasa jest otwarta na dziedziczenie i ma jednego potomka, {@link ImaxHall}. Cała wiedza o sali
+ * (pojemność, strefa VIP, opis) jest tutaj; numer rzędu, od którego zaczyna się VIP, przychodzi
+ * w konstruktorze.
+ */
 public class Hall {
     private final String name;
     private final int rows;

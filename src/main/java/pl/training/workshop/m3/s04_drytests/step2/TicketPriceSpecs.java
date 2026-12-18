@@ -8,10 +8,15 @@ import java.util.List;
 import pl.training.workshop.m3.s04_drytests.TicketPrice;
 
 /**
- * Krok 2 (rozwiązanie): oczekiwana cena wpisana jawnie (policzona ręcznie z regulaminu),
- * a kopia algorytmu usunięta. Wspólny zostaje tylko helper {@link #check} - fabryka
- * przypadku i format komunikatu to dopuszczalne DRY w testach. Test znów jest
- * niezależną wyrocznią: błąd w taryfie zapala czerwone światło.
+ * Krok 2 (rozwiązanie): oczekiwana cena wpisana jawnie, policzona ręcznie z regulaminu, na przykład
+ * student na porannym 3D: 32.00 minus 25% to 24.00, minus 5.00 za poranek to 19.00. Kopia algorytmu
+ * ({@code expectedFromTariff}) usunięta (Change Signature, Safe Delete).
+ * <p>Co zostaje wspólne: helper {@link #check}. Fabryka przypadku i format komunikatu to dobre DRY w
+ * testach. Powtarzać się nie powinna wiedza o tym, co jest poprawne, a ta pochodzi teraz z
+ * regulaminu, nie z kodu.
+ * <p>Efekt: specyfikacja znów jest niezależną wyrocznią. Z błędną zniżką studencką zgłasza dokładnie
+ * jeden przypadek z oczekiwaną i faktyczną kwotą. Koszt: przy zmianie cennika kwoty w przykładach
+ * trzeba przeliczyć ręcznie, i to jest zamierzone.
  */
 public final class TicketPriceSpecs {
     public List<String> run(TicketPrice price) {

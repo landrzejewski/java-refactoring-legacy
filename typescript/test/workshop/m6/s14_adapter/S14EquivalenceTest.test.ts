@@ -29,7 +29,10 @@ function safe(checkout: Checkout): (input: readonly string[]) => string {
   };
 }
 
-/** Wejście: [dostawca, rezerwacja, kwota]. Obie bramki, sukces i odmowa, nieznany dostawca. */
+/**
+ * Wejście: [dostawca, rezerwacja, kwota]. Obie bramki: sukces, odmowa, granica 500.00 włącznie,
+ * błędny dokument XML (status ERROR też jest odmową) i nieznany dostawca.
+ */
 describe('S14EquivalenceTest', () => {
   describe('everyStepPaysTheSameWay', () => {
     const xml = new XmlPayGateway();
@@ -44,7 +47,9 @@ describe('S14EquivalenceTest', () => {
       .expect('XML odmowa', ['XML', 'R3', '600.00'], 'DECLINED 51')
       .expect('REST sukces', ['REST', 'R4', '40.00'], 'OK T-R4')
       .expect('REST odmowa jako wyjątek biblioteki', ['REST', 'R5', '600.00'], 'DECLINED LIMIT')
-      .expect('granica 500.00 włącznie', ['REST', 'R6', '500.00'], 'OK T-R6')
+      .expect('REST granica 500.00 włącznie', ['REST', 'R6', '500.00'], 'OK T-R6')
+      .expect('XML granica 500.00 włącznie', ['XML', 'R8', '500.00'], 'OK X-R8')
+      .expect('XML błędny dokument - odmowa z kodem XML', ['XML', "R'9", '40.00'], 'DECLINED XML')
       .expect('nieznany dostawca', ['SWIFT', 'R7', '40.00'], 'ERROR unknown provider: SWIFT')
       .tests();
   });

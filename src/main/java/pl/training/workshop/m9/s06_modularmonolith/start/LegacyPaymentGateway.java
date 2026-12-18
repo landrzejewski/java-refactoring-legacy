@@ -3,7 +3,10 @@ package pl.training.workshop.m9.s06_modularmonolith.start;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Bramka płatności starego systemu. Karty kończące się na 0000 są odrzucane. */
+/**
+ * Bramka płatności starego systemu. Karty kończące się na 0000 są odrzucane. Statyczna lista operacji trafia
+ * do golden mastera.
+ */
 public final class LegacyPaymentGateway {
     public static final List<String> CHARGES = new ArrayList<>();
 

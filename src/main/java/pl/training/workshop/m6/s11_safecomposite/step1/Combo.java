@@ -5,7 +5,16 @@ import java.util.List;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 1: zarządzanie dziećmi tylko w węźle; describe() rozszerza opis o dzieci. */
+/**
+ * Krok 1: kompozyt bezpieczny - jedyne miejsce z {@code add} i {@code children}.
+ *
+ * <p>Zmiana względem start: {@code add} i {@code children} straciły {@code @Override}, bo
+ * w {@link MenuComponent} już ich nie ma. Doszło nadpisanie {@code describe()}, które
+ * dopisuje opisy dzieci - wcześniej robiła to klasa bazowa przez {@code children()}.
+ *
+ * <p>Uwaga: {@code combo.add(combo)} nadal się skompiluje i da nieskończoną rekurencję
+ * w {@code price()}. Bezpieczny kompozyt chroni liść, a nie kształt drzewa.
+ */
 public final class Combo extends MenuComponent {
     private final String name;
     private final List<MenuComponent> children = new ArrayList<>();

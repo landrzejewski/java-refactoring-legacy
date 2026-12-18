@@ -6,7 +6,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Wnętrze modułu: sam pilnuje, które miejsca istnieją i które są zajęte. */
+/**
+ * Krok 4: wnętrze modułu repertuaru, widoczne tylko w pakiecie. Sam pilnuje, które miejsca istnieją i które
+ * są zajęte. Na zewnątrz wychodzi tylko {@code ScreeningInfo}.
+ */
 final class Screening {
     private final String title;
     private final int format;

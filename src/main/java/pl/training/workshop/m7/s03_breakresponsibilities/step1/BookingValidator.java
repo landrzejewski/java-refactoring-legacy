@@ -5,8 +5,11 @@ import java.util.Optional;
 import pl.training.workshop.m7.s03_breakresponsibilities.BookingRequest;
 
 /**
- * Krok 1: Extract Class - reguły walidacji mają własnego właściciela.
- * Kolejność kontroli bez zmian.
+ * Reguły walidacji prośby o rezerwację - właściciel: dział obsługi klienta (krok 1, Extract Class).
+ *
+ * Zwraca komunikat PIERWSZEGO naruszenia, w tej samej kolejności co start: e-mail, brak miejsc,
+ * format miejsca. Zmiana kolejności kontroli zmieniłaby komunikat dla prośby,
+ * która narusza dwie reguły naraz (test "niepoprawny e-mail ma pierwszenstwo").
  */
 final class BookingValidator {
     Optional<String> firstError(BookingRequest request) {

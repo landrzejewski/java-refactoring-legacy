@@ -11,8 +11,12 @@ import pl.training.workshop.m9.s05_domainevents.step1.sales.Sales;
 import pl.training.workshop.m9.s05_domainevents.step1.sales.TicketsPaid;
 
 /**
- * Krok 1: sprzedaż publikuje zdarzenie TicketsPaid, a odbiorcy się na nie zapisują. Zależność jest odwrócona
- * i cykl znika. Zachowanie, także przy awarii, jest jeszcze takie samo jak w start.
+ * Krok 1: sprzedaż publikuje zdarzenie {@code TicketsPaid}, a odbiorcy zapisują się na szynę. Zależność jest
+ * odwrócona i cykl znika, więc wystarczą zwykłe konstruktory.
+ *
+ * <p>Zachowanie, także przy awarii, jest takie samo jak w start: szyna działa w tym samym wątku, a odbiorcy są
+ * zapisani w kolejności dawnych wywołań. To nadal czysta refaktoryzacja. Sprzężenie czasowe zostaje, co dokumentuje
+ * S05FailureTest.step1ChargesTheCardAndLosesThePayment.
  */
 public final class CinemaApp implements CinemaApi {
     private final Loyalty loyalty;
@@ -22,6 +26,7 @@ public final class CinemaApp implements CinemaApi {
     public CinemaApp(Faults faults) {
         loyalty = new Loyalty(faults);
         var events = new EventBus<TicketsPaid>();
+        // kolejność zapisu = kolejność dostarczania, taka sama jak kolejność wywołań w start
         events.subscribe(loyalty::on);
         events.subscribe(notifications::on);
         sales = new Sales(events);

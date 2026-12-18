@@ -11,7 +11,7 @@ import pl.training.workshop.m9.s06_modularmonolith.step4.sales.BookingService;
 import pl.training.workshop.m9.s06_modularmonolith.step4.sales.SoldTickets;
 import pl.training.workshop.m9.s06_modularmonolith.step4.shared.Formats;
 
-/** Raport dzienny i rozliczenie z dystrybutorem. Czyta tylko dane opublikowane przez sprzedaż i repertuar. */
+/** Krok 4: raporty czytają opublikowane {@code ScreeningInfo} i {@code SoldTickets}. */
 public final class ReportService {
     private final BookingService bookings;
     private final Screenings screenings;

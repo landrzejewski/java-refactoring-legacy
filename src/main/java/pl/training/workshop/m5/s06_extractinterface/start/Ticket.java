@@ -2,7 +2,11 @@ package pl.training.workshop.m5.s06_extractinterface.start;
 
 import pl.training.workshop.shared.Money;
 
-/** Start: bilet - koszyk potrzebuje z niego tylko ceny i stawki VAT, reszta API go nie obchodzi. */
+/**
+ * Stan wyjściowy sceny s06: bilet w koszyku.
+ *
+ * Ma tytuł, miejsce, cenę brutto i stawkę VAT 8%. Koszyk używa tylko dwóch z tych operacji.
+ */
 public final class Ticket {
     private final String title;
     private final String seat;

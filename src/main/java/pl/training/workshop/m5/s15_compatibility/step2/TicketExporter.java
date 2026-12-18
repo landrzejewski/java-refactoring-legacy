@@ -8,7 +8,7 @@ import java.util.Comparator;
 import pl.training.workshop.m5.s15_compatibility.Column;
 
 /**
- * Krok 2: bez zmian - dzięki krokowi 1 eksporter znajduje odziedziczoną kolumnę.
+ * Krok 2 sceny s15: bez zmian. Dzięki krokowi 1 eksporter znajduje odziedziczoną kolumnę.
  */
 public final class TicketExporter {
     public String export(Ticket ticket) {

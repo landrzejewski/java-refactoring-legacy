@@ -7,7 +7,13 @@ import pl.training.workshop.shared.Money;
 
 /**
  * Krok 3 (commit 3, zmiana zachowania): nowa reguła "Tani wtorek" - NORMAL -20% ceny bazowej
- * we wtorek. Diff to kilka linii, więc recenzent widzi wyłącznie nową regułę biznesową.
+ * we wtorek.
+ * <p>
+ * Diff to stała, jedna gałąź {@code default} i metoda {@link #isCheapTuesday(TicketQuery)}, więc
+ * recenzent widzi wyłącznie nową regułę. Dowodem nie jest już test równoważności, tylko test nowej
+ * reguły i test różnicowy, który pokazuje, że zmieniły się wyłącznie bilety NORMAL we wtorek.
+ * <p>
+ * Uwaga: gałąź {@code default} obejmuje NORMAL i każdy nieznany typ biletu, tak jak w start.
  */
 public final class PriceList {
     private static final int CHEAP_TUESDAY_PERCENT = 20;
@@ -37,7 +43,7 @@ public final class PriceList {
             case "STUDENT" -> 25;
             case "SENIOR" -> 30;
             case "CHILD" -> 40;
-            default -> isCheapTuesday(query) ? CHEAP_TUESDAY_PERCENT : 0;
+            default -> isCheapTuesday(query) ? CHEAP_TUESDAY_PERCENT : 0; // jedyna zmiana reguły
         };
     }
 

@@ -5,7 +5,7 @@ import { StandardDiscount } from './StandardDiscount.js';
 import { StudentWeekDiscount } from './StudentWeekDiscount.js';
 
 /**
- * Krok 3: wybór strategii przeniesiony do korzenia kompozycji (konfiguracja kina).
+ * Krok 3: jedno miejsce wyboru strategii po nazwie programu z konfiguracji kina (prosta fabryka strategii).
  * Strategie są bezstanowe, więc współdzielimy jedne instancje.
  */
 export class DiscountPrograms {

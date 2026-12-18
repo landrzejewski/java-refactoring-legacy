@@ -1,5 +1,6 @@
 package pl.training.workshop.m6.s10_implicittree;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -36,6 +37,8 @@ final class S10EquivalenceTest {
                 .expect("brak nazwy", List.of(), "ERROR combo needs a name")
                 .expect("element nieobsługiwany", List.of("Zestaw", "Cola=9.00", 5), "ERROR unsupported element: 5")
                 .expect("produkt bez ceny", List.of("Zestaw", "Cola"), "ERROR product needs a price: Cola")
+                // Arrays.asList, bo List.of nie przyjmuje null. Mapper musi dać ten sam komunikat co start.
+                .expect("element null", Arrays.asList("Zestaw", null), "ERROR unsupported element: null")
                 .tests();
     }
 

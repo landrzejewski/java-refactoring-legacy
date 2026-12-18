@@ -3,8 +3,12 @@ package pl.training.workshop.m6.s14_adapter;
 import java.math.BigDecimal;
 
 /**
- * "Biblioteka" nowej bramki (nie zmieniamy jej): kwota w złotych, odmowa jako wyjątek.
- * Deterministyczna symulacja: powyżej 500.00 wyjątek z kodem LIMIT.
+ * "Biblioteka" nowej bramki (nie zmieniamy jej) - w języku wzorca Adapter to adaptowany.
+ *
+ * <p>Jej pojęcia: kwota w złotych jako {@code BigDecimal}, waluta jako tekst, wynik jako
+ * {@code ChargeResponse}, a odmowa jako wyjątek {@code RestPayException} z kodem.
+ * Deterministyczna symulacja: kwota powyżej 500.00 kończy się wyjątkiem z kodem LIMIT,
+ * 500.00 jeszcze przechodzi.
  */
 public class RestPayClient {
     public record ChargeRequest(BigDecimal amount, String currency, String reference) {

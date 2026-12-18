@@ -4,7 +4,10 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** "Baza danych" starego systemu: globalne, mutowalne mapy dostępne z każdej klasy. */
+/**
+ * „Baza danych” starego systemu: globalne, mutowalne mapy dostępne z każdej klasy. Każdy test musi je czyścić
+ * metodą {@code clear}, bo stan przeżywa między egzemplarzami {@code CinemaManager}.
+ */
 public final class LegacyDb {
     public static final Map<String, Object[]> SCREENINGS = new LinkedHashMap<>();
     public static final Map<String, Booking> BOOKINGS = new LinkedHashMap<>();

@@ -6,9 +6,17 @@ import java.util.Optional;
 import pl.training.workshop.m7.s12_returnasap.Seat;
 
 /**
- * Start: "jeden punkt wyjścia" - wynik niesiony w zmiennej result i fladze found,
- * zagnieżdżone if-y. Licznik inspected (metryka dla działu IT) jest efektem ubocznym,
- * który musi przetrwać każdą zmianę.
+ * Start: dwie metody napisane w stylu "jeden punkt wyjścia".
+ *
+ * Co jest nie tak: seatClass() niesie wynik w zmiennej result przez trzy poziomy if-ów,
+ * a firstFree() szuka w pętli while z flagą found, która łączy dwie informacje: czy są
+ * jeszcze miejsca i czy już coś znaleziono. Żeby ustalić wynik, trzeba prześledzić każde
+ * przypisanie aż do końca metody.
+ *
+ * Pułapka: licznik inspected (metryka dla działu IT) zwiększa się dla każdego sprawdzonego
+ * miejsca, także tego, które okazało się wynikiem. To efekt uboczny, który musi przetrwać
+ * każdą zmianę. Druga, mniej widoczna: wynik jest opakowany przez Optional.ofNullable,
+ * więc miejsce bez etykiety daje pusty wynik, a nie wyjątek.
  */
 public final class SeatFinder {
     private int inspected;

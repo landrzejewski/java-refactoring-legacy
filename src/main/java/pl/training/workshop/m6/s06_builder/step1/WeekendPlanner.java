@@ -3,7 +3,13 @@ package pl.training.workshop.m6.s06_builder.step1;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 
-/** Krok 1: klient mówi "co" zbudować; kształt kodu przypomina kształt repertuaru. */
+/**
+ * Krok 1: klient mówi "co" zbudować, a nie "jak" połączyć węzły.
+ *
+ * <p>Zniknęły zmienne {@code hall1..hall3}, {@code new} i {@code add}. Warunki weekendowe
+ * zostały zwykłymi {@code if} wokół wywołań buildera. Łańcuch wywołań jest jednak płaski:
+ * to, do której sali trafia seans, wynika z kolejności linii, a nie z wcięcia.
+ */
 public final class WeekendPlanner {
     public DaySchedule plan(LocalDate date) {
         DayOfWeek dayOfWeek = date.getDayOfWeek();

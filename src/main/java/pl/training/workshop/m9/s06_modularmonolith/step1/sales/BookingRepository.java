@@ -4,7 +4,7 @@ import java.util.Collection;
 
 import pl.training.workshop.m9.s06_modularmonolith.step1.LegacyDb;
 
-/** Dostęp do tabeli rezerwacji we wspólnej bazie LegacyDb. */
+/** Krok 1: przeniesione do modułu sprzedaży. Pod spodem nadal mapa w {@code LegacyDb}. */
 public final class BookingRepository {
     public String nextId() {
         return "B" + (LegacyDb.sequence++);

@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Seans zamiast Object[]: sam pilnuje, które miejsca istnieją i które są zajęte. */
+/** Krok 3: bez zmian. Nadal publiczny, więc każdy, kto dostanie seans, może zmienić miejsca. */
 public final class Screening {
     private final String title;
     private final int format;

@@ -2,7 +2,7 @@ package pl.training.workshop.m6.s02_polymorphism.step3;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: premiera jako rekord. */
+/** Krok 3: premiera jako rekord - zachowanie bez zmian względem kroku 2. */
 public record PremiereScreening(String title, int runtime) implements Screening {
     @Override
     public String label() {

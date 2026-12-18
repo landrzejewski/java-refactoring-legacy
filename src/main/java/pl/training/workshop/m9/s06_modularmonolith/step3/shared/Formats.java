@@ -2,7 +2,11 @@ package pl.training.workshop.m9.s06_modularmonolith.step3.shared;
 
 import java.util.Locale;
 
-/** Format kwot ("114.00"). Wspólne jądro: mały kod bez reguł biznesowych, którego może używać każdy moduł. */
+/**
+ * Krok 3: wspólne jądro (shared kernel): mały kod bez reguł biznesowych, którego może używać każdy moduł.
+ * Przeniesienie tej klasy ze sprzedaży usunęło połowę cyklu sprzedaż - powiadomienia. Jądro ma zostać małe:
+ * gdy zaczną tu trafiać reguły, wrócą ukryte zależności.
+ */
 public final class Formats {
     private Formats() {
     }

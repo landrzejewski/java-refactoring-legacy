@@ -7,6 +7,9 @@ import pl.training.workshop.shared.Money;
 /**
  * Krok 3: wynik czystego obliczenia - odpowiedź dla klienta i lista efektów DO wykonania.
  * Efekty to dane: można je porównać, zalogować albo wykonać, ale plan sam niczego nie robi.
+ * <p>
+ * {@code describe} daje opis w formacie dziennika infrastruktury (do porównania w cieniu),
+ * a {@code applyTo} wykonuje efekt na porcie - ale tylko wtedy, gdy ktoś go o to poprosi.
  */
 public record BookingPlan(String result, List<Effect> effects) {
     public sealed interface Effect {

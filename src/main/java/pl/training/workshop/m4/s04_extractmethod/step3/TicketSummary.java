@@ -6,8 +6,15 @@ import java.math.RoundingMode;
 import pl.training.workshop.m4.s04_extractmethod.Order;
 
 /**
- * Krok 3 (rozwiązanie): Extract Method dla renderowania dokumentu.
- * describe() czyta się jak spis treści: policz, policz, wydrukuj.
+ * Krok 3 (rozwiązanie): Extract Method dla składania dokumentu do render(...)
+ * oraz Inline Variable dla base, która po tym ruchu miała jedno użycie.
+ *
+ * <p>Co się zmieniło: describe czyta się jak spis treści: policz sumę, policz miejsca VIP, wydrukuj.
+ * Obliczenia są oddzielone od prezentacji, każda prywatna metoda ma jedno wyjście.
+ * Bez zmian: publiczna sygnatura i format dokumentu.
+ *
+ * <p>Co dalej (poza sceną): render zależy tylko od wyników obliczeń, więc mógłby trafić do osobnej
+ * klasy (Extract Class), gdy pojawi się drugi format dokumentu.
  */
 public final class TicketSummary {
     public String describe(Order order) {

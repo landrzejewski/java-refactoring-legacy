@@ -8,7 +8,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/** Implementacja zaplecza w pamięci. */
+/**
+ * Jedyna implementacja zaplecza, w pamięci. W kroku 1 bez zmian: wciąż implementuje
+ * {@link CinemaAdminService}, który teraz jest sumą trzech ról.
+ */
 public final class InMemoryBackOffice implements CinemaAdminService {
     private final Map<String, String> activeTickets = new LinkedHashMap<>();
     private final Map<LocalTime, String> schedule = new TreeMap<>();

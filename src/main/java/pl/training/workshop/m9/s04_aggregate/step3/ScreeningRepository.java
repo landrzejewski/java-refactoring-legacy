@@ -4,8 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Optymistyczna blokada: wiersz ma numer wersji, a save udaje się tylko wtedy, gdy wersja
- * nie zmieniła się od odczytu (w SQL: UPDATE ... WHERE id = ? AND version = ?).
+ * Krok 3, optymistyczna blokada: wiersz ma numer wersji, a {@code save} udaje się tylko wtedy, gdy wersja
+ * nie zmieniła się od odczytu (w SQL: UPDATE ... WHERE id = ? AND version = ?, w JPA pole z {@code @Version}).
+ * Po udanym zapisie wersja rośnie o jeden.
  */
 public final class ScreeningRepository {
     private record Row(Map<String, String> customerBySeat, int version) {

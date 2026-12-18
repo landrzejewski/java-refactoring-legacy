@@ -8,13 +8,25 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Krok 2: builder zbiera dane, a drzewo (rekordy) powstaje w build(). Builder jest jednorazowy -
- * drugie build() rzuca wyjątek, bo wynik nie może zależeć od późniejszych wywołań.
+ * Krok 2: niemutowalne drzewo i builder jednorazowy.
+ *
+ * <p>Co się zmieniło względem kroku 1:
+ * <ul>
+ *   <li>builder nie trzyma już gotowych węzłów, tylko dane ({@code LinkedHashMap} zachowuje
+ *       kolejność sal); rekordy {@link Hall} i {@link DaySchedule} powstają dopiero w {@link #build()};</li>
+ *   <li>po {@code build()} każde wywołanie rzuca {@code IllegalStateException("builder already used")},
+ *       bo wynik nie może zależeć od tego, co ktoś zrobi z builderem później;</li>
+ *   <li>{@link #hall(String)} odrzuca powtórzoną nazwę sali. To <b>nowy niezmiennik</b>: start
+ *       przyjmował duplikaty, więc dla błędnych danych zachowanie celowo się zmienia.</li>
+ * </ul>
+ *
+ * <p>Co bez zmian: API buildera i klient ({@link WeekendPlanner}), wydruk repertuaru.
+ * Zostaje ukryty stan {@code current} - usuwa go krok 3.
  */
 public final class ScheduleBuilder {
     private final LocalDate date;
     private final Map<String, List<Screening>> halls = new LinkedHashMap<>();
-    private List<Screening> current;
+    private List<Screening> current; // nadal ukryty stan "bieżąca sala"
     private boolean built;
 
     public ScheduleBuilder(LocalDate date) {
@@ -23,6 +35,7 @@ public final class ScheduleBuilder {
 
     public ScheduleBuilder hall(String name) {
         requireNotBuilt();
+        // Reguła dodana świadomie - sprawdzana od razu, w miejscu błędu klienta.
         if (halls.containsKey(name)) {
             throw new IllegalStateException("duplicate hall: " + name);
         }
@@ -43,6 +56,7 @@ public final class ScheduleBuilder {
     public DaySchedule build() {
         requireNotBuilt();
         built = true;
+        // Rekordy kopiują listy, więc zwrócone drzewo nie współdzieli niczego z builderem.
         List<Hall> result = new ArrayList<>();
         halls.forEach((name, screenings) -> result.add(new Hall(name, screenings)));
         return new DaySchedule(date, result);

@@ -1,6 +1,14 @@
 package pl.training.workshop.m6.s15_command.step3;
 
-/** Krok 3: kontrakt komendy - dane żądania (args) i stan (till) przychodzą jako argumenty. */
+/**
+ * Krok 3: interfejs polecenia (Command) - dane żądania ({@code args}) i odbiorca ({@code till})
+ * przychodzą jako argumenty.
+ *
+ * <p>Dzięki temu polecenia nie mają pól i jeden obiekt polecenia może obsłużyć dowolnie wiele
+ * żądań. Interfejs jest funkcyjny, więc proste polecenie może być lambdą (patrz
+ * {@code S15SolutionTest}). Osobna klasa opłaca się, gdy polecenie ma własną logikę lub
+ * zależności.
+ */
 @FunctionalInterface
 public interface ConsoleCommand {
     String execute(String args, Till till);

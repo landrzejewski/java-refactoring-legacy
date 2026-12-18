@@ -5,8 +5,20 @@ import java.time.DayOfWeek;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1 (wspólny dla obu ścieżek): rozplecenie osi. Tabela 3x3 to w rzeczywistości dwie
- * niezależne reguły: cena bazowa formatu i korekta dnia. Extract Method dla każdej osi.
+ * Krok 1 (wspólny dla obu ścieżek): rozplecenie osi - Substitute Algorithm i Extract Function.
+ *
+ * <p>Co się zmieniło: zamiast dziewięciu liczb są dwie reguły w dwóch metodach.
+ * {@link #basePrice(String)} zna tylko formaty, {@link #adjustForDay(DayOfWeek, Money)} tylko
+ * dni. {@code price} je składa. Zastąpienie tabeli regułą to Substitute Algorithm: zakładamy, że
+ * każda komórka to "cena bazowa po korekcie dnia". To hipoteza, a potwierdza ją test, który
+ * sprawdza całą tabelę.
+ *
+ * <p>Co zostało bez zmian: wszystkie ceny i wyjątek dla nieznanego formatu. Jedna różnica poza
+ * kontraktem: dla {@code day == null} start liczył cenę jak dla zwykłego dnia, a {@code switch}
+ * rzuca {@code NullPointerException}. Dzień jest wymagany, więc to akceptujemy.
+ *
+ * <p>To moment decyzji. Gdy nie wiemy, która oś będzie się zmieniać, zostajemy tutaj: dwie
+ * czytelne metody, zero nowych typów. Krok 2 i krok 3 to dwie alternatywy budowane od tego stanu.
  */
 public final class ShowPricing {
     public Money price(DayOfWeek day, String format) {

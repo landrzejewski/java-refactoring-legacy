@@ -4,7 +4,9 @@ import java.math.BigDecimal;
 
 import pl.training.workshop.m3.s06_yagni.TicketQuote;
 
-/** Miejsce VIP +10.00. */
+/**
+ * Miejsce VIP +10.00. W kroku 2 czyta rząd wprost z {@code TicketQuote}.
+ */
 public final class VipRule implements PricingRule {
     @Override
     public boolean appliesTo(TicketQuote quote) {

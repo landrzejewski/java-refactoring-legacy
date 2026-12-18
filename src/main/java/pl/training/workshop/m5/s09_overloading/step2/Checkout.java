@@ -4,7 +4,9 @@ import java.util.List;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 2: bez zmian - contains() używa teraz nadpisanego equals(Object). */
+/**
+ * Krok 2 sceny s09: bez zmian w kodzie. {@code contains()} trafia teraz w nadpisane {@code equals(Object)}.
+ */
 public final class Checkout {
     private final PriceList priceList = new PriceList();
 

@@ -2,7 +2,7 @@ package pl.training.workshop.m9.s06_modularmonolith.step3.sales;
 
 import java.time.LocalDateTime;
 
-/** Rezerwacja. Status zostaje kodem int jak w starym systemie. */
+/** Krok 3: bez zmian względem poprzedniego kroku. */
 public final class Booking {
     // status: 0 = NEW, 1 = PAID, 2 = USED, 3 = EXPIRED, 4 = CANCELLED
     private final String id;

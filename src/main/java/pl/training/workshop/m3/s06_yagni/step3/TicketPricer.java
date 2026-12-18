@@ -5,12 +5,15 @@ import java.math.BigDecimal;
 import pl.training.workshop.m3.s06_yagni.TicketQuote;
 
 /**
- * Krok 3 (rozwiązanie): Inline Class dla obu reguł i Safe Delete interfejsu
- * PricingRule. Dwie aktualne reguły to dwa nazwane warunki - bez silnika.
- * <p>Czego YAGNI NIE zabrania i co tu zostaje: testów każdej reguły, nazwanych
- * stałych i metod (isMorning, isVip), szwu testowego (cena liczona z danych wejściowych,
- * bez zegara i statycznego stanu). Gdy pojawi się trzecia reguła z innym właścicielem
- * lub konfiguracja od biznesu, wydzielimy abstrakcję wtedy - w małych krokach, pod testami.
+ * Krok 3 (rozwiązanie): Inline Class dla obu reguł i Safe Delete interfejsu {@code PricingRule}.
+ * Dwie aktualne reguły to dwa nazwane warunki, {@link #isMorning} i {@link #isVip}, oraz dwie
+ * stałe. Końcowe zaokrąglenie zniknęło, bo wszystkie kwoty mają już dwa miejsca po przecinku.
+ * <p>Czego YAGNI nie zabrania i co tu zostaje: testy każdej reguły, nazwane stałe i metody, szew
+ * testowy (cena liczona z danych wejściowych, bez zegara i stanu statycznego). To właśnie one
+ * sprawiają, że odłożenie abstrakcji jest bezpieczne.
+ * <p>Kiedy wrócić do abstrakcji: gdy pojawi się trzecia reguła z innym właścicielem albo biznes zechce
+ * sam konfigurować reguły. Wtedy wydzielimy ją w małych krokach, pod testami, w kształcie, który
+ * podyktuje prawdziwe wymaganie.
  */
 public final class TicketPricer {
     private static final BigDecimal MORNING_DISCOUNT = new BigDecimal("5.00");

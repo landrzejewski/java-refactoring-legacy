@@ -5,7 +5,10 @@ import java.util.List;
 import pl.training.workshop.m9.s02_tableownership.step2.sales.PaidBooking;
 import pl.training.workshop.m9.s02_tableownership.step2.sales.Sales;
 
-/** Raport czyta opublikowane dane sprzedaży. Zmiana kolumn w tabeli bookings już go nie zepsuje. */
+/**
+ * Krok 2: raport czyta opublikowane dane sprzedaży ({@code paidBookings}). Zmiana kolumn w tabeli
+ * {@code bookings} już go nie zepsuje, a nowy status opłaconej rezerwacji uwzględni właściciel.
+ */
 public final class Reports {
     private final Sales sales;
 

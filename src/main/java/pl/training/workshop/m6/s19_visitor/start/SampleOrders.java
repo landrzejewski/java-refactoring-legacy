@@ -4,7 +4,12 @@ import java.util.List;
 
 import pl.training.workshop.shared.Money;
 
-/** Start: przykładowe zamówienia (bilety, bar, vouchery). */
+/**
+ * Start: przykładowe zamówienia dla testu ("evening", "voucher", "empty").
+ *
+ * <p>Każdy krok ma własną kopię tej klasy, bo rekordy pozycji są w każdym kroku innymi typami
+ * (w kroku 1 i 2 dostają {@code accept}). Zawartość zamówień jest wszędzie ta sama.
+ */
 public final class SampleOrders {
     public List<OrderItem> find(String code) {
         return switch (code) {

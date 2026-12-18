@@ -2,7 +2,10 @@ package pl.training.workshop.m6.s01_strategy.step3;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: strategia programu standardowego. Bezstanowa - można ją współdzielić. */
+/**
+ * Krok 3: strategia konkretna programu STANDARD - bez zmian od kroku 2. Bez pól, więc
+ * {@link DiscountPrograms} trzyma jedną współdzieloną instancję.
+ */
 public final class StandardDiscount implements DiscountPolicy {
     @Override
     public Money discount(Money base, String ticketType) {

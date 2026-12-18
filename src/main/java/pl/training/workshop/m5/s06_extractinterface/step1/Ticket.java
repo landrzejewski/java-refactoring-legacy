@@ -2,7 +2,11 @@ package pl.training.workshop.m5.s06_extractinterface.step1;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 1: Extract Interface - Ticket implementuje Priceable (tylko price i vatPercent, nie całe API). */
+/**
+ * Krok 1 sceny s06: bilet implementuje rolę {@link Priceable}.
+ *
+ * Doszło tylko {@code implements Priceable} i {@code @Override} nad dwiema metodami. Zachowanie bez zmian.
+ */
 public final class Ticket implements Priceable {
     private final String title;
     private final String seat;

@@ -2,7 +2,13 @@ package pl.training.workshop.m6.s03_typecode.step2;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 2: Move Method - zachowanie zależne od formatu przeniesione do typu Format. */
+/**
+ * Krok 2: Move Method - etykieta, cena bazowa i potrzeba okularów przeniesione do typu {@code Format}.
+ *
+ * <p>Każda stała dostaje swoje dane w konstruktorze, więc nowy format to jedna nowa linia z kompletem danych -
+ * kompilator nie pozwoli pominąć ceny ani kodu. Nie potrzeba podklas: wartości różnią się danymi, a nie algorytmem.
+ * Typ zna też swój kod trwały ({@code code}) - krok 3 pokazuje, kiedy warto to rozdzielić.
+ */
 public enum Format {
     TWO_D(1, "2D", "25.00", false),
     THREE_D(2, "3D", "32.00", true),

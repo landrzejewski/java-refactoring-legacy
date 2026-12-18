@@ -1,6 +1,12 @@
 package pl.training.workshop.m6.s03_typecode.step2;
 
-/** Krok 2: klient pyta obiekt formatu zamiast wykonywać switch. */
+/**
+ * Krok 2: klient pyta obiekt formatu zamiast wykonywać {@code switch}.
+ *
+ * <p>Metody {@code label}, {@code basePrice}, {@code needsGlasses} zniknęły (ich wiedza jest w {@link Format}),
+ * a jednolinijkowe {@code toCsv} zostało wchłonięte przez {@code describe} (Inline Method).
+ * Wynik i zapis CSV bez zmian.
+ */
 public final class ScreeningCsv {
     /** Wiersz "tytuł;kod" - np. "Diuna;3". */
     public String describe(String line) {

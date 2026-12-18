@@ -6,9 +6,12 @@ import pl.training.workshop.m3.s12_cleanarchitecture.Outbox;
 import pl.training.workshop.m3.s12_cleanarchitecture.RowStore;
 
 /**
- * Krok 1: Extract Class - przypadek użycia jako jawna orkiestracja jednego celu:
- * wyceń, zapisz, powiadom. Wejście i wyjście to rekordy. Wciąż zna jednak
- * wiersz Object[] i temat komunikatu (szczegóły techniczne).
+ * Krok 1: Extract Class. Przypadek użycia "zarezerwuj miejsca" jako jawna orkiestracja jednego
+ * celu: sprawdź, wyceń, zapisz, powiadom. Wejście ({@link BookSeatsCommand}) i wyjście
+ * ({@link Booking}) to proste rekordy. Walidacja "brak miejsc" przeszła tu z kontrolera jako
+ * {@link IllegalArgumentException}.
+ * <p>Co zostaje na krok 2: przypadek użycia wciąż zna mechanizmy. Buduje wiersz {@code Object[]} dla
+ * {@link RowStore} i zna temat komunikatu w {@link Outbox}.
  */
 public final class BookSeats {
     private final RowStore db;
@@ -24,7 +27,7 @@ public final class BookSeats {
             throw new IllegalArgumentException("brak miejsc");
         }
         BigDecimal total = price(command);
-        String id = db.insert(
+        String id = db.insert( // wciąż kolumny tabeli w przypadku użycia
                 new Object[] {command.email(), command.format(), command.rows().size(), total});
         outbox.publish("reservation-created", id + ";" + command.email() + ";" + total);
         return new Booking(id, total);

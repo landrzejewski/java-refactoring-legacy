@@ -6,7 +6,10 @@ import pl.training.workshop.m8.s04_shadowlimits.BookingRequest;
 import pl.training.workshop.m8.s04_shadowlimits.Infrastructure;
 import pl.training.workshop.shared.Money;
 
-/** Krok 3 (bez zmian): stara ścieżka rezerwacji - autorytatywna, wykonuje prawdziwe efekty. */
+/**
+ * Krok 3 (bez zmian): stara ścieżka rezerwacji - autorytatywna, wykonuje prawdziwe efekty.
+ * Jej wpisy w dzienniku są wzorcem dla planu kandydata.
+ */
 public final class LegacyBookingFlow {
     private final Infrastructure infra;
 

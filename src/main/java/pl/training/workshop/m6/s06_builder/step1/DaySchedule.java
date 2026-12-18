@@ -4,7 +4,12 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Krok 1: bez zmian - korzeń drzewa: dzień z listą sal. */
+/**
+ * Krok 1: bez zmian - korzeń drzewa: dzień z listą sal.
+ *
+ * <p>Węzły zostają mutowalne celowo: w tym kroku zmieniamy tylko klienta, a nie model.
+ * Z {@code add} korzysta teraz wyłącznie {@link ScheduleBuilder}.
+ */
 public final class DaySchedule {
     private final LocalDate date;
     private final List<Hall> halls = new ArrayList<>();

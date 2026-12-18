@@ -6,7 +6,11 @@ import java.util.List;
 import pl.training.workshop.m6.s12_onemany.TicketData;
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: rozróżnienie zniknęło - grupa jednego biletu zachowuje się jak bilet. */
+/**
+ * Krok 3: rozróżnienie zniknęło - klient zawsze buduje {@link TicketGroup}, także z jednego
+ * biletu. Wynik jest ten sam, bo grupa jednego biletu daje tę samą kwotę co bilet, a potrącenie
+ * i tak jest naliczane raz, w serwisie.
+ */
 public final class CancellationDesk {
     private final RefundService service = new RefundService();
 

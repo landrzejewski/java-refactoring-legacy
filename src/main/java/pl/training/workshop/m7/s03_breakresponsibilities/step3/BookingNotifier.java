@@ -5,7 +5,12 @@ import java.util.Objects;
 import pl.training.workshop.m7.s03_breakresponsibilities.BookingRequest;
 import pl.training.workshop.m7.s03_breakresponsibilities.Outbox;
 
-/** Krok 3: Extract Class - treść i wysyłka powiadomienia mają jednego właściciela. */
+/**
+ * Treść i wysyłka potwierdzenia rezerwacji - właściciel: marketing (krok 3, Extract Class).
+ *
+ * Jedyna klasa, która pisze do Outbox. Dostaje gotowy wynik wyceny (Pricing), więc nie liczy
+ * niczego drugi raz. Tekst wiadomości jest identyczny jak w start.
+ */
 final class BookingNotifier {
     private final Outbox outbox;
 

@@ -6,7 +6,10 @@ import pl.training.workshop.m8.s04_shadowlimits.BookingRequest;
 import pl.training.workshop.m8.s04_shadowlimits.Infrastructure;
 import pl.training.workshop.shared.Money;
 
-/** Start: stara ścieżka rezerwacji (double) - autorytatywna, wykonuje prawdziwe efekty. */
+/**
+ * Start: stara ścieżka rezerwacji (double) - autorytatywna, wykonuje prawdziwe efekty
+ * w kolejności: obciążenie karty, zapis, mail. W mailu podaje kwotę razem z opłatami.
+ */
 public final class LegacyBookingFlow {
     private final Infrastructure infra;
 

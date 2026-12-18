@@ -2,7 +2,12 @@ package pl.training.workshop.m4.s08_movefield.step1;
 
 import java.math.BigDecimal;
 
-/** Wycena miejsca na seansie. */
+/**
+ * Wycena miejsca na seansie: cena bazowa formatu plus dopłata VIP.
+ *
+ * <p>Od kroku 1 czyta próg przez akcesor {@code screening.vipFromRow()}, a nie przez pole.
+ * Nadal jednak sam porównuje rząd z progiem, zamiast zapytać o regułę (to poprawi krok 3).
+ */
 public final class SeatPricer {
     private static final BigDecimal VIP_SURCHARGE = new BigDecimal("10.00");
 

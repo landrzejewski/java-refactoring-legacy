@@ -4,7 +4,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/** Agregat seansu: pamięta tylko to, czego wymagają jego niezmienniki, czyli kto zajmuje które miejsce. */
+/**
+ * Krok 3: agregat seansu z numerem wersji, z którą został wczytany. Reguły są takie same jak w kroku 2.
+ * Wersja nie jest regułą biznesową, tylko informacją dla repozytorium.
+ */
 public final class Screening {
     private static final int ROWS = 3;
     private static final int SEATS_PER_ROW = 4;

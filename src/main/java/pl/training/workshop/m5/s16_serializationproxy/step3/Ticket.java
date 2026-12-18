@@ -1,7 +1,7 @@
 package pl.training.workshop.m5.s16_serializationproxy.step3;
 
 /**
- * Krok 3: bez zmian.
+ * Krok 3 sceny s16: bez zmian.
  */
 public abstract class Ticket {
     private final String title;

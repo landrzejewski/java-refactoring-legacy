@@ -2,8 +2,13 @@ package pl.training.workshop.m5.s03_pushdown.step3;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: stan i operacja VIP żyją tam, gdzie mają sens. */
+/**
+ * Krok 3 sceny s03: stan i operacja VIP mieszkają tam, gdzie mają sens.
+ *
+ * Pole {@code vipUpgraded} i metody VIP przyszły tu z bazy. Dopłata nadal liczona w {@code surcharge()}.
+ */
 public final class StandardTicket extends Ticket {
+    // przeniesione w kroku 3 z Ticket (Push Down Field)
     private boolean vipUpgraded;
 
     public StandardTicket(Money basePrice) {

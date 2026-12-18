@@ -4,7 +4,7 @@ import pl.training.workshop.shared.Money;
 import pl.training.workshop.m5.s15_compatibility.Column;
 
 /**
- * Krok 4: bez zmian.
+ * Krok 4 sceny s15: bez zmian.
  */
 public abstract class Ticket {
     private final String title;

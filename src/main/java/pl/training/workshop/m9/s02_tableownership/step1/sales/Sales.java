@@ -4,7 +4,12 @@ import pl.training.workshop.m9.s02_tableownership.Database;
 import pl.training.workshop.m9.s02_tableownership.Database.Row;
 import pl.training.workshop.m9.s02_tableownership.step1.loyalty.Loyalty;
 
-/** Jedyny moduł, który zmienia tabelę bookings. */
+/**
+ * Krok 1: jedyny moduł, który zmienia tabelę {@code bookings}. Punkty zmienia przez API {@code Loyalty}.
+ *
+ * <p>Kolejność w {@code payWithPoints} jest taka jak w start: najpierw status rezerwacji, potem punkty, na końcu
+ * zmiana rezerwacji. Dzięki temu „za mało punktów” niczego nie zmienia.
+ */
 public final class Sales {
     private final Database database;
     private final Loyalty loyalty;
@@ -27,6 +32,7 @@ public final class Sales {
             return "ERROR: " + booking.text("status");
         }
         booking.set("status", "PAID");
+        // było: odczyt i zapis loyalty_points prosto w sprzedaży
         loyalty.award(booking.text("email"), booking.number("amount"));
         return "PAID " + booking.number("amount");
     }

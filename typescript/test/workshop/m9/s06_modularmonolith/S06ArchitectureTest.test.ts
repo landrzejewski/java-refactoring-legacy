@@ -21,7 +21,13 @@ describe('S06ArchitectureTest', () => {
     expect(map.cycles()).toEqual(['notifications <-> sales']);
   });
 
-  it('step4AllowsOnlyTheseDependencies', () => {
+  it('step3RemovesTheCycleWithEvents', () => {
+    const map = new ModuleMap(scene('step3'));
+    expect(map.tables()).toEqual([]);
+    expect(map.cycles()).toEqual([]);
+  });
+
+    it('step4AllowsOnlyTheseDependencies', () => {
     const map = new ModuleMap(scene('step4'));
     expect(map.dependencies()).toEqual([
       'loyalty -> sales',

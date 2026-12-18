@@ -1,8 +1,10 @@
 package pl.training.workshop.m5.s16_serializationproxy.step2;
 
 /**
- * Krok 2: baza nie jest już Serializable - formatem danych zarządza proxy serializacji w podklasie,
- * więc przyszłe ruchy w hierarchii nie zmienią postaci strumienia.
+ * Krok 2 sceny s16: baza nie jest już {@code Serializable}.
+ *
+ * Formatem danych zarządza proxy serializacji w {@link StudentTicket}, więc przyszłe ruchy pól w tej
+ * hierarchii (Pull Up, Push Down) nie zmienią postaci strumienia.
  */
 public abstract class Ticket {
     private final String title;

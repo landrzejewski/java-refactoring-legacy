@@ -7,7 +7,13 @@ import java.util.TreeMap;
 
 import pl.training.workshop.m3.s07_srp.Sale;
 
-/** Krok 3: aktor - marketing. Zmienia się, gdy marketing zmienia definicję "hitu". */
+/**
+ * Krok 3: sekcja aktora "marketing". Zmienia się, gdy marketing zmienia definicję "hitu" albo listę
+ * liczonych wskaźników.
+ * <p>Przeniesiona bez zmian treści z {@code DailyReport.marketingSection} (pod nazwą {@code render})
+ * razem z {@code popularity}. Remis kwot rozstrzyga kolejność alfabetyczna {@code TreeMap}: wygrywa
+ * pierwszy tytuł, bo zamiana następuje tylko przy kwocie ściśle większej.
+ */
 final class MarketingSection {
     String render(List<Sale> sales) {
         StringBuilder out = new StringBuilder();

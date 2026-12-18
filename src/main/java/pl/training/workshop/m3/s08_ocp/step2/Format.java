@@ -3,8 +3,12 @@ package pl.training.workshop.m3.s08_ocp.step2;
 import java.math.BigDecimal;
 
 /**
- * Krok 2: wiedza o formacie przeniesiona do enuma (Move Method / Replace Conditional
- * with Polymorphism w wersji "dane zamiast gałęzi"). Nowy format = jedna linia tutaj.
+ * Krok 2: wiedza o formacie przeniesiona do enuma. Liczby i teksty z gałęzi {@code switch} są teraz
+ * polami stałych: cena bazowa, informacja, czy format wymaga okularów, i etykieta (Move Field do
+ * typu, który jest właścicielem tych danych).
+ * <p>To odmiana Replace Conditional with Polymorphism, w której warianty różnią się danymi, a nie
+ * algorytmem, więc wystarczą pola zamiast osobnych klas. Od teraz {@code Format} jest jedynym
+ * miejscem, które zna listę formatów.
  */
 public enum Format {
     TWO_D("2D", new BigDecimal("25.00"), false, "2D"),

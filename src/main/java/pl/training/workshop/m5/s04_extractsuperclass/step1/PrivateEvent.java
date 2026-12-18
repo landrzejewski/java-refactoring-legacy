@@ -2,7 +2,9 @@ package pl.training.workshop.m5.s04_extractsuperclass.step1;
 
 import java.time.LocalDateTime;
 
-/** Krok 1: bez zmian - dołączamy klasy pojedynczo, PrivateEvent w następnym kroku. */
+/**
+ * Krok 1 sceny s04: bez zmian. Klasy dołączamy do hierarchii pojedynczo; wynajem w kroku 2.
+ */
 public final class PrivateEvent {
     private final String client;
     private final String hall;

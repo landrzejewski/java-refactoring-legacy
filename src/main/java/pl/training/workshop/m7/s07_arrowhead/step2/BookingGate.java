@@ -6,15 +6,21 @@ import java.util.List;
 import pl.training.workshop.m7.s07_arrowhead.BookingAttempt;
 
 /**
- * Krok 2: odwrócenie najbardziej zewnętrznego warunku - pierwsza guard clause
- * (brak seansu) i usunięcie jednego poziomu else. Test po każdym poziomie.
+ * Krok 2: odwrócenie najbardziej zewnętrznego warunku (pierwsza guard clause).
+ *
+ * Co się zmieniło: "brak seansu" zwracamy od razu na początku decide(), więc zniknął jeden
+ * poziom wcięcia i jeden else. Warunek odwracamy operacją IDE (Invert If Condition),
+ * a nie ręcznie, żeby nie pomylić się na granicy.
+ *
+ * Dlaczego po jednym poziomie: test po każdym odwróconym warunku mówi dokładnie,
+ * który ruch coś zepsuł. Pozostałe poziomy spłaszczamy w kroku 3.
  */
 public final class BookingGate {
     private final List<String> audit = new ArrayList<>();
 
     public String book(BookingAttempt attempt) {
         String result = decide(attempt);
-        audit.add(attempt.email() + " -> " + result);
+        audit.add(attempt.email() + " -> " + result); // efekt na końcu: dotyczy KAŻDEJ ścieżki
         return result;
     }
 

@@ -2,7 +2,11 @@ package pl.training.workshop.m3.s12_cleanarchitecture.step1;
 
 import java.util.List;
 
-/** Krok 1: dane wejściowe przypadku użycia - prosty rekord, bez Map z HTTP. */
+/**
+ * Dane wejściowe przypadku użycia: prosty rekord, a nie {@code Map} z parametrami HTTP. Lista
+ * rzędów jest kopiowana, więc nikt jej potem nie zmieni.
+ * <p>Powstał w kroku 1. Do końca sceny zmienia się tylko jego pakiet.
+ */
 public record BookSeatsCommand(String email, String format, List<Integer> rows) {
     public BookSeatsCommand {
         rows = List.copyOf(rows);

@@ -1,6 +1,15 @@
 package pl.training.workshop.m5.s07_collapsehierarchy.step3;
 
-/** Krok 3 (rozwiązanie): jedna klasa, final. Rozróżnienie IMAX nie było kontraktem, tylko regułą tworzenia. */
+/**
+ * Krok 3 sceny s07 (rozwiązanie): Collapse Hierarchy.
+ *
+ * Co się zmieniło: {@code ImaxHall} usunięta (Safe Delete), a {@code Hall} jest {@code final}, bo nie
+ * ma podklas i nie planujemy nowych. Zostaje nazwa, której używają klienci.
+ *
+ * Kompromis: usunięcie publicznej klasy łamie klientów spoza repozytorium, źródłowo i binarnie. Przed takim
+ * ruchem w bibliotece sprawdza się też konfigurację, adnotacje i {@code ServiceLoader}, bo pusty typ
+ * bywa markerem.
+ */
 public final class Hall {
     private final String name;
     private final int rows;

@@ -2,7 +2,10 @@ package pl.training.workshop.m9.s04_aggregate.start;
 
 import java.util.List;
 
-/** Kasa: pierwsza kopia reguł "miejsce istnieje", "miejsce jest wolne", "najwyżej 6 miejsc na klienta". */
+/**
+ * Kasa: pierwsza kopia reguł „miejsce istnieje”, „miejsce jest wolne” i „najwyżej 6 miejsc na klienta”.
+ * Najpierw sprawdza wszystko, potem zmienia, ale robi to na cudzych, żywych kolekcjach seansu.
+ */
 final class BoxOffice {
     private final Screening screening;
 
@@ -29,6 +32,7 @@ final class BoxOffice {
         if (already + seats.size() > 6) {
             return "ERROR: limit 6 seats";
         }
+        // zmiana stanu seansu z zewnątrz: dwie kolekcje, które muszą zostać zgodne
         screening.getTaken().addAll(seats);
         screening.getReservations().add(new Reservation(id, screening, customer, seats));
         return id + " " + String.join(",", seats);

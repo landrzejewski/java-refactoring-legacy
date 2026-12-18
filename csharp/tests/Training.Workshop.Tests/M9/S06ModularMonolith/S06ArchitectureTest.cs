@@ -27,6 +27,14 @@ public sealed class S06ArchitectureTest
     }
 
     [Fact]
+    public void Step3RemovesTheCycleWithEvents()
+    {
+        var map = MapOf("Step3");
+        Assert.Empty(map.Tables());
+        Assert.Empty(map.Cycles());
+    }
+
+    [Fact]
     public void Step4AllowsOnlyTheseDependencies()
     {
         var map = MapOf("Step4");

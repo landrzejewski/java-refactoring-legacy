@@ -6,6 +6,7 @@ import java.util.Map;
 
 import pl.training.workshop.shared.Money;
 
+/** Krok 2: bez zmian. Nadal publiczne, bo tworzy je {@code CinemaApp}. */
 public final class ScreeningRepository {
     private final Map<String, Screening> rows = new LinkedHashMap<>();
 

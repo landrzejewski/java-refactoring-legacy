@@ -1,6 +1,8 @@
 package pl.training.workshop.m5.s02_pullupfield.step2;
 
-/** Krok 2: bez zmian. */
+/**
+ * Krok 2 sceny s02: bez zmian.
+ */
 public final class StudentTicket extends Ticket {
     private final String seat;
     private final String studentId;

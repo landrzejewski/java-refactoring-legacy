@@ -4,7 +4,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/** Agregat seansu: pamięta tylko to, czego wymagają jego niezmienniki, czyli kto zajmuje które miejsce. */
+/**
+ * Krok 2: agregat seansu pamięta tylko to, czego wymagają jego niezmienniki, czyli kto zajmuje które miejsce.
+ * Limit na klienta liczy z tej mapy, więc nie potrzebuje listy rezerwacji.
+ *
+ * <p>Kompromis: konstruktor jest publiczny, bo repozytorium odtwarza z niego agregat. Ktoś mógłby nim zbudować seans
+ * w stanie łamiącym reguły. W prawdziwym kodzie robi to tylko warstwa dostępu do danych.
+ */
 public final class Screening {
     private static final int ROWS = 3;
     private static final int SEATS_PER_ROW = 4;
@@ -31,6 +37,7 @@ public final class Screening {
                 throw new ReservationRefused("seat taken " + seat);
             }
         }
+        // limit liczony z zajętych miejsc, a nie z listy rezerwacji
         long already = customerBySeat.values().stream().filter(customer::equals).count();
         if (already + seats.size() > LIMIT_PER_CUSTOMER) {
             throw new ReservationRefused("limit " + LIMIT_PER_CUSTOMER + " seats");

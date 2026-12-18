@@ -6,8 +6,13 @@ import pl.training.workshop.m9.s01_packagebymodule.step3.repertoire.Repertoire;
 import pl.training.workshop.m9.s01_packagebymodule.step3.sales.Sales;
 
 /**
- * Krok 3 (rozwiązanie): repozytoria i wewnętrzne rekordy są widoczne tylko w swoim pakiecie, a moduł sam
- * tworzy swoje wnętrze. Granicy pilnuje kompilator, a listy dozwolonych zależności - test architektury.
+ * Krok 3 (rozwiązanie): repozytoria i wewnętrzne rekordy tracą słowo {@code public}, a moduł sam tworzy
+ * swoje wnętrze. {@code CinemaApp} łączy już tylko trzy publiczne klasy.
+ *
+ * <p>Granicy pilnują dwa mechanizmy: kompilator (widoczność pakietowa, więc z innego pakietu nie da się nawet
+ * utworzyć {@code LoyaltyRepository}) i S01ArchitectureTest (lista dozwolonych typów obcych modułów, więc nowy import
+ * wymaga zmiany testu). Pułapka: widoczność pakietowa w Javie nie obejmuje podpakietów. Gdy moduł urośnie
+ * i podzieli się na podpakiety, zostanie tylko test albo JPMS.
  */
 public final class CinemaApp implements CinemaApi {
     private final Repertoire repertoire = new Repertoire();

@@ -6,8 +6,14 @@ import java.time.LocalTime;
 import pl.training.workshop.m4.s06_inlinemethod.Ticket;
 
 /**
- * Start: cennik kasy. Dwa pośredniki bez znaczenia (base, addFee) i jeden hak
- * nadpisywany w OnlineTicketPricing (bookingFee). Wszystkie trzy "wyglądają" na trywialne.
+ * Start: cennik kasy. total składa cenę biletu i opłatę rezerwacyjną.
+ *
+ * <p>Co boli: w klasie jest kilka bardzo krótkich metod, przez które trzeba "przeskakiwać", żeby
+ * zobaczyć, co naprawdę liczy total. Część z nich tylko przekazuje wywołanie dalej i nie dodaje
+ * żadnego znaczenia.
+ *
+ * <p>Na co patrzeć, zanim cokolwiek wkleisz (Inline Method): czy metoda jest prywatna, ile ma wywołań
+ * i czy ktoś ją nadpisuje. Klasa nie jest final, a w pakiecie jest podklasa OnlineTicketPricing.
  */
 public class TicketPricing {
     private static final BigDecimal MORNING_REDUCTION = new BigDecimal("5.00");

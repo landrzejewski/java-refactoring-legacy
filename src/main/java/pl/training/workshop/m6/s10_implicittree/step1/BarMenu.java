@@ -4,7 +4,15 @@ import java.util.List;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 1: BarMenu bez zmian - Composite i mapper powstają obok, porównywane testem różnicowym. */
+/**
+ * Krok 1: {@code BarMenu} bez zmian względem start.
+ *
+ * <p>Obok powstał jawny Kompozyt ({@link MenuItem}, {@link Product}, {@link Combo}) i mapper
+ * ze starego formatu ({@link MenuMapper}). Nikt jeszcze z nich nie korzysta w kodzie
+ * produkcyjnym - zgodność obu reprezentacji sprawdza test różnicowy
+ * ({@code S10DifferentialTest.compositeFromMapperMatchesLegacyAlready}) na 500 losowych drzewach.
+ * Dopiero gdy jest zielony, przełączamy operacje po jednej.
+ */
 public final class BarMenu {
     public Money price(List<?> combo) {
         requireName(combo);

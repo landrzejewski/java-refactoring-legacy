@@ -5,7 +5,10 @@ import pl.training.workshop.m9.s01_packagebymodule.step3.repertoire.Repertoire;
 import pl.training.workshop.m9.s01_packagebymodule.step3.repertoire.ScreeningOffer;
 import pl.training.workshop.shared.Money;
 
-/** Publiczne API sprzedaży. Zna sąsiadów tylko przez ich API. */
+/**
+ * Krok 3: jedyna publiczna klasa sprzedaży. Treść {@code sell} jest taka sama jak w kroku 2, zmieniło się tylko
+ * to, że {@code SaleRepository} powstaje wewnątrz modułu, a nie w {@code CinemaApp}.
+ */
 public final class Sales {
     private final Repertoire repertoire;
     private final Loyalty loyalty;

@@ -3,7 +3,10 @@ package pl.training.workshop.m3.s06_yagni.start;
 import java.math.BigDecimal;
 import java.util.Map;
 
-/** Start: plugin "miejsce VIP +10.00". */
+/**
+ * Start: plugin "miejsce VIP +10.00". Priorytet 20 i rzutowania z mapy kontekstu istnieją tylko
+ * dlatego, że wymaga tego silnik.
+ */
 public final class VipRule implements PricingRule {
     @Override
     public int priority() {

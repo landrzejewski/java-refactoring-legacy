@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Właściciel danych o rezerwacjach. */
+/** Krok 3: bez zmian względem poprzedniego kroku. */
 final class BookingRepository {
     private final Map<String, Booking> bookings = new LinkedHashMap<>();
     private int sequence = 1;

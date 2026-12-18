@@ -5,8 +5,9 @@ import java.util.Objects;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: bez zmian - nadklasa nadal nie zna ceny ani etykiety.
- * Każda podklasa ma własne {@code price()} i własne {@code label()} - trzy teksty, jedno zachowanie.
+ * Krok 1 sceny s01: bez zmian w tej klasie.
+ *
+ * Baza nadal nie zna ceny ani etykiety. W tym kroku przygotowujemy tylko podklasy do Pull Up.
  */
 public abstract class Ticket {
     private final String title;

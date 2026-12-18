@@ -9,7 +9,11 @@ import org.junit.jupiter.api.TestFactory;
 import pl.training.workshop.shared.Money;
 import pl.training.workshop.support.Scene;
 
-/** Tabela decyzji programu zniżek: każda gałąź, typ nieznany, program nieznany i null. */
+/**
+ * Tabela decyzji programu zniżek: każda gałąź, typ nieznany, program nieznany, null i ujemna cena
+ * przy znanym programie. Kombinacja "ujemna cena + nieznany program" celowo tu nie występuje:
+ * krok 3 zmienia dla niej kolejność błędów, co dokumentuje {@code S01SolutionTest}.
+ */
 final class S01EquivalenceTest {
     @TestFactory
     Stream<DynamicTest> everyStepPricesTheSame() {
@@ -31,6 +35,8 @@ final class S01EquivalenceTest {
                 .expect("nieznany program", request("25.00", "N", "BLACK_FRIDAY"),
                         "ERROR: unknown program: BLACK_FRIDAY")
                 .expect("program null", request("25.00", "N", null), "ERROR: program must not be null")
+                .expect("ujemna cena, znany program", request("-1.00", "N", "STANDARD"),
+                        "ERROR: base price must not be negative")
                 .tests();
     }
 

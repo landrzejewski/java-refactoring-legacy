@@ -1,5 +1,5 @@
 package pl.training.workshop.m9.s06_modularmonolith.step3.sales;
 
-/** Opublikowany odczyt sprzedaży: opłacona albo wykorzystana rezerwacja, widziana oczami raportów. */
+/** Model opublikowany sprzedaży dla raportów. */
 public record SoldTickets(String screeningId, int tickets, double ticketsSum, double total) {
 }

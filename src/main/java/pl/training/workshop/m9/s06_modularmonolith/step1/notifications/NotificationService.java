@@ -1,8 +1,12 @@
 package pl.training.workshop.m9.s06_modularmonolith.step1.notifications;
 
+// powiadomienia zależą od sprzedaży tylko przez format kwot, a sprzedaż od powiadomień: cykl
 import pl.training.workshop.m9.s06_modularmonolith.step1.sales.Formats;
 
-/** Treść powiadomień i statyczny LegacyMailer. */
+/**
+ * Krok 1: przeniesione do modułu powiadomień bez zmian. Import {@code sales.Formats} zamyka cykl
+ * z modułem sprzedaży, który woła tę klasę.
+ */
 public final class NotificationService {
     public void bookingCreated(String email, String bookingId, String title, String[] seats, double total) {
         LegacyMailer.send(email, "Rezerwacja " + bookingId,

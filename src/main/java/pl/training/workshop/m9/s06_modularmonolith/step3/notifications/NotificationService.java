@@ -9,7 +9,13 @@ import pl.training.workshop.m9.s06_modularmonolith.step3.sales.SalesEvent.Paymen
 import pl.training.workshop.m9.s06_modularmonolith.step3.sales.SalesEvent.TicketsPaid;
 import pl.training.workshop.m9.s06_modularmonolith.step3.shared.Formats;
 
-/** Zamienia zdarzenia sprzedaży na maile i SMS-y. Liczbę punktów do treści maila podaje program lojalnościowy. */
+/**
+ * Krok 3: zamienia zdarzenia sprzedaży na maile i SMS-y. {@code switch} po zapieczętowanym typie nie ma
+ * gałęzi {@code default}, więc nowe zdarzenie bez obsługi nie skompiluje się.
+ *
+ * <p>Zależność od {@code Loyalty} jest uczciwa: treść maila zawiera liczbę punktów, a regułę ich liczenia zna tylko
+ * program lojalnościowy.
+ */
 public final class NotificationService {
     private final Loyalty loyalty;
 

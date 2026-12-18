@@ -7,9 +7,15 @@ import pl.training.workshop.m4.s03_magicnumbers.Order;
 import pl.training.workshop.m4.s03_magicnumbers.Ticket;
 
 /**
- * Krok 2: Replace Magic Numbers - progi i współczynniki reguł. Trzy "dziesiątki" dostają TRZY
- * różne stałe (VIP_FROM_ROW, GROUP_MIN_TICKETS, AMOUNT_PER_LOYALTY_POINT), bo zmieniają się
- * z różnych powodów. Nazwa opisuje rolę, nie wartość - żadnego TEN.
+ * Krok 2: Replace Magic Literal dla progów i współczynników reguł: MORNING_ENDS_AT_HOUR,
+ * VIP_FROM_ROW, GROUP_MIN_TICKETS, GROUP_PRICE_FACTOR, AMOUNT_PER_LOYALTY_POINT.
+ *
+ * <p>Co się zmieniło: trzy liczby 10 (rząd VIP, próg grupy, złotówki za punkt) dostały TRZY różne stałe,
+ * a dopłata VIP 10.00 ma swoją z kroku 1. To cztery decyzje, które dziś przypadkiem mają tę samą
+ * wartość. Gdy IDE zapyta o zastąpienie wszystkich wystąpień 10, odpowiedź brzmi "nie".
+ * Nazwa opisuje rolę (GROUP_MIN_TICKETS), a nie wartość (TEN).
+ *
+ * <p>Bez zmian: wynik. Co zostaje: stawki zniżek 0.25, 0.30, 0.40 (krok 3).
  */
 public final class OrderPricer {
     private static final BigDecimal BASE_PRICE_2D = new BigDecimal("25.00");
@@ -21,9 +27,9 @@ public final class OrderPricer {
     private static final BigDecimal NO_FEE = new BigDecimal("0.00");
     private static final int MORNING_ENDS_AT_HOUR = 12;
     private static final int VIP_FROM_ROW = 10;
-    private static final int GROUP_MIN_TICKETS = 10;
+    private static final int GROUP_MIN_TICKETS = 10; // ta sama wartość co VIP_FROM_ROW, ale inna decyzja
     private static final BigDecimal GROUP_PRICE_FACTOR = new BigDecimal("0.90");
-    private static final BigDecimal AMOUNT_PER_LOYALTY_POINT = BigDecimal.TEN;
+    private static final BigDecimal AMOUNT_PER_LOYALTY_POINT = BigDecimal.TEN; // zł za punkt, nie "dziesięć"
 
     public String summary(Order o) {
         BigDecimal tickets = BigDecimal.ZERO;

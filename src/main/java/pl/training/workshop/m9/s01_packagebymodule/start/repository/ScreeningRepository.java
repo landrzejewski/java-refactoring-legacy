@@ -7,6 +7,10 @@ import java.util.Map;
 import pl.training.workshop.m9.s01_packagebymodule.start.model.Screening;
 import pl.training.workshop.shared.Money;
 
+/**
+ * Seanse z danymi startowymi. Publiczne {@code find} i {@code save} pozwalają każdemu serwisowi zmienić liczbę
+ * wolnych miejsc bez pytania repertuaru.
+ */
 public final class ScreeningRepository {
     private final Map<String, Screening> rows = new LinkedHashMap<>();
 

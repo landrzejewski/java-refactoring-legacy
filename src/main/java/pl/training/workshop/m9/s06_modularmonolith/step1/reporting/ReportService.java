@@ -11,7 +11,7 @@ import pl.training.workshop.m9.s06_modularmonolith.step1.sales.Booking;
 import pl.training.workshop.m9.s06_modularmonolith.step1.sales.BookingRepository;
 import pl.training.workshop.m9.s06_modularmonolith.step1.sales.Formats;
 
-/** Raport dzienny i rozliczenie z dystrybutorem. */
+/** Krok 1: raporty jako moduł, kod bez zmian. Nadal czytają seanse wprost z {@code LegacyDb}. */
 public final class ReportService {
     private final BookingRepository bookings;
 

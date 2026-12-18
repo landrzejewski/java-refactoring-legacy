@@ -3,13 +3,17 @@ package pl.training.workshop.m5.s04_extractsuperclass.step2;
 import java.time.LocalDateTime;
 
 /**
- * Krok 2: PrivateEvent extends HallBooking - zduplikowane pola i akcesory usunięte.
- * Konstruktor i fabryka rental(...) zachowane: konstruktory nie są dziedziczone, każdą sygnaturę pilnujemy sami.
+ * Krok 2 sceny s04: wynajem dołącza do {@link HallBooking}.
+ *
+ * Co się zmieniło: zduplikowane pola i akcesory zniknęły, konstruktor woła {@code super(...)}.
+ * Co bez zmian: publiczny konstruktor i fabryka {@code rental(...)}. Konstruktory nie są dziedziczone,
+ * więc każdą publiczną sygnaturę trzeba zachować świadomie.
  */
 public final class PrivateEvent extends HallBooking {
     private final String client;
 
     public PrivateEvent(String client, String hall, LocalDateTime start, int minutes) {
+        // zmienione w kroku 2: wspólne pola ustawia konstruktor nadklasy
         super(hall, start, minutes);
         this.client = client;
     }

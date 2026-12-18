@@ -1,6 +1,9 @@
 package pl.training.workshop.m6.s03_typecode.step3;
 
-/** Krok 3: CSV rozmawia z mapperem, reszta kodu wyłącznie z typem Format. */
+/**
+ * Krok 3: CSV rozmawia z mapperem {@link FormatCodes} przy odczycie i zapisie, reszta kodu wyłącznie z typem {@link Format}.
+ * Liczby 1, 2, 3 występują już tylko w mapperze.
+ */
 public final class ScreeningCsv {
     /** Wiersz "tytuł;kod" - np. "Diuna;3". */
     public String describe(String line) {

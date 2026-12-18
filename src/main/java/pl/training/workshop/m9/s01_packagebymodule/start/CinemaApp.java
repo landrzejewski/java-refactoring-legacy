@@ -9,8 +9,13 @@ import pl.training.workshop.m9.s01_packagebymodule.start.service.RepertoireServi
 import pl.training.workshop.m9.s01_packagebymodule.start.service.SalesService;
 
 /**
- * Start: pakiety według warstw technicznych (model, repository, service). Widać, jakich technik używa
- * aplikacja, ale nie widać, co robi. Każda zmiana biznesowa dotyka wszystkich trzech pakietów.
+ * Start: pakiety według warstw technicznych ({@code model}, {@code repository}, {@code service}). Z nazw pakietów
+ * widać, jakich technik używa aplikacja, ale nie widać, co robi: repertuar, sprzedaż i program lojalnościowy są
+ * rozsmarowane po wszystkich trzech pakietach.
+ *
+ * <p>Gdzie patrzeć: konstruktor przekazuje {@code SalesService} repozytoria dwóch innych obszarów. Każda zmiana
+ * biznesowa (np. nowa reguła punktów) dotyka kilku pakietów, a mapa zależności {@code service -> repository -> model}
+ * wygląda porządnie, choć nic nie mówi o tym, kto od kogo naprawdę zależy.
  */
 public final class CinemaApp implements CinemaApi {
     private final RepertoireService repertoire;

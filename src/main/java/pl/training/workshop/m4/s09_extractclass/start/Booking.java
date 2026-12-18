@@ -4,8 +4,17 @@ import java.math.BigDecimal;
 import java.util.Locale;
 
 /**
- * Start: rezerwacja, która wie wszystko - o kliencie (imię, e-mail, telefon i ich formatowanie)
- * i o płatności (karta, status, maskowanie). Trzy powody zmiany w jednej klasie.
+ * Start: rezerwacja, która wie wszystko: o kliencie (imię, e-mail, telefon i ich formatowanie),
+ * o płatności (karta, status, maskowanie) i o sobie samej (id, kwota).
+ *
+ * <p>Co boli: siedem pól i trzy powody zmiany w jednej klasie. Zmiana formatu numeru telefonu,
+ * zmiana zasad płatności (np. wymagania PCI) i zmiana samej rezerwacji to trzy różne osoby,
+ * które edytują ten sam plik. Pola z przedrostkiem customer i para cardNumber, paymentStatus
+ * to grupy, które zmieniają się razem i są używane razem.
+ *
+ * <p>Na co patrzeć: które pola i metody tworzą spójną grupę (slajd 4.6) i czy po wydzieleniu
+ * nowa klasa będzie miała własne zachowanie, czy tylko dane. Publiczne API rezerwacji
+ * (konstruktor, contact, pay, isPaid, summary) jest kontraktem testu.
  */
 public final class Booking {
     private final String id;

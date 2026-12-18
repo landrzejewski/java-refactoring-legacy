@@ -5,10 +5,13 @@ import java.math.BigDecimal;
 import pl.training.workshop.m8.s03_parallelrun.TicketQuery;
 import pl.training.workshop.shared.Money;
 
-/** Krok 4 (bez zmian): stary kalkulator - w trybie SHADOW jego wynik jest autorytatywny. */
+/**
+ * Krok 4 (bez zmian): stary kalkulator - autorytatywny w trybach LEGACY i SHADOW.
+ * Zostaje jako natychmiastowe wycofanie, dopóki ktoś nie usunie go po okresie w trybie CANDIDATE.
+ */
 public final class LegacyPriceCalculator {
     public Money price(TicketQuery q) {
-        double p = 0;
+        double p = 0; // nieznany format (np. 4DX) zostaje z ceną 0.00 - nikt tego nie zgłasza
         if (q.format().equals("2D")) {
             p = 25.00;
         } else if (q.format().equals("3D")) {

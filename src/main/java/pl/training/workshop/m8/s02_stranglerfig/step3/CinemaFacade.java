@@ -6,8 +6,14 @@ import pl.training.workshop.m8.s02_stranglerfig.BookingLedger;
 import pl.training.workshop.m8.s02_stranglerfig.CinemaApi;
 
 /**
- * Krok 3: przejęcie kolejnej ścieżki - raport obsługuje ReportModule. LegacyCinema
- * nie ma już żadnego ruchu, ale nadal jest w kodzie (okno wycofania).
+ * Krok 3: przejęcie kolejnej ścieżki - raport obsługuje {@link ReportModule}.
+ * <p>
+ * Co się zmieniło: {@code report} trafia do pola {@code reports}, a pole {@code legacy} zniknęło,
+ * bo stary system nie obsługuje już żadnej operacji. {@link #routes()} zwraca {@code new} dla obu.
+ * Co bez zmian: tekst raportu co do znaku.
+ * <p>
+ * {@code LegacyCinema} zostaje w repozytorium na czas okna wycofania. Gdyby nowy raport zawiódł,
+ * powrót to przywrócenie pola i jednej linii w {@code report}.
  */
 public final class CinemaFacade implements CinemaApi {
     private final BookingModule bookings;
@@ -25,7 +31,7 @@ public final class CinemaFacade implements CinemaApi {
 
     @Override
     public String report() {
-        return reports.report();
+        return reports.report(); // przejęte w tym kroku
     }
 
     /** Żywa dokumentacja routingu: kto obsługuje którą operację. */

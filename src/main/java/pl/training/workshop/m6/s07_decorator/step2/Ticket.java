@@ -3,7 +3,12 @@ package pl.training.workshop.m6.s07_decorator.step2;
 import pl.training.workshop.m6.s07_decorator.TicketOrder;
 import pl.training.workshop.shared.Money;
 
-/** Krok 2: flaga insurance usunięta z rdzenia - zajmuje się nią dekorator Insurance. */
+/**
+ * Krok 2: z rdzenia zniknęła flaga {@code insurance} razem z jej warunkiem w {@link #price()}
+ * i członem w {@link #description()}. Tym dodatkiem zajmuje się teraz dekorator {@link Insurance}.
+ *
+ * <p>Zostają flagi {@code vip} i {@code glasses} - przenosi je krok 3.
+ */
 public final class Ticket implements PricedTicket {
     private final String title;
     private final String format;

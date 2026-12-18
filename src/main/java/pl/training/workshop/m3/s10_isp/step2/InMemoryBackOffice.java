@@ -9,9 +9,12 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * Krok 2 (rozwiązanie): gruby interfejs usunięty (Safe Delete po przepięciu użyć).
- * Implementacja realizuje trzy role klientów; zmiana ceny to zwykła metoda
- * klasy - jej jedynym klientem jest konfiguracja, więc nie potrzebuje interfejsu.
+ * Krok 2 (rozwiązanie): gruby interfejs usunięty (Safe Delete), a implementacja realizuje wprost
+ * trzy role klientów: {@link TicketSales}, {@link SalesFigures}, {@link ScreeningSchedule}.
+ * <p>Zmiana ceny to zwykła metoda publiczna klasy, bez interfejsu: jej jedynym klientem jest
+ * konfiguracja, więc interfejs niczego by nie chronił.
+ * <p>Sprzężenie kasy z zapleczem nie znikło. Zmieniło się w zależność od węższego, stabilniejszego
+ * kontraktu. Implementacja nadal jest jedna.
  */
 public final class InMemoryBackOffice implements TicketSales, SalesFigures, ScreeningSchedule {
     private final Map<String, String> activeTickets = new LinkedHashMap<>();

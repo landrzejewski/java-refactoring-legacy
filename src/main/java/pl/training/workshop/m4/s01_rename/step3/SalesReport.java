@@ -8,10 +8,16 @@ import java.util.TreeMap;
 import pl.training.workshop.m4.s01_rename.Sale;
 
 /**
- * Krok 3: Rename komponentów wiersza t, n, d -> title, tickets, revenue.
- * Nagłówek CSV był wyliczany refleksją z nazw Javy, więc sam Rename zmieniłby plik
- * dla dystrybutora. Dlatego odcinamy kontrakt zewnętrzny od nazw w kodzie:
- * jawny nagłówek i jawny wiersz.
+ * Krok 3: Rename komponentów wiersza t, n, d na title, tickets, revenue, ale dopiero po odcięciu
+ * formatu CSV od nazw w Javie.
+ *
+ * <p>Co się zmieniło: nagłówek nie jest już liczony refleksją z nazw komponentów, tylko jest jawną
+ * stałą CSV_HEADER, a row() skleja wiersz jawnie. Dopiero po tym ruchu Rename komponentów niczego
+ * nie zmienia w pliku dla dystrybutora. Bez odcięcia nagłówek zmieniłby się na title;n;d.
+ *
+ * <p>Bez zmian: cały CSV (także nagłówek t;n;d) i delegat calc2.
+ * Koszt: nową kolumnę trzeba dopisać w dwóch miejscach (CSV_HEADER i row), bo refleksja nie zrobi
+ * tego za nas. To świadomy wybór: format pliku zmienia się tylko jawną decyzją.
  */
 public final class SalesReport {
     /** Nagłówek uzgodniony z dystrybutorem - kontrakt zewnętrzny, NIE nazwy pól w Javie. */

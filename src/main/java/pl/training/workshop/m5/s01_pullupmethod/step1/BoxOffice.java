@@ -2,7 +2,9 @@ package pl.training.workshop.m5.s01_pullupmethod.step1;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 1: bez zmian - klient nadal zna konkretne klasy. */
+/**
+ * Krok 1 sceny s01: bez zmian. Klient nadal zna konkretne klasy biletów.
+ */
 public final class BoxOffice {
     public String label(String kind, String title, Money basePrice) {
         return switch (kind) {

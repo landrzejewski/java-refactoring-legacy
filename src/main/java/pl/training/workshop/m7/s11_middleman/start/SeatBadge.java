@@ -2,7 +2,12 @@ package pl.training.workshop.m7.s11_middleman.start;
 
 import java.util.Objects;
 
-/** Klient 1: plakietka z liczbą wolnych miejsc. Korzysta z pośrednika. */
+/**
+ * Klient 1: plakietka z liczbą wolnych miejsc. Korzysta z pośrednika CinemaFacade.
+ *
+ * Polega na tym, że pośrednik zwraca 0 dla nieznanego seansu: wtedy pokazuje "WYPRZEDANE"
+ * i nie pyta już o tytuł ani format.
+ */
 public final class SeatBadge {
     private final CinemaFacade cinema;
 

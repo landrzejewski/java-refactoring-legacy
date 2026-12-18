@@ -2,7 +2,12 @@ package pl.training.workshop.m7.s10_booleanparameter.step2;
 
 import java.util.Objects;
 
-/** Klient 1 (jeszcze niezmigrowany): kompilator ostrzega o użyciu przestarzałego book(). */
+/**
+ * Klient 1 (jeszcze niezmigrowany): aplikacja mobilna, zawsze online, okulary z kina.
+ *
+ * Woła przestarzałe book(..., true, false), więc kompilator zgłasza ostrzeżenie [deprecation].
+ * Lista takich ostrzeżeń to lista klientów do migracji w kroku 3.
+ */
 public final class MobileApp {
     private final TicketService tickets;
 

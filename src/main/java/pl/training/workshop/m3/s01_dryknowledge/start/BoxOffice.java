@@ -7,10 +7,18 @@ import java.time.LocalTime;
 import pl.training.workshop.m3.s01_dryknowledge.Ticket;
 
 /**
- * Start: reguła ceny biletu (cena formatu, zniżka typu, seans poranny) jest zapisana
- * DWA razy - w sprzedaży i w zwrocie. Tekst jest inny (switch kontra if i mnożniki),
- * więc detektor duplikatów w IDE nic nie znajdzie, ale wiedza jest ta sama:
- * zmiana zniżki studenckiej wymaga zgodnej edycji dwóch miejsc.
+ * Start: kasa, która sprzedaje bilety ({@link #sell}) i przyjmuje zwroty ({@link #refund}).
+ * <p>Problem: reguła "ile kosztuje bilet" (cena formatu, zniżka dla typu biletu, rabat za seans
+ * poranny) jest w tej klasie zapisana dwa razy. Raz w {@code sell}, raz na początku {@code refund}.
+ * Obie kopie wyglądają zupełnie inaczej: dwa {@code switch} i procent kontra łańcuch {@code if} i
+ * mnożniki, {@code getHour() < 12} kontra {@code isBefore(NOON)}. Dlatego detektor duplikatów w IDE
+ * nic tu nie znajdzie, choć wiedza jest ta sama.
+ * <p>Dlaczego to boli: gdy zmieni się zniżka studencka, trzeba zgodnie poprawić oba miejsca.
+ * Pominięcie jednego nie da błędu kompilacji. Klient dostanie wtedy zwrot policzony od innej ceny
+ * niż ta, którą zapłacił.
+ * <p>Gdzie patrzeć: porównaj blok pod komentarzem "ile kosztował bilet" w {@code refund} z całym
+ * {@code sell}. Zadaj pytanie: czy te dwa fragmenty zmieniają się razem i z tego samego powodu?
+ * Reguły samego zwrotu (próg 24 h, 50%, potrącenie 3.00) to osobna wiedza.
  */
 public final class BoxOffice {
     public BigDecimal sell(Ticket ticket) {

@@ -6,10 +6,16 @@ import java.io.Serial;
 import java.io.Serializable;
 
 /**
- * Krok 2: Serialization Proxy (Effective Java) - do strumienia trafia płaski record SerializedForm,
- * a odczyt przechodzi przez publiczny konstruktor. Hierarchia klasy przestaje być formatem danych.
- * serialVersionUID = 2L to świadoma deklaracja nowego formatu: stare bajty są odrzucane głośno
- * (InvalidClassException) zamiast po cichu gubić pola - ich migracja to osobne zadanie.
+ * Krok 2 sceny s16: Serialization Proxy (Bloch, "Effective Java", Item 90).
+ *
+ * Co się zmieniło: {@code writeReplace()} podstawia do strumienia płaski rekord {@code SerializedForm}
+ * z trzema napisami, a jego {@code readResolve()} odtwarza bilet przez publiczny konstruktor.
+ * {@code readObject(...)} odrzuca każdy strumień, który próbowałby zbudować bilet z pominięciem
+ * {@code SerializedForm}. Hierarchia klasy przestaje być formatem danych.
+ *
+ * {@code serialVersionUID = 2L} to świadoma deklaracja nowego formatu. Zmiana zachowania (zamierzona):
+ * stare dane są odrzucane głośno ({@code InvalidClassException}) zamiast czytane z utratą pól.
+ * Ich migracja (czytnik v1 albo konwersja offline) to osobne zadanie.
  */
 public final class StudentTicket extends Ticket implements Serializable {
     @Serial
@@ -27,11 +33,13 @@ public final class StudentTicket extends Ticket implements Serializable {
     }
 
     @Serial
+    // dodane w kroku 2: do strumienia trafia SerializedForm, nie StudentTicket
     private Object writeReplace() {
         return new SerializedForm(title(), seat(), studentId);
     }
 
     @Serial
+    // strażnik: nikt nie odczyta biletu z pominięciem SerializedForm
     private void readObject(ObjectInputStream in) throws InvalidObjectException {
         throw new InvalidObjectException("StudentTicket czytamy tylko przez SerializedForm");
     }

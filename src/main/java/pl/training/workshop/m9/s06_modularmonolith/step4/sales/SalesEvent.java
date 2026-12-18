@@ -1,6 +1,6 @@
 package pl.training.workshop.m9.s06_modularmonolith.step4.sales;
 
-/** Zdarzenia sprzedaży dla innych modułów. Opisują fakty i zawierają wszystkie dane potrzebne odbiorcom. */
+/** Zdarzenia sprzedaży: część publicznego API modułu, obok {@code BookingService} i {@code SoldTickets}. */
 public sealed interface SalesEvent {
     String bookingId();
 

@@ -3,7 +3,10 @@ package pl.training.workshop.m8.s02_stranglerfig.step3;
 import pl.training.workshop.m8.s02_stranglerfig.BookingLedger;
 import pl.training.workshop.shared.Money;
 
-/** Krok 3 (bez zmian): nowy moduł rezerwacji - Money, nazwane reguły, wspólna baza z legacy. */
+/**
+ * Krok 3 (bez zmian od kroku 2): nowy moduł rezerwacji - Money, nazwane stałe, zapis do
+ * wspólnej bazy w formacie zgodnym z legacy.
+ */
 public final class BookingModule {
     private static final Money ONLINE_FEE = Money.of("2.00");
     private static final int GROUP_SIZE = 10;
@@ -32,7 +35,7 @@ public final class BookingModule {
         return switch (format) {
             case 1 -> Money.of("25.00");
             case 2 -> Money.of("32.00");
-            default -> Money.of("40.00");
+            default -> Money.of("40.00"); // jak w legacy: każdy inny kod to IMAX
         };
     }
 }

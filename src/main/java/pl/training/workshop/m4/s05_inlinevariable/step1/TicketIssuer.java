@@ -8,8 +8,12 @@ import java.util.Locale;
 import pl.training.workshop.m4.s05_inlinevariable.Ticket;
 
 /**
- * Krok 1: Inline Variable {@code label} - czyste wyrażenie użyte raz; nazwa nic nie dodaje,
- * bo parametr rekordu Ticket i tak nazywa się label.
+ * Krok 1: Inline Variable (⌥⌘N) dla label.
+ *
+ * <p>Co się zmieniło: wyrażenie etykiety trafiło wprost do konstruktora Ticket. Jest czyste i użyte raz,
+ * a parametr rekordu i tak nazywa się label, więc zmienna nic nie dodawała.
+ * Bez zmian: numery, czasy i etykiety biletów. Pięć pozostałych zmiennych zostaje.
+ * Co dalej: holdUntil (krok 2) i price (krok 3, wymaga ruchu przygotowawczego).
  */
 public final class TicketIssuer {
     private static final Duration HOLD = Duration.ofMinutes(15);

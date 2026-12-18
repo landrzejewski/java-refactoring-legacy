@@ -3,7 +3,7 @@ package pl.training.workshop.m9.s06_modularmonolith.step1.payments;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Bramka płatności starego systemu. Karty kończące się na 0000 są odrzucane. */
+/** Krok 1: bramka płatności jako osobny moduł. Statyczne API zostaje: zmiana na interfejs to osobny krok. */
 public final class LegacyPaymentGateway {
     public static final List<String> CHARGES = new ArrayList<>();
 

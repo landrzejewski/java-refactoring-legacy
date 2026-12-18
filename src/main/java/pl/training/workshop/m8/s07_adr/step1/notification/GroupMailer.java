@@ -3,7 +3,7 @@ package pl.training.workshop.m8.s07_adr.step1.notification;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Krok 1 (bez zmian): powiadomienia - wołane już tylko przez warstwę aplikacji. */
+/** Krok 1 (bez zmian): powiadomienia - wołane już tylko przez warstwę aplikacji, nie przez cennik. */
 public final class GroupMailer {
     private final List<String> sent = new ArrayList<>();
 

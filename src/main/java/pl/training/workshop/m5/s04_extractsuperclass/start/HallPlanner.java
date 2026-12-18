@@ -4,7 +4,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Start: trzy pętle i trzy kopie warunku kolizji, bo seans i wynajem nie mają wspólnego typu. */
+/**
+ * Stan wyjściowy sceny s04: wyszukiwanie kolizji w salach.
+ *
+ * Trzy pętle (seans z seansem, seans z wynajmem, wynajem z wynajmem) i trzy kopie warunku kolizji,
+ * bo nie ma typu, który obejmowałby oba rodzaje rezerwacji. Kolizja to ta sama sala i nakładające
+ * się przedziały czasu; styk (koniec 20:00, początek 20:00) to nie kolizja.
+ */
 public final class HallPlanner {
     public List<String> conflicts(List<Screening> screenings, List<PrivateEvent> events) {
         List<String> result = new ArrayList<>();
@@ -18,6 +24,7 @@ public final class HallPlanner {
                 }
             }
         }
+        // druga kopia tego samego warunku, tylko dla innej pary typów
         for (Screening a : screenings) {
             for (PrivateEvent b : events) {
                 if (a.hall().equals(b.hall())

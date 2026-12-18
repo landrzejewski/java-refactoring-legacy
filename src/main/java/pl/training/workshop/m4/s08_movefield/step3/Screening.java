@@ -1,9 +1,14 @@
 package pl.training.workshop.m4.s08_movefield.step3;
 
 /**
- * Krok 3 (rozwiązanie): aktualizacja odczytów. Reguła "rząd >= próg" trafiła do Hall.isVip,
- * SeatPricer pyta o VIP-owość zamiast czytać surowy próg, a przejściowy akcesor
- * {@code Screening.vipFromRow()} został usunięty (Safe Delete). Jedno źródło prawdy.
+ * Krok 3 (rozwiązanie): aktualizacja odczytów i usunięcie akcesora przejściowego.
+ *
+ * <p>Co się zmieniło: reguła "rząd co najmniej równy progowi" przeszła do Hall.isVip, a Screening.isVip
+ * tylko pyta salę. Akcesory vipFromRow() w Screening i w Hall nie mają już użyć, więc zniknęły
+ * (Safe Delete). Dane i odpowiedzialność są teraz w jednym miejscu.
+ *
+ * <p>Bez zmian: wycena. To kilka małych ruchów w jednym snapshocie, więc na żywo uruchamiamy test
+ * po każdym z nich (Hall.isVip, Screening.isVip, SeatPricer, Safe Delete).
  */
 public final class Screening {
     private final Hall hall;

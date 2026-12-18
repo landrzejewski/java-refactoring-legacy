@@ -11,7 +11,8 @@ namespace Training.Workshop.Legacy;
 /// z dystrybutorem. Z niej wycięto sceny warsztatu (moduły 2-9).
 ///
 /// NIE REFAKTORYZUJ tej klasy bezpośrednio - chroni ją
-/// CinemaManagerGoldenMasterTest, a sceny m7/s13, m8 i m9/s06 pracują na kopiach.
+/// CinemaManagerGoldenMasterTest, a sceny pracują na kopiach: m7/s13 na pełnej kopii,
+/// m9/s06 na wyniku kampanii z m7/s13, m8/s01 tylko na kopii cennika z Book().
 /// </summary>
 public class CinemaManager
 {

@@ -3,8 +3,14 @@ package pl.training.workshop.m7.s13_godclass.step1;
 import java.time.LocalDateTime;
 
 /**
- * Krok 1: cennik wydzielony z CinemaManager.book(). Kod przeniesiony dosłownie
- * (łącznie z double i kolejnością operacji) - poprawianie typu pieniędzy to osobna decyzja (s14).
+ * Cennik wydzielony z CinemaManager.book() (krok 1, Extract Method + Move Method do nowej klasy).
+ *
+ * Właściciel reguł: ceny formatów, zniżki dla typów biletów, poranek, VIP, okulary 3D,
+ * rabat grupowy i opłata online. Dostaje nazwane wartości (format, start, vipFromRow),
+ * a nie wiersz seansu, więc nie zna układu Object[] z LegacyDb.
+ *
+ * Kod przeniesiony dosłownie, łącznie z double i kolejnością operacji, więc kwoty są
+ * identyczne co do bitu. Poprawa typu pieniędzy to osobna, świadoma decyzja (patrz scena s14).
  */
 final class PricingService {
     // format: 1 = 2D, 2 = 3D, 3 = IMAX; typ biletu: N, S, E, C

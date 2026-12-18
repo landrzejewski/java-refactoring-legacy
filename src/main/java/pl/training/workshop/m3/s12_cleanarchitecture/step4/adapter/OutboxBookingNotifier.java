@@ -4,7 +4,11 @@ import pl.training.workshop.m3.s12_cleanarchitecture.Outbox;
 import pl.training.workshop.m3.s12_cleanarchitecture.step4.app.BookingNotifier;
 import pl.training.workshop.m3.s12_cleanarchitecture.step4.app.NewReservation;
 
-/** Krok 2: adapter wyjściowy - zna temat i format komunikatu. */
+/**
+ * Adapter wyjściowy portu {@link BookingNotifier}: zna temat ("reservation-created") i format
+ * treści komunikatu w {@code Outbox}.
+ * <p>Powstał w kroku 2. Do końca sceny zmienia się tylko jego pakiet i importy.
+ */
 public final class OutboxBookingNotifier implements BookingNotifier {
     private final Outbox outbox;
 

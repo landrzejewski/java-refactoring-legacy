@@ -3,7 +3,7 @@ package pl.training.workshop.m5.s03_pushdown.step3;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 3: bez zmian - klient był przygotowany w kroku 1.
+ * Krok 3 sceny s03: bez zmian. Klient był przygotowany w kroku 1.
  */
 public final class BoxOffice {
     public Money sell(String kind, Money basePrice, boolean vip) {

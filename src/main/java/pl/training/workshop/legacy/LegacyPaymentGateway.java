@@ -3,7 +3,12 @@ package pl.training.workshop.legacy;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Bramka płatności starego systemu. Karty kończące się na 0000 są odrzucane. */
+/**
+ * Bramka płatności starego systemu. Karty kończące się na 0000 są odrzucane.
+ *
+ * <p>Statyczna zależność bez szwu, z kwotami jako {@code double}. Lista {@link #CHARGES} pozwala
+ * golden masterowi zobaczyć obciążenia i zwroty, czyli skutki widoczne dla klienta (m7/s15).
+ */
 public final class LegacyPaymentGateway {
     public static final List<String> CHARGES = new ArrayList<>();
 

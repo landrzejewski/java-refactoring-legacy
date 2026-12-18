@@ -7,7 +7,10 @@ import pl.training.workshop.m8.s07_adr.step2.pricing.Quote;
 import pl.training.workshop.m8.s07_adr.step2.pricing.TicketPricing;
 import pl.training.workshop.shared.Money;
 
-/** Krok 2: warstwa aplikacji podaje cenę jednostkową jako Money. */
+/**
+ * Krok 2: warstwa aplikacji podaje cenę jednostkową jako Money i wypisuje {@code quote.total()}
+ * bez {@code String.format} - Money ma już skalę 2. Decyzja o mailu bez zmian od kroku 1.
+ */
 public final class BookingService {
     private final GroupMailer mailer = new GroupMailer();
     private final TicketPricing pricing = new TicketPricing();

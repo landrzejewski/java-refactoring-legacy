@@ -2,7 +2,13 @@ package pl.training.workshop.m4.s08_movefield.start;
 
 import java.math.BigDecimal;
 
-/** Wycena miejsca na seansie. */
+/**
+ * Wycena miejsca na seansie: cena bazowa formatu plus dopłata VIP.
+ *
+ * <p>Uwaga na linię z ceną: porównuje rząd z surowym progiem {@code screening.vipFromRow},
+ * czyli powtarza regułę, którą Screening.isVip już zna. Dwa miejsca z tą samą regułą to dwa miejsca
+ * do zmiany, gdy reguła się zmieni.
+ */
 public final class SeatPricer {
     private static final BigDecimal VIP_SURCHARGE = new BigDecimal("10.00");
 

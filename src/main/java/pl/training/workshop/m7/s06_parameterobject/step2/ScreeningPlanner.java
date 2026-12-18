@@ -4,8 +4,13 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
- * Krok 2: Move Method - opis terminu przeniesiony do ScreeningSlot.label(); stare sygnatury
- * nadal delegują (okres migracji). Walidacja nadal tu, bez zmian.
+ * Krok 2: Move Method - opis terminu przeniesiony do ScreeningSlot.label().
+ *
+ * Co się zmieniło: describe(ScreeningSlot) tylko woła slot.label(). Opis składa się wyłącznie
+ * z pól terminu, więc należy do terminu, a nie do planera.
+ *
+ * Bez zmian: tekst opisu, stare sygnatury (nadal delegują) i walidacja w ticketPrice().
+ * Na następny krok zostaje walidacja, która też dotyczy tylko danych terminu.
  */
 public final class ScreeningPlanner {
     /** @deprecated użyj {@link #describe(ScreeningSlot)} */

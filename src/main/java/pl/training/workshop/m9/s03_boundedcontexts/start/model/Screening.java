@@ -4,8 +4,12 @@ import pl.training.workshop.m9.s03_boundedcontexts.ScreeningRow;
 import pl.training.workshop.shared.Money;
 
 /**
- * Jeden wspólny model seansu dla całej firmy. Każdy dział dołożył tu swoje pola i metody,
- * a słowo "special" znaczy co innego dla repertuaru, sprzedaży i rozliczeń.
+ * Jeden wspólny model seansu dla całej firmy. Każdy dział dołożył tu swoje pola i swoją regułę: cennik
+ * sprzedaży ({@code price}) i stawkę dystrybutora ({@code distributorPercent}). Reguły nie mają ze sobą nic wspólnego
+ * poza tym, że obie czytają flagę {@code special}.
+ *
+ * <p>Dlaczego to boli: słowo „special” znaczy co innego dla repertuaru, sprzedaży i rozliczeń. Gdy marketing zechce
+ * pokaz z gościem bez dopłaty, zmiana w jednym miejscu zmieni też rozliczenie z dystrybutorem.
  */
 public final class Screening {
     private final ScreeningRow row;
@@ -48,10 +52,12 @@ public final class Screening {
         if (seatRow >= row.vipFromRow()) {
             price = price.plus(Money.of("10.00"));
         }
+        // dla sprzedaży special to dopłata
         return isSpecial() ? price.plus(Money.of("5.00")) : price;
     }
 
     public int distributorPercent() {
+        // dla rozliczeń special to stała stawka 50%
         if (isSpecial() || row.week() == 1) {
             return 50;
         }

@@ -4,8 +4,16 @@ import pl.training.workshop.m6.s02_polymorphism.ScreeningRow;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: Extract Subclass dla jednej gałęzi (MARATHON). Tworzenie w fromRow kieruje maraton
- * do podklasy, a gałęzie MARATHON w switchach stały się martwe - rzucają wyjątek.
+ * Krok 1: Replace Type Code with Subclasses dla jednej wartości (w 1. wydaniu Fowlera: Extract Subclass)
+ * i Replace Conditional with Polymorphism dla gałęzi MARATHON.
+ *
+ * <p>Co się zmieniło: klasa przestała być {@code final}, jest {@code sealed} z jedną podklasą
+ * {@link MarathonScreening}. Konstruktor ma dostęp pakietowy, doszedł chroniony akcesor {@code title()}.
+ * {@code fromRow} tworzy maraton jako podklasę, a gałęzie MARATHON w trzech {@code switch} są martwe
+ * i rzucają {@link IllegalStateException}, żeby błąd w przekierowaniu był głośny, a nie dawał złych liczb.
+ *
+ * <p>Co bez zmian: wyniki dla wszystkich rodzajów i wyjątek dla nieznanego rodzaju. Zwykły seans i premiera
+ * nadal idą przez {@code switch} - zostają na następny krok. Celowo przenosimy jeden rodzaj naraz.
  */
 public sealed class Screening permits MarathonScreening {
     public enum Kind { REGULAR, PREMIERE, MARATHON }
@@ -37,7 +45,7 @@ public sealed class Screening permits MarathonScreening {
         return switch (kind) {
             case REGULAR -> title;
             case PREMIERE -> "Premiera: " + title;
-            case MARATHON -> throw new IllegalStateException("handled by MarathonScreening");
+            case MARATHON -> throw new IllegalStateException("handled by MarathonScreening"); // martwa gałąź
         };
     }
 

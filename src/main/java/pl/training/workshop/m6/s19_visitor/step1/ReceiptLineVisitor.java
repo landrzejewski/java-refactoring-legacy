@@ -1,6 +1,12 @@
 package pl.training.workshop.m6.s19_visitor.step1;
 
-/** Krok 1: operacja "linia paragonu" jako Visitor. */
+/**
+ * Krok 1: pierwsza operacja przeniesiona do odwiedzającego - linia paragonu.
+ *
+ * <p>Trzy gałęzie dawnej metody {@code line} stały się trzema metodami {@code visit...}.
+ * Tekst każdej linii jest identyczny jak w start. Odwiedzający jest bezstanowy, więc jedna
+ * instancja może obsłużyć dowolnie wiele pozycji.
+ */
 public final class ReceiptLineVisitor implements OrderItemVisitor<String> {
     @Override
     public String visitTicket(TicketItem ticket) {

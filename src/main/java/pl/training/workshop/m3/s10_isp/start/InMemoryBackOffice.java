@@ -8,7 +8,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/** Implementacja zaplecza w pamięci. */
+/**
+ * Jedyna implementacja zaplecza, w pamięci. Implementacja nie jest problemem sceny i do końca
+ * zostaje jedna: ISP dotyczy tego, od czego zależą klienci, a nie tego, ile klas ma zaplecze.
+ */
 public final class InMemoryBackOffice implements CinemaAdminService {
     private final Map<String, String> activeTickets = new LinkedHashMap<>();
     private final Map<LocalTime, String> schedule = new TreeMap<>();

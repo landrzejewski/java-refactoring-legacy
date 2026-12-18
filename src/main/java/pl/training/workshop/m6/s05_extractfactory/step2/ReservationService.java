@@ -8,15 +8,19 @@ import java.util.Set;
 import pl.training.workshop.m6.s05_extractfactory.Reservation;
 
 /**
- * Krok 2: serwis deleguje tworzenie do fabryki; konstruktor bez zmian, więc klienci
- * serwisu niczego nie zauważają.
+ * Krok 2: serwis deleguje budowę rezerwacji do {@link ReservationFactory}.
+ *
+ * <p>Co się zmieniło: pola {@code clock} i {@code sequence} oraz metoda {@code newReservation} zniknęły,
+ * doszło pole {@code factory}. Serwis zajmuje się tylko dostępnością miejsc.
+ * Co bez zmian: konstruktor {@code ReservationService(Clock)}, więc klienci serwisu niczego nie zauważają.
+ * Zostaje na krok 3: serwis sam tworzy fabrykę, więc nie da się mu podać innej.
  */
 public final class ReservationService {
     private final ReservationFactory factory;
     private final Set<String> takenSeats = new HashSet<>();
 
     public ReservationService(Clock clock) {
-        this.factory = new ReservationFactory(clock);
+        this.factory = new ReservationFactory(clock); // serwis wciąż sam decyduje, jaką fabrykę ma
     }
 
     public Reservation reserve(String channel, String email, List<String> seats) {

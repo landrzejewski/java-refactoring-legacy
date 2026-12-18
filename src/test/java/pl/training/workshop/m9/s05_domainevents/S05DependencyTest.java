@@ -27,4 +27,15 @@ final class S05DependencyTest {
         assertEquals(List.of("loyalty -> sales", "notifications -> sales", "sales -> events"), map.dependencies());
         assertEquals(List.of(), map.cycles());
     }
+
+    @Test
+    void outboxKeepsSalesIndependentOfItsReceivers() {
+        // sprzedaż nie importuje już nic: skrzynka jest jej tabelą, a dostarczaniem zajmuje się events
+        assertEquals(List.of("events -> sales", "loyalty -> sales", "notifications -> sales"),
+                new ModuleMap(SCENE.resolve("step2")).dependencies());
+        var step3 = new ModuleMap(SCENE.resolve("step3"));
+        assertEquals(List.of("events -> sales", "loyalty -> events", "loyalty -> sales",
+                "notifications -> events", "notifications -> sales"), step3.dependencies());
+        assertEquals(List.of(), step3.cycles());
+    }
 }

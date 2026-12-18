@@ -4,8 +4,11 @@ import pl.training.workshop.m6.s07_decorator.TicketOrder;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: Extract Interface - Ticket implementuje PricedTicket, klienci zależą od interfejsu.
- * Flagi wciąż w środku; kontrakt jest gotowy na dekoratory.
+ * Krok 1: Extract Interface - {@code Ticket implements PricedTicket}.
+ *
+ * <p>Co się zmieniło: tylko deklaracja klasy. Ciało, flagi i warunki są takie same jak w start,
+ * więc zachowanie na pewno się nie zmieniło. To przygotowanie: dekorator i rdzeń muszą mieć
+ * ten sam kontrakt, żeby klient nie odróżniał jednego od drugiego.
  */
 public final class Ticket implements PricedTicket {
     private final String title;

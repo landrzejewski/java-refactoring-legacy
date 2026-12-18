@@ -3,7 +3,10 @@ package pl.training.workshop.m8.s04_shadowlimits.step1;
 import pl.training.workshop.m8.s04_shadowlimits.Infrastructure;
 import pl.training.workshop.shared.Money;
 
-/** Krok 1: adapter portu na prawdziwą infrastrukturę (poczta, płatności, baza). */
+/**
+ * Krok 1: adapter portu na prawdziwą infrastrukturę (poczta, płatności, baza). Każda metoda
+ * tylko deleguje, więc z tym adapterem nowa ścieżka robi dokładnie to samo co w start.
+ */
 public final class RealEffects implements Effects {
     private final Infrastructure infra;
 

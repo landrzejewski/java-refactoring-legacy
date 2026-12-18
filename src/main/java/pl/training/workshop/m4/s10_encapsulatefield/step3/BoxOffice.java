@@ -1,6 +1,9 @@
 package pl.training.workshop.m4.s10_encapsulatefield.step3;
 
-/** Krok 3: kasa bez zmian - nowa reguła mieszka w Reservation. */
+/**
+ * Kasa od kroku 2: tylko wywołuje operacje rezerwacji i nie zna żadnego statusu.
+ * Reguły przejść mają jednego właściciela (Reservation), więc kolejne kroki nie dotykają już kasy.
+ */
 public final class BoxOffice {
     public void pay(Reservation r) {
         r.pay();

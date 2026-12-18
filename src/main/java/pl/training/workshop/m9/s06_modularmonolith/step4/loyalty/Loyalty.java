@@ -7,7 +7,7 @@ import pl.training.workshop.m9.s06_modularmonolith.step4.sales.SalesEvent;
 import pl.training.workshop.m9.s06_modularmonolith.step4.sales.SalesEvent.BookingCancelled;
 import pl.training.workshop.m9.s06_modularmonolith.step4.sales.SalesEvent.TicketsPaid;
 
-/** Właściciel punktów. Reaguje na zdarzenia sprzedaży, zamiast czekać na jej polecenia. */
+/** Właściciel punktów. Reaguje na zdarzenia sprzedaży. Bez zmian względem kroku 3. */
 public final class Loyalty {
     private final Map<String, Integer> points = new HashMap<>();
 

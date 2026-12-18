@@ -2,7 +2,9 @@ package pl.training.workshop.m5.s02_pullupfield.step1;
 
 import java.util.Locale;
 
-/** Krok 1: bez zmian - normalizacja VIP zostaje. */
+/**
+ * Krok 1 sceny s02: bez zmian. Normalizacja VIP zostaje w konstruktorze.
+ */
 public final class VipTicket extends Ticket {
     private final String seat;
 

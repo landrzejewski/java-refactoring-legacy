@@ -4,7 +4,9 @@ import java.math.BigDecimal;
 
 import pl.training.workshop.m3.s06_yagni.TicketQuote;
 
-/** Seans poranny -5.00. */
+/**
+ * Seans poranny -5.00. W kroku 2 czyta godzinę wprost z {@code TicketQuote}.
+ */
 public final class MorningRule implements PricingRule {
     @Override
     public boolean appliesTo(TicketQuote quote) {

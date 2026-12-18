@@ -7,8 +7,15 @@ import pl.training.workshop.m4.s03_magicnumbers.Order;
 import pl.training.workshop.m4.s03_magicnumbers.Ticket;
 
 /**
- * Start: podsumowanie zamówienia pełne magicznych liczb. Cztery różne "dziesiątki":
- * rząd VIP, dopłata VIP, próg grupy i kwota za punkt lojalnościowy. To cztery różne decyzje.
+ * Start: podsumowanie zamówienia (bilety, opłata online, punkty lojalnościowe) pełne liczb bez nazw.
+ *
+ * <p>Co boli: w summary jest kilkanaście literałów: ceny, stawki zniżek, godzina, progi, mnożnik
+ * i dzielnik. Nie wiadomo, która liczba jest pozycją cennika, a która progiem reguły.
+ * Gdy dyrekcja zmieni jedną regułę, trzeba przejrzeć wszystkie wystąpienia tej liczby
+ * i przy każdym zgadywać, czy dotyczy tej samej decyzji.
+ *
+ * <p>Na co patrzeć: ta sama wartość pojawia się tu kilka razy (zwróć uwagę na wszystkie "dziesiątki",
+ * także {@code BigDecimal.TEN}). Zanim nadasz im jedną nazwę, ustal, co każda z nich oznacza.
  */
 public final class OrderPricer {
     public String summary(Order o) {

@@ -4,7 +4,7 @@ using Training.Workshop.Tests.Support;
 
 namespace Training.Workshop.Tests.M6.S01Strategy;
 
-/// <summary>Tabela decyzji programu zniżek: każda gałąź, typ nieznany, program nieznany i null.</summary>
+/// <summary>Tabela decyzji programu zniżek: każda gałąź, typ nieznany, program nieznany, null i ujemna cena przy znanym programie.</summary>
 public sealed class S01EquivalenceTest
 {
     private static readonly Scene<PriceRequest, string> Scene = Support.Scene.Variants<PriceRequest, string>()
@@ -24,7 +24,9 @@ public sealed class S01EquivalenceTest
             "ERROR: unknown ticket type: X")
         .Expect("nieznany program", Request("25.00", "N", "BLACK_FRIDAY"),
             "ERROR: unknown program: BLACK_FRIDAY")
-        .Expect("program null", Request("25.00", "N", null), "ERROR: program must not be null");
+        .Expect("program null", Request("25.00", "N", null), "ERROR: program must not be null")
+        .Expect("ujemna cena, znany program", Request("-1.00", "N", "STANDARD"),
+            "ERROR: base price must not be negative");
 
     public static TheoryData<string> Cases => Scene.Tests();
 

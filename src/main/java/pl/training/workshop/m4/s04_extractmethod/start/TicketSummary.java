@@ -5,6 +5,17 @@ import java.math.RoundingMode;
 
 import pl.training.workshop.m4.s04_extractmethod.Order;
 
+/**
+ * Start: dokument z podsumowaniem zamówienia biletów, cały w jednej metodzie describe.
+ *
+ * <p>Co boli: describe robi trzy rzeczy naraz: liczy cenę bazową, liczy sumę i liczbę miejsc VIP,
+ * a potem składa tekst. Granice tych części wyznaczają tylko komentarze, więc żeby zmienić format
+ * dokumentu, trzeba czytać obliczenia, i odwrotnie.
+ *
+ * <p>Na co patrzeć: przepływ danych każdego bloku. Co blok czyta z wcześniejszego kodu, a co zostawia
+ * dla kodu, który jest po nim? Zwróć szczególną uwagę na pętlę: ile wartości wychodzi z niej
+ * i jest potem używanych?
+ */
 public final class TicketSummary {
     public String describe(Order order) {
         // cena bazowa formatu

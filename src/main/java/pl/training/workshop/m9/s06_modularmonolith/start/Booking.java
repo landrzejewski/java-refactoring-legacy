@@ -2,7 +2,10 @@ package pl.training.workshop.m9.s06_modularmonolith.start;
 
 import java.time.LocalDateTime;
 
-/** Rezerwacja. Status zostaje kodem int jak w starym systemie. */
+/**
+ * Rezerwacja, wydzielona jako typ w kampanii m7/s13 (wcześniej {@code Object[]}). Status zostaje kodem int
+ * jak w starym systemie. Leży w jednym płaskim pakiecie z resztą systemu, więc o jej stanie może decydować każda klasa.
+ */
 final class Booking {
     // status: 0 = NEW, 1 = PAID, 2 = USED, 3 = EXPIRED, 4 = CANCELLED
     private final String id;

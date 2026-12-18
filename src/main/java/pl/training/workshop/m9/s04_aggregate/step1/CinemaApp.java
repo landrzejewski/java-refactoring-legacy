@@ -5,8 +5,12 @@ import java.util.List;
 import pl.training.workshop.m9.s04_aggregate.CinemaApi;
 
 /**
- * Krok 1: reguły z kasy, sklepu i anulowania są w jednej klasie Screening (korzeń agregatu).
- * Oba kanały tylko przekazują polecenie i tłumaczą odmowę na komunikat.
+ * Krok 1: reguły z kasy, sklepu i anulowania są w jednej klasie {@code Screening}, korzeniu agregatu
+ * (Move Method i Encapsulate Collection). Klasy {@code BoxOffice} i {@code WebShop} znikają, a oba kanały tylko
+ * przekazują polecenie i tłumaczą odmowę na komunikat.
+ *
+ * <p>Co zostaje: {@code Reservation} nadal trzyma cały {@code Screening}, a seans listę rezerwacji. Graf obiektów
+ * rozcina krok 2.
  */
 public final class CinemaApp implements CinemaApi {
     private final Screening screening = new Screening();

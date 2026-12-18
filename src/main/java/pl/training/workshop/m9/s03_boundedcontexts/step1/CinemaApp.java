@@ -7,8 +7,11 @@ import pl.training.workshop.m9.s03_boundedcontexts.step1.settlement.Settlements;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: sprzedaż i rozliczenia dostają własne modele (PricedScreening, LicensedScreening) z polami i regułami,
- * których naprawdę używają. Na razie oba powstają ze wspólnego Screening, więc krok jest mały.
+ * Krok 1: sprzedaż i rozliczenia dostają własne modele ({@code PricedScreening}, {@code LicensedScreening})
+ * z polami i regułami, których naprawdę używają (Extract Class i Move Method z wspólnego {@code Screening}).
+ *
+ * <p>Na razie oba powstają ze wspólnego {@code Screening}, więc krok jest mały: S03ContextMapTest nadal pokazuje,
+ * że każdy moduł używa {@code model.Screening}. Repertuar nie zmienia się wcale.
  */
 public final class CinemaApp implements CinemaApi {
     private final Repertoire repertoire = new Repertoire();

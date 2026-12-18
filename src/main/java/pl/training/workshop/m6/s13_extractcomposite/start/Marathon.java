@@ -5,8 +5,16 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Start: kontener filmów. Obsługa dzieci (lista, add, children, suma, opis) jest skopiowana
- * w ShortsBlock. Różni się tylko reguła czasu: 15 minut przerwy między pozycjami.
+ * Start: kompozyt - maraton filmowy. Czas maratonu to suma czasów pozycji plus 15 minut
+ * przerwy między każdymi dwiema kolejnymi pozycjami.
+ *
+ * <p>Co boli w utrzymaniu: obsługa dzieci (lista, {@code add} z kontrolą {@code null},
+ * {@code children()} jako kopia, pętla sumująca, opis) jest skopiowana w {@link ShortsBlock}.
+ * Nowa operacja na dzieciach, np. usuwanie pozycji, trzeba dopisać w obu klasach, a kopie
+ * z czasem zaczną się różnić.
+ *
+ * <p>Uważaj: obie klasy wyglądają prawie tak samo, ale {@code minutes()} wyraża w nich różne
+ * reguły. Porównuj znaczenie, a nie tekst.
  */
 public final class Marathon implements ProgramItem {
     private final String name;
@@ -30,6 +38,7 @@ public final class Marathon implements ProgramItem {
         for (ProgramItem child : children) {
             total += child.minutes();
         }
+        // Reguła tylko maratonu: przerwy między pozycjami (pusty maraton trwa 0 minut).
         return children.isEmpty() ? 0 : total + 15 * (children.size() - 1);
     }
 

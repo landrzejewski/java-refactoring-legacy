@@ -21,18 +21,24 @@ public sealed class S09SolutionTest
         Assert.Equal(["R7", "R7"], log);
     }
 
+    /// <summary>
+    /// Ten sam odbiorca A jest zapisany przed i po B. Zamykamy drugą rejestrację A (dwa razy).
+    /// Usuwanie "po równości" zdjęłoby pierwszą pasującą rejestrację i dało kolejność B, A.
+    /// </summary>
     [Fact]
     public void ClosingSubscriptionIsIdempotentAndRemovesOnlyItsOwnRegistration()
     {
         var log = new List<string>();
-        var listener = new Listener(paidEvent => log.Add(paidEvent.ReservationId));
+        var a = new Listener(_ => log.Add("A"));
+        var b = new Listener(_ => log.Add("B"));
         var service = new PaymentService();
-        var first = service.Subscribe(listener);
-        service.Subscribe(listener);
-        first.Dispose();
-        first.Dispose();
+        service.Subscribe(a);
+        service.Subscribe(b);
+        var secondA = service.Subscribe(a);
+        secondA.Dispose();
+        secondA.Dispose();
         service.Confirm(_payment);
-        Assert.Equal(["R7"], log);
+        Assert.Equal(["A", "B"], log);
     }
 
     [Fact]

@@ -3,8 +3,12 @@ package pl.training.workshop.m5.s05_extractsubclass.step1;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: Replace Constructor with Factory Method - regular(...) i premiere(...).
- * Punkty tworzenia są teraz w jednym miejscu; to one za chwilę wybiorą klasę runtime.
+ * Krok 1 sceny s05: Replace Constructor with Factory Method.
+ *
+ * Co się zmieniło: konstruktor jest prywatny, a obiekty powstają przez {@code regular(...)} albo
+ * {@code premiere(...)}. Fabryki same podają flagę i gościa, więc wywołanie nie może być niespójne.
+ *
+ * Po co: fabryka to jedno miejsce, które w kroku 2 wybierze klasę runtime. Cena i opis bez zmian.
  */
 public final class Screening {
     private final String title;
@@ -19,6 +23,7 @@ public final class Screening {
         this.guest = guest;
     }
 
+    // dodane w kroku 1: nazwane punkty tworzenia zamiast flagi i null
     public static Screening regular(String title, String format) {
         return new Screening(title, format, false, null);
     }

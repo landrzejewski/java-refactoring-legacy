@@ -16,7 +16,10 @@ import pl.training.workshop.m9.s06_modularmonolith.step4.sales.SalesEvent.Paymen
 import pl.training.workshop.m9.s06_modularmonolith.step4.sales.SalesEvent.TicketsPaid;
 import pl.training.workshop.m9.s06_modularmonolith.step4.shared.Formats;
 
-/** Sprzedaż: rezerwacje i ich cykl życia. Ogłasza zdarzenia i nie wie, kto ich słucha. */
+/**
+ * Krok 4: publiczne API sprzedaży. Z repertuaru zna tylko {@code Screenings} i {@code ScreeningInfo},
+ * a miejsca zajmuje i zwalnia przez operacje repertuaru.
+ */
 public final class BookingService {
     private final PricingService pricing = new PricingService();
     private final BookingRepository bookings = new BookingRepository();

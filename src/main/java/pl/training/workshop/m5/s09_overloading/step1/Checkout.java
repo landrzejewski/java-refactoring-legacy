@@ -4,7 +4,9 @@ import java.util.List;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 1: bez zmian - ten sam kod klienta liczy teraz poprawnie. */
+/**
+ * Krok 1 sceny s09: bez zmian w kodzie, a ten sam kod klienta liczy już poprawnie.
+ */
 public final class Checkout {
     private final PriceList priceList = new PriceList();
 

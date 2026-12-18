@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Właściciel danych o rezerwacjach. */
+/** Krok 2: właściciel danych o rezerwacjach. Mapa i licznik numerów są prywatne dla modułu sprzedaży. */
 final class BookingRepository {
     private final Map<String, Booking> bookings = new LinkedHashMap<>();
     private int sequence = 1;

@@ -2,7 +2,13 @@ package pl.training.workshop.m5.s04_extractsuperclass.start;
 
 import java.time.LocalDateTime;
 
-/** Start: wynajem sali - te same cztery pojęcia co w Screening, skopiowane. */
+/**
+ * Stan wyjściowy sceny s04: wynajem sali na prywatną imprezę.
+ *
+ * Pola {@code hall}, {@code start}, {@code minutes} i akcesory są kopią z {@link Screening}.
+ * Publiczny konstruktor i fabryka {@code rental(...)} są używane przez klientów, więc ich sygnatury
+ * muszą przetrwać każdą zmianę.
+ */
 public final class PrivateEvent {
     private final String client;
     private final String hall;

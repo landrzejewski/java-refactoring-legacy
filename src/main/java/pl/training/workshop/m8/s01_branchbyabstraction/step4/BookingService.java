@@ -3,8 +3,15 @@ package pl.training.workshop.m8.s01_branchbyabstraction.step4;
 import pl.training.workshop.m8.s01_branchbyabstraction.BookingRequest;
 
 /**
- * Krok 4: usunięcie starej ścieżki. Po okresie obserwacji w trybie MODERN kasujemy
- * LegacyTicketPricing i PricingMode - migracja jest zamknięta dopiero teraz.
+ * Krok 4: usunięcie starej ścieżki (Safe Delete). Po okresie obserwacji w trybie MODERN kasujemy
+ * {@code LegacyTicketPricing} i {@code PricingMode}.
+ * <p>
+ * Co się zmieniło: konstruktor bez parametrów tworzy {@link ModernTicketPricing}, a konstruktor
+ * z przełącznikiem zniknął. Co zostaje: abstrakcja {@link TicketPricing} i konstruktor, który ją
+ * przyjmuje - to wygodny szew dla testów i dla kolejnej wymiany.
+ * <p>
+ * Migracja jest zamknięta dopiero teraz. Przełącznik, który zostałby w kodzie "na wszelki wypadek",
+ * byłby nowym legacy: martwą gałęzią, której nikt nie odważy się usunąć.
  */
 public final class BookingService {
     private final TicketPricing pricing;

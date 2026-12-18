@@ -7,10 +7,16 @@ import pl.training.workshop.m4.s03_magicnumbers.Order;
 import pl.training.workshop.m4.s03_magicnumbers.Ticket;
 
 /**
- * Krok 3 (rozwiązanie): Extract Constant dla stawek zniżek wg typu biletu.
- * Wszystkie liczby z cennika mają teraz nazwę i jednego właściciela;
- * pętla czyta się jak regulamin.
- * Stałe są prywatne - publiczne {@code static final int} kompilator wkleja do klientów.
+ * Krok 3 (rozwiązanie): Extract Constant dla stawek zniżek według typu biletu.
+ *
+ * <p>Co się zmieniło: każda kwota, stawka i próg w summary ma nazwę i jednego właściciela.
+ * Zostały tylko liczby 2 i 3 w wyborze formatu (to kody typu, a nie pozycje cennika, i zajmuje się
+ * nimi moduł 6) oraz skale zaokrągleń (2 i 0 miejsc po przecinku), które nie kryją żadnej decyzji.
+ *
+ * <p>Dlaczego stałe są prywatne: publiczne {@code static final int} albo String to stała czasu
+ * kompilacji, którą kompilator wkleja do klas klienta. Po zmianie wartości klient bez rekompilacji
+ * widziałby starą liczbę. Koszt i dalszy krok: piętnaście stałych pokazuje, że cennik to osobna
+ * odpowiedzialność. W prawdziwym kinie ceny byłyby raczej konfiguracją albo danymi niż kodem.
  */
 public final class OrderPricer {
     private static final BigDecimal BASE_PRICE_2D = new BigDecimal("25.00");
@@ -25,9 +31,9 @@ public final class OrderPricer {
     private static final BigDecimal NO_FEE = new BigDecimal("0.00");
     private static final int MORNING_ENDS_AT_HOUR = 12;
     private static final int VIP_FROM_ROW = 10;
-    private static final int GROUP_MIN_TICKETS = 10;
+    private static final int GROUP_MIN_TICKETS = 10; // ta sama wartość co VIP_FROM_ROW, ale inna decyzja
     private static final BigDecimal GROUP_PRICE_FACTOR = new BigDecimal("0.90");
-    private static final BigDecimal AMOUNT_PER_LOYALTY_POINT = BigDecimal.TEN;
+    private static final BigDecimal AMOUNT_PER_LOYALTY_POINT = BigDecimal.TEN; // zł za punkt, nie "dziesięć"
 
     public String summary(Order o) {
         BigDecimal tickets = BigDecimal.ZERO;

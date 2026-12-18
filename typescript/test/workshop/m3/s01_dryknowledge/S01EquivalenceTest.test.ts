@@ -39,6 +39,9 @@ describe('S01EquivalenceTest', () => {
         { ticket: new Ticket('2D', 'CHILD', LocalTime.of(10, 0)), hoursBeforeStart: 24 }, '10.00 / 7.00')
       .expect('3D senior wieczorem, zwrot 1h przed',
         { ticket: new Ticket('3D', 'SENIOR', LocalTime.of(21, 15)), hoursBeforeStart: 1 }, '22.40 / 8.20')
+      // granica poranka: kopie pytają różnie (hour < 12 kontra isBefore(NOON)), wynik ma być ten sam
+      .expect('IMAX dziecko dokladnie w poludnie - juz nie poranek, zwrot 2h przed',
+        { ticket: new Ticket('IMAX', 'CHILD', LocalTime.NOON), hoursBeforeStart: 2 }, '24.00 / 9.00')
       .tests();
   });
 });

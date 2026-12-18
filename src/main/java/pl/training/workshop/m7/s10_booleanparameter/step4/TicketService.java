@@ -3,10 +3,15 @@ package pl.training.workshop.m7.s10_booleanparameter.step4;
 import java.math.BigDecimal;
 
 /**
- * Krok 4 (rozwiązanie): wszyscy klienci zmigrowani, kompilator nie zgłasza już ostrzeżeń
- * o przestarzałym API, więc book(..., boolean, boolean) usunięte (Safe Delete).
- * Uwaga: w bibliotece publicznej usunięcie łamie zgodność binarną - tu to decyzja
- * o końcu okresu przejściowego.
+ * Krok 4 (rozwiązanie): Safe Delete starej metody book(..., boolean, boolean).
+ *
+ * Wszyscy klienci są zmigrowani, kompilator nie zgłasza już ostrzeżeń [deprecation],
+ * więc okres przejściowy się kończy. Publiczne API mówi wprost, co robi: bookOnline
+ * albo bookAtBoxOffice, z wartością Glasses.
+ *
+ * Uwaga: w bibliotece używanej przez inne zespoły usunięcie metody łamie zgodność binarną
+ * i źródłową. Tam koniec okresu przejściowego ogłasza się z wyprzedzeniem,
+ * zwykle razem z nową wersją główną.
  */
 public final class TicketService {
     private static final BigDecimal GLASSES = new BigDecimal("3.00");

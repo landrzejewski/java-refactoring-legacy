@@ -2,7 +2,12 @@ package pl.training.workshop.m5.s01_pullupmethod.start;
 
 import pl.training.workshop.shared.Money;
 
-/** Start: bilet studencki (-25%) - ta sama etykieta, ale przez String.format. */
+/**
+ * Stan wyjściowy sceny s01: bilet studencki, 25% zniżki.
+ *
+ * Etykieta ma ten sam wynik co w {@link StandardTicket}, ale jest zbudowana przez {@code String.format}.
+ * IDE nie uzna takich metod za identyczne, choć zachowują się tak samo.
+ */
 public final class StudentTicket extends Ticket {
     public StudentTicket(String title, Money basePrice) {
         super(title, basePrice);
@@ -13,6 +18,7 @@ public final class StudentTicket extends Ticket {
     }
 
     public String label() {
+        // %s woła toString() na Money - porównaj wynik z label() w StandardTicket
         return String.format("%s: %s", title(), price());
     }
 }

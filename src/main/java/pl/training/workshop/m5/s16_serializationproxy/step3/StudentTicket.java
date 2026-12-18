@@ -6,7 +6,7 @@ import java.io.Serial;
 import java.io.Serializable;
 
 /**
- * Krok 3: bez zmian - proxy serializacji z kroku 2.
+ * Krok 3 sceny s16: bez zmian. Proxy serializacji z kroku 2.
  */
 public final class StudentTicket extends Ticket implements Serializable {
     @Serial

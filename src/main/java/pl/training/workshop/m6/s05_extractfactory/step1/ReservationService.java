@@ -10,8 +10,16 @@ import pl.training.workshop.m6.s05_extractfactory.Reservation;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: Extract Method - tworzenie rezerwacji w jednej metodzie newReservation.
- * Kolejność zachowana: numer jest pobierany PRZED walidacją kanału (błąd "spala" numer).
+ * Krok 1: Extract Method dwa razy - {@code requireFree} (sprawdzenie miejsc) i {@code newReservation}
+ * (budowa rezerwacji), a w {@code reserveGroup} kopia zastąpiona wywołaniami tych metod.
+ *
+ * <p>Co bez zmian: kolejność efektów. Najpierw sprawdzenie miejsc, potem numer, potem walidacja kanału,
+ * na końcu oznaczenie miejsc jako zajętych. Numer jest nadal pobierany przed walidacją kanału, więc
+ * błędny kanał dalej "spala" numer. {@code reserveGroup} przechodzi teraz przez walidację kanału, ale
+ * zawsze z "ONLINE", więc wynik się nie zmienia.
+ *
+ * <p>Zostaje na następny krok: wiedza o budowie rezerwacji (i jej pola {@code clock}, {@code sequence})
+ * wciąż mieszka w serwisie.
  */
 public final class ReservationService {
     private final Clock clock;
@@ -47,8 +55,9 @@ public final class ReservationService {
         }
     }
 
+    // cała wiedza o budowie rezerwacji w jednym miejscu - kandydat do wydzielenia klasy
     private Reservation newReservation(String channel, String email, List<String> seats) {
-        sequence++;
+        sequence++; // kolejność ze start: numer przed walidacją kanału
         String id = "R" + sequence;
         if (!channel.equals("ONLINE") && !channel.equals("BOX_OFFICE")) {
             throw new IllegalArgumentException("unknown channel: " + channel);

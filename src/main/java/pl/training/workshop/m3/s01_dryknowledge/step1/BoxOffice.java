@@ -7,9 +7,13 @@ import java.time.LocalTime;
 import pl.training.workshop.m3.s01_dryknowledge.Ticket;
 
 /**
- * Krok 1: Extract Method - blok "ile kosztował bilet" w zwrocie dostaje nazwę
- * {@code paidFor}. Duplikat wiedzy staje się widoczny: dwie metody odpowiadają
- * na to samo pytanie "ile kosztuje ten bilet?".
+ * Krok 1: Extract Method w {@code refund}. Blok "ile kosztował bilet" dostał nazwę
+ * {@link #paidFor}, a komentarz zniknął, bo jego rolę przejęła nazwa metody.
+ * <p>Co się zmieniło: tylko {@code refund}, który woła teraz {@code paidFor(ticket)}. Metoda
+ * {@code sell} jest nietknięta. Zachowanie bez zmian, pilnuje tego {@code S01EquivalenceTest}.
+ * <p>Po co: zanim scalimy wiedzę, musimy ją zobaczyć. {@code paidFor} odpowiada na to samo pytanie co
+ * {@code sell} ("ile kosztuje ten bilet?"). Na następny krok zostaje nadanie nazwy kopii po stronie
+ * sprzedaży, żeby obie stały obok siebie z tą samą sygnaturą.
  */
 public final class BoxOffice {
     public BigDecimal sell(Ticket ticket) {

@@ -9,8 +9,14 @@ import java.util.Set;
 import pl.training.workshop.m6.s05_extractfactory.Reservation;
 
 /**
- * Krok 3: fabryka wstrzyknięta przez konstruktor. Test może podać fabrykę z innym zegarem,
- * a numeracja może być współdzielona przez wiele serwisów.
+ * Krok 3: fabryka przekazana przez konstruktor (wstrzykiwanie zależności).
+ *
+ * <p>Co się zmieniło: nowy konstruktor {@code ReservationService(ReservationFactory)}; stary konstruktor
+ * z {@code Clock} deleguje do niego, więc dotychczasowi klienci się nie zmieniają.
+ * Test może podać fabrykę z innym zegarem, a kilka serwisów może dzielić jedną numerację.
+ *
+ * <p>Efekt sceny: fabryka wie, jak powstaje rezerwacja, serwis wie, kiedy wolno ją utworzyć.
+ * "Spalanie" numeru przy błędnym kanale zostało celowo - jego naprawa to zmiana zachowania, nie refaktoryzacja.
  */
 public final class ReservationService {
     private final ReservationFactory factory;

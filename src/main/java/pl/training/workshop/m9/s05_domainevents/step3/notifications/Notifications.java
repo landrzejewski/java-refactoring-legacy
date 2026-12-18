@@ -6,7 +6,7 @@ import java.util.List;
 import pl.training.workshop.m9.s05_domainevents.step3.events.ProcessedEvents;
 import pl.training.workshop.m9.s05_domainevents.step3.sales.TicketsPaid;
 
-/** Odbiorca idempotentny: klient nie dostanie dwóch takich samych maili. */
+/** Krok 3: odbiorca idempotentny. Klient nie dostanie dwóch takich samych maili. */
 public final class Notifications {
     private final List<String> mails = new ArrayList<>();
     private final ProcessedEvents processed = new ProcessedEvents();

@@ -16,7 +16,11 @@ import pl.training.workshop.m9.s06_modularmonolith.step3.sales.SalesEvent.Paymen
 import pl.training.workshop.m9.s06_modularmonolith.step3.sales.SalesEvent.TicketsPaid;
 import pl.training.workshop.m9.s06_modularmonolith.step3.shared.Formats;
 
-/** Sprzedaż: rezerwacje i ich cykl życia. Ogłasza zdarzenia i nie wie, kto ich słucha. */
+/**
+ * Krok 3: sprzedaż ogłasza zdarzenia przez {@code Consumer<SalesEvent>} i nie wie, kto ich słucha.
+ * Nie zna już ani powiadomień, ani programu lojalnościowego. Kolejność zdarzeń jest taka sama jak kolejność dawnych
+ * wywołań, więc maile wychodzą w tej samej kolejności.
+ */
 public final class BookingService {
     private final PricingService pricing = new PricingService();
     private final BookingRepository bookings = new BookingRepository();
@@ -114,6 +118,7 @@ public final class BookingService {
                 LegacyPaymentGateway.refund(b.card(), refund);
             }
         }
+        // punkty odbiera się tylko za opłaconą rezerwację, dlatego 0 dla NEW
         events.accept(new BookingCancelled(bookingId, b.email(), refund, status == 1 ? b.ticketsSum() : 0));
         return "REFUND " + Formats.amount(refund);
     }

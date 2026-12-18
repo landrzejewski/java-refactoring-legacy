@@ -2,7 +2,10 @@ package pl.training.workshop.m3.s10_isp.start;
 
 import java.time.LocalTime;
 
-/** Klient: tablica seansów. Używa scheduleScreening, cancelScreening i screenings. */
+/**
+ * Klient: tablica seansów. Używa tylko {@code scheduleScreening}, {@code cancelScreening} i
+ * {@code screenings}, a zależy od całego {@link CinemaAdminService}.
+ */
 public final class ScheduleBoard {
     private final CinemaAdminService backOffice;
 

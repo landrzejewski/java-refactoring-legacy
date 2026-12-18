@@ -7,7 +7,13 @@ import pl.training.workshop.m9.s02_tableownership.Database;
 import pl.training.workshop.m9.s02_tableownership.Database.Row;
 import pl.training.workshop.m9.s02_tableownership.step2.loyalty.Loyalty;
 
-/** Jedyny moduł, który zna tabelę bookings: i do zapisu, i do odczytu. */
+/**
+ * Krok 2: jedyny moduł, który zna tabelę {@code bookings}, i do zapisu, i do odczytu. Nowa metoda
+ * {@code paidBookings} publikuje odczyt dla raportów.
+ *
+ * <p>Uwaga: krok dokłada też kolumnę {@code id} w {@code book}, bo rekord {@code PaidBooking} potrzebuje
+ * identyfikatora, a dotąd był on tylko kluczem tabeli. Wynik dla klienta się nie zmienia.
+ */
 public final class Sales {
     private final Database database;
     private final Loyalty loyalty;
@@ -20,6 +26,7 @@ public final class Sales {
     public String book(String email, int amount) {
         var bookings = database.table("bookings");
         String id = "B" + (bookings.size() + 1);
+        // kolumna id dochodzi w tym kroku: potrzebuje jej PaidBooking
         bookings.findOrCreate(id).set("id", id).set("email", email).set("amount", amount).set("status", "NEW");
         return id;
     }

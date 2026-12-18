@@ -4,7 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** Start: drugi kontener z tą samą obsługą dzieci - filmy krótkie lecą bez przerw. */
+/**
+ * Start: kompozyt - blok krótkich metraży. Filmy lecą jeden po drugim, bez przerw, więc czas
+ * bloku to zwykła suma czasów.
+ *
+ * <p>Pole {@code children}, {@code add} i {@code children()} są tu identyczne jak
+ * w {@link Marathon}: ten sam kontrakt (brak {@code null}, kopia listy) zapisany drugi raz.
+ */
 public final class ShortsBlock implements ProgramItem {
     private final String name;
     private final List<ProgramItem> children = new ArrayList<>();

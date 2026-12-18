@@ -1,6 +1,9 @@
 package pl.training.workshop.m4.s10_encapsulatefield.step1;
 
-/** Krok 1: klienci przepisani przez IDE na getStatus/setStatus. */
+/**
+ * Kasa po kroku 1: IDE przepisało każdy odczyt r.status na r.getStatus(), a każde przypisanie
+ * na r.setStatus(...). Warunki i zachowanie są takie same jak w start.
+ */
 public final class BoxOffice {
     public void pay(Reservation r) {
         if (r.getStatus().equals("NEW")) {

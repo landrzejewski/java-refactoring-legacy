@@ -6,8 +6,11 @@ import pl.training.workshop.m8.s02_stranglerfig.BookingLedger;
 import pl.training.workshop.m8.s02_stranglerfig.CinemaApi;
 
 /**
- * Krok 4: usunięcie legacy - po zamknięciu okna wycofania LegacyCinema znika (Safe Delete).
- * Fasada zostaje jako granica API; można ją uprościć, gdy routing przestanie być potrzebny.
+ * Krok 4: usunięcie legacy (Safe Delete). Po zamknięciu okna wycofania klasa {@code LegacyCinema}
+ * znika z pakietu - kryterium usunięcia było znane od kroku 1: zero ruchu do starego systemu.
+ * <p>
+ * Kod fasady jest taki sam jak w kroku 3. Zostaje jako granica publicznego API; gdy routing
+ * przestanie być potrzebny, można ją uprościć albo zastąpić jednym modułem.
  */
 public final class CinemaFacade implements CinemaApi {
     private final BookingModule bookings;

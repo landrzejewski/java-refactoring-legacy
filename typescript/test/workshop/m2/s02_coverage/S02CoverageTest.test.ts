@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
 import { Coverage } from '../../../../src/workshop/m2/s02_coverage/Coverage.js';
@@ -8,6 +10,7 @@ import * as start from '../../../../src/workshop/m2/s02_coverage/start/RefundSui
 import * as step1 from '../../../../src/workshop/m2/s02_coverage/step1/RefundSuite.js';
 import * as step2 from '../../../../src/workshop/m2/s02_coverage/step2/RefundSuite.js';
 import * as step3 from '../../../../src/workshop/m2/s02_coverage/step3/RefundSuite.js';
+import { workshopDir } from '../../support/paths.js';
 
 interface Suite {
   run(policy: RefundPolicy): readonly string[];
@@ -30,6 +33,15 @@ describe('S02CoverageTest', () => {
         expect(suite.run(new TracedRefundPolicy(new Coverage()))).toEqual([]);
       });
     }
+  });
+
+  // Teza sceny: pełne pokrycie linii i ani jednego wykrytego błędu. Pomijany, gdy start ma już asercje.
+  it('startCoversEveryLineAndCatchesNothing', (context) => {
+    if (readFileSync(workshopDir('m2', 's02_coverage', 'start', 'RefundSuite.ts'), 'utf8').includes('checks.equal(')) {
+      context.skip('start ma już asercje (późniejszy krok albo praca na żywo)');
+      return;
+    }
+    expect(quality(new start.RefundSuite())).toBe('linie 5/5, gałęzie 2/4, mutanty 0/5');
   });
 
   it('step1HasFullLineCoverageAndMissesAlmostEverything', () => {

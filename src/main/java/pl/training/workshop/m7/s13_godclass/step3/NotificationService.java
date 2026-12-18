@@ -1,8 +1,11 @@
 package pl.training.workshop.m7.s13_godclass.step3;
 
 /**
- * Krok 2: jedyne miejsce, które zna treść powiadomień i statyczny LegacyMailer.
- * Kolejny krok kampanii mógłby tu wprowadzić seam (interfejs mailera) - bez dotykania CinemaManager.
+ * Treść powiadomień (krok 2, Extract Class) - jedyne miejsce, które zna LegacyMailer.
+ *
+ * CinemaManager decyduje, KIEDY powiadomić, a ta klasa - CO i JAK napisać. Teksty i kolejność
+ * (mail przed SMS-em) są identyczne jak w start. Kolejny krok kampanii mógłby tu wprowadzić
+ * seam (interfejs mailera) bez dotykania CinemaManager.
  */
 final class NotificationService {
     void bookingCreated(String email, String bookingId, String title, String[] seats, double total) {

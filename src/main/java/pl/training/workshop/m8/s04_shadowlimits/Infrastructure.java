@@ -8,6 +8,10 @@ import pl.training.workshop.shared.Money;
 /**
  * "Świat zewnętrzny" sceny: poczta, bramka płatności i baza. Każde wywołanie to prawdziwy,
  * nieodwracalny efekt - dlatego zapisujemy je w dzienniku, który sprawdzają testy.
+ * <p>
+ * Dziennik pokazuje to, czego nie widać w zwracanym wyniku: ile maili dostał klient i ile razy
+ * obciążono jego kartę. Format wpisów ({@code MAIL ...}, {@code CHARGE ...}, {@code SAVE ...})
+ * jest jednocześnie formatem, w którym cień porównuje efekty w krokach 2 i 3.
  */
 public final class Infrastructure {
     private final List<String> log = new ArrayList<>();

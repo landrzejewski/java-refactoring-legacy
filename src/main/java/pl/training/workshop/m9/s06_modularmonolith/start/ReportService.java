@@ -6,7 +6,10 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
 
-/** Raport dzienny i rozliczenie z dystrybutorem. */
+/**
+ * Raport dzienny i rozliczenie z dystrybutorem. Rezerwacje czyta przez repozytorium, ale seanse wprost z mapy
+ * {@code LegacyDb}, więc zna układ tablicy {@code Object[]}.
+ */
 final class ReportService {
     private final BookingRepository bookings;
 

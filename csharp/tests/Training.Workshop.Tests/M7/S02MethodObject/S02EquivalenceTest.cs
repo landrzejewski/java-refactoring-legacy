@@ -4,7 +4,11 @@ using Training.Workshop.Tests.Support;
 
 namespace Training.Workshop.Tests.M7.S02MethodObject;
 
-/// <summary>Test równoważności: start i każdy krok wyceniają zamówienia identycznie.</summary>
+/// <summary>
+/// Test równoważności: start i każdy krok wyceniają zamówienia identycznie.
+/// Przypadek "grupa 10 osob z VIP" pilnuje kolejności kroków w obiekcie metody:
+/// dopłata VIP jest doliczana PRZED rabatem grupowym (260.00 - 26.00 = 234.00).
+/// </summary>
 public sealed class S02EquivalenceTest
 {
     private static readonly TimeOnly Evening = new(20, 0);
@@ -31,6 +35,11 @@ public sealed class S02EquivalenceTest
                 ["STUDENT", "STUDENT", "STUDENT", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL"],
                 0, false, false),
             MakeQuote("208.12", "0.00", "208.12", 20))
+        .Expect("grupa 10 osob z VIP: rabat 10% liczony takze od doplaty VIP",
+            new GroupOrder("2D", Evening,
+                ["NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL"],
+                1, false, false),
+            MakeQuote("234.00", "0.00", "234.00", 23))
         .Expect("3D z wlasnymi okularami",
             new GroupOrder("3D", Evening, ["NORMAL"], 0, true, false),
             MakeQuote("32.00", "0.00", "32.00", 3))

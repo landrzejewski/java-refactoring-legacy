@@ -7,8 +7,9 @@ import pl.training.workshop.m8.s04_shadowlimits.BookingRequest;
 import pl.training.workshop.m8.s04_shadowlimits.Infrastructure;
 
 /**
- * Krok 1: cień nadal podaje kandydatowi prawdziwe efekty - podwójne maile i obciążenia zostają.
- * Ale mamy już szew: w następnym kroku wystarczy podać inną implementację Effects.
+ * Krok 1: cień nadal podaje kandydatowi prawdziwe efekty ({@link RealEffects}) - podwójne maile
+ * i obciążenia zostają. To celowe: refaktoryzacja przygotowawcza nie naprawia błędów.
+ * Ale mamy już szew: w następnym kroku wystarczy podać inną implementację {@link Effects}.
  */
 public final class ShadowBooking {
     private final LegacyBookingFlow legacy;
@@ -17,7 +18,7 @@ public final class ShadowBooking {
 
     public ShadowBooking(Infrastructure infra) {
         this.legacy = new LegacyBookingFlow(infra);
-        this.candidate = new NewBookingFlow(new RealEffects(infra));
+        this.candidate = new NewBookingFlow(new RealEffects(infra)); // nadal prawdziwe efekty
     }
 
     public String book(BookingRequest request) {

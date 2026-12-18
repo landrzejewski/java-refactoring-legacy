@@ -2,7 +2,11 @@ package pl.training.workshop.m3.s12_cleanarchitecture.step2;
 
 import pl.training.workshop.m3.s12_cleanarchitecture.RowStore;
 
-/** Krok 2: adapter wyjściowy - mapuje rekord na kolumny tabeli. */
+/**
+ * Adapter wyjściowy portu {@link ReservationStore}: mapuje rekord {@link NewReservation} na kolumny
+ * tabeli {@code RowStore}. Tylko on zna kolejność kolumn.
+ * <p>Powstał w kroku 2. Do końca sceny zmienia się tylko jego pakiet i importy.
+ */
 public final class RowStoreReservationStore implements ReservationStore {
     private final RowStore db;
 

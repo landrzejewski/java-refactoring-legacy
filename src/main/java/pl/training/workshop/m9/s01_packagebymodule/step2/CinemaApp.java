@@ -9,8 +9,11 @@ import pl.training.workshop.m9.s01_packagebymodule.step2.sales.SaleRepository;
 import pl.training.workshop.m9.s01_packagebymodule.step2.sales.Sales;
 
 /**
- * Krok 2: każdy moduł ma jedną klasę wejściową (Repertoire, Sales, Loyalty). Sprzedaż prosi sąsiadów
- * o wykonanie operacji, zamiast zmieniać ich dane. Repozytoria są jednak nadal publiczne.
+ * Krok 2: każdy moduł ma jedną publiczną klasę wejściową: {@code Repertoire}, {@code Sales}, {@code Loyalty}
+ * (Rename Class z dawnych serwisów). Sprzedaż prosi sąsiadów o wykonanie operacji, zamiast zmieniać ich dane.
+ *
+ * <p>Co zostaje: repozytoria są nadal publiczne i tworzy je {@code CinemaApp}, więc nic poza dobrą wolą nie
+ * broni dostępu do nich. To zadanie kroku 3.
  */
 public final class CinemaApp implements CinemaApi {
     private final Repertoire repertoire = new Repertoire(new ScreeningRepository());

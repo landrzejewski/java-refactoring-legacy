@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Krok 2: Screening przejął też listę wolnych miejsc
- * (Move Method z BookingPrinter.remainingSeats).
+ * Seans po kroku 2: ma całe zachowanie, które dotyczy tylko jego danych:
+ * opis (headline) i wolne miejsca bez wskazanego (freeSeatsWithout).
  *
  * @param format    legacy kod formatu: 1 = 2D, 2 = 3D, 3 = IMAX
  * @param freeSeats numery wolnych miejsc (kolejność ze starego systemu, nie zawsze rosnąca)
@@ -29,7 +29,7 @@ public record Screening(String title, int format, LocalDateTime start, int hall,
      */
     public List<Integer> freeSeatsWithout(Integer seat) {
         List<Integer> free = new ArrayList<>(freeSeats);
-        free.remove(seat);
+        free.remove(seat); // Integer: remove(Object), czyli usuń miejsce o tym numerze
         return free;
     }
 }

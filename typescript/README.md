@@ -61,7 +61,7 @@ Różnice względem Javy (szczegóły w przewodniku, akapity "Różnica względe
 
 - Tam, gdzie Java wypisuje nazwę wyjątku, test oczekuje nazwy klasy błędu TS (np. `IllegalArgumentError`).
 - Brak przeciążeń, `final`, pakietowej widoczności i `sealed`: osobne nazwy metod lub sygnatury przeciążeń, unie dyskryminowane z `assertNever`, moduły bez eksportu.
-- Sceny zależne od mechanizmów Javy mają odpowiedniki TS: zgodność binarna -> wcześniej skompilowany klient JS, serializacja -> kształt JSON i DTO, bramka kompilatora `-Xlint` i codemod na Compiler Tree API -> `typescript-api` (TS 5.9) z ostrzejszymi opcjami i transformerem.
-- Próbki kodu dla bramki jakości (m8/s10) są wyłączone z `tsconfig.json` i `tsconfig.build.json`.
+- Sceny zależne od mechanizmów Javy mają odpowiedniki TS: zgodność binarna -> wcześniej skompilowany klient JS, serializacja -> kształt JSON i DTO, kompilator w bramce jakości (m8/s08) -> `typescript-api` (TS 5.9) z ostrzejszymi opcjami.
+- Próbki kodu dla bramki jakości (m8/s08) są wyłączone z `tsconfig.json` i `tsconfig.build.json`.
 - Moduły w m9 wystawiają API przez `index.ts`, a wnętrze trzymają w `internal/`. Granicy pilnuje test architektury, a w prawdziwym projekcie reguła lintera albo osobne paczki.
 - Pokrycie kodu mierzy c8 lub Istanbul, a testy mutacyjne uruchamia Stryker (odpowiedniki JaCoCo i PIT).

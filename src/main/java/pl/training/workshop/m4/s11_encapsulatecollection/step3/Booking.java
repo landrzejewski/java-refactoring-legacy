@@ -7,9 +7,15 @@ import java.util.List;
 import pl.training.workshop.m4.s11_encapsulatecollection.Seat;
 
 /**
- * Krok 3 (zmiana kontraktu): getter zwraca MIGAWKĘ ({@code List.copyOf}).
- * Klient nie zmieni członkostwa i NIE widzi późniejszych zmian - dostaje stan z chwili wywołania.
- * Wybór między widokiem a migawką to decyzja o kontrakcie, nie szczegół implementacji.
+ * Krok 3 (zmiana kontraktu gettera): seats() zwraca MIGAWKĘ ({@code List.copyOf}).
+ *
+ * <p>Co się zmieniło: klient nie zmieni członkostwa i NIE widzi późniejszych zmian, bo dostaje
+ * niemodyfikowalną kopię z chwili wywołania. To nie jest "lepsza wersja kroku 2", tylko inny
+ * kontrakt: widok pasuje dla kogoś, kto potrzebuje bieżącego stanu, migawka dla wyniku, który
+ * idzie dalej (raport, e-mail, inny wątek).
+ *
+ * <p>Bez zmian: wynik operacji kasy. Koszt: kopia przy każdym odczycie, a List.copyOf odrzuca null
+ * (gdyby ktoś dodał null przez addSeat, getter rzuci NullPointerException).
  */
 public final class Booking {
     private static final BigDecimal PRICE_2D = new BigDecimal("25.00");

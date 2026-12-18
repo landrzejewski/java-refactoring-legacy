@@ -3,6 +3,10 @@ package pl.training.workshop.m9.s02_tableownership.start.sales;
 import pl.training.workshop.m9.s02_tableownership.Database;
 import pl.training.workshop.m9.s02_tableownership.Database.Row;
 
+/**
+ * Sprzedaż: rezerwacje i płatność kartą. Poza swoją tabelą sama nalicza punkty w tabeli programu
+ * lojalnościowego, więc zna jego regułę i kolumny.
+ */
 public final class Sales {
     private final Database database;
 

@@ -2,7 +2,9 @@ package pl.training.workshop.m5.s06_extractinterface.step2;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 2: bez zmian. */
+/**
+ * Krok 2 sceny s06: bez zmian.
+ */
 public final class Snack implements Priceable {
     private final String name;
     private final Money price;

@@ -6,9 +6,14 @@ import java.math.RoundingMode;
 import pl.training.workshop.m3.s01_dryknowledge.Ticket;
 
 /**
- * Krok 3: Substitute Algorithm - zwrot korzysta z {@code ticketPrice},
- * kopia {@code paidFor} usunięta (Safe Delete). Test równoważności potwierdza,
- * że obie kopie reguły dawały te same kwoty dla wszystkich przypadków.
+ * Krok 3: Substitute Algorithm. {@code refund} woła {@link #ticketPrice} zamiast {@code paidFor}, a
+ * {@code paidFor} usunęliśmy (Safe Delete), bo nikt jej już nie wołał.
+ * <p>Dlaczego to bezpieczne: zielony {@code S01EquivalenceTest} pokazuje, że obie kopie dawały te same
+ * kwoty dla sprawdzonych przypadków: każdy format, każdy typ biletu, poranek i jego granica 12:00.
+ * To mocny dowód, ale nie formalny. Gdyby kopie się różniły, test byłby czerwony i decyzja, która
+ * wersja jest prawdziwa, należałaby do biznesu, a nie do programisty.
+ * <p>Co zostaje: reguła ceny ma już jedną reprezentację, ale mieszka w kasie obok reguł zwrotu. Krok 4
+ * daje jej osobnego właściciela.
  */
 public final class BoxOffice {
     public BigDecimal sell(Ticket ticket) {

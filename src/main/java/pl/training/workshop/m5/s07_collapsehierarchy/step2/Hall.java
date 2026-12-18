@@ -1,6 +1,11 @@
 package pl.training.workshop.m5.s07_collapsehierarchy.step2;
 
-/** Krok 2: Replace Constructor with Factory Method - Hall.imax(...) przejmuje jedyną wiedzę z ImaxHall. */
+/**
+ * Krok 2 sceny s07: Replace Constructor with Factory Method.
+ *
+ * Co się zmieniło: fabryka {@code Hall.imax(...)} przejmuje regułę z konstruktora {@link ImaxHall}
+ * i tworzy zwykłą {@code Hall}. Wiedza o sali IMAX ma teraz nazwę w klasie, której używają klienci.
+ */
 public class Hall {
     private final String name;
     private final int rows;
@@ -15,6 +20,7 @@ public class Hall {
     }
 
     /** Sala IMAX: VIP zawsze w dwóch ostatnich rzędach (wiedza przeniesiona z konstruktora ImaxHall). */
+    // dodane w kroku 2: reguła z konstruktora ImaxHall dostała nazwę
     public static Hall imax(String name, int rows, int seatsPerRow) {
         return new Hall(name, rows, seatsPerRow, rows - 1);
     }

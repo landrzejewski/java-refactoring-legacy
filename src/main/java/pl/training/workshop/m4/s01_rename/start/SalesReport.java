@@ -12,9 +12,15 @@ import java.util.stream.Collectors;
 import pl.training.workshop.m4.s01_rename.Sale;
 
 /**
- * Start: raport sprzedaży dla dystrybutora (CSV). Nazwy nic nie mówią: calc2, s, flag, m, x, l,
- * a komponenty wiersza to t, n, d. Dwie nazwy żyją też POZA Javą:
- * "calc2" w konfiguracji ReportJob (refleksja) i t/n/d w nagłówku CSV (refleksja po rekordzie).
+ * Start: raport sprzedaży dla dystrybutora (CSV, jeden wiersz na film, tytuły alfabetycznie).
+ *
+ * <p>Co boli: nazwy nic nie mówią. Metoda nazywa się calc2, parametry s i flag, zmienne m, x, l, b,
+ * a komponenty wiersza t, n, d. Żeby zrozumieć, co liczy metoda, trzeba przeczytać ją całą.
+ *
+ * <p>Na co patrzeć, zanim zmienisz nazwę: nie każda nazwa żyje tylko w Javie. Sprawdź, kto jeszcze
+ * zna nazwę metody (zajrzyj do ReportJob) i skąd się bierze pierwszy wiersz pliku (metoda header).
+ * S01EquivalenceTest pilnuje obu wyjść: CSV z wywołania w Javie i CSV z zadania uruchamianego
+ * z konfiguracji.
  */
 public final class SalesReport {
     /** Wiersz raportu. Nazwy komponentów trafiają do nagłówka CSV. */
@@ -43,6 +49,7 @@ public final class SalesReport {
     }
 
     private static String header() {
+        // pierwszy wiersz pliku dla dystrybutora powstaje z nazw komponentów rekordu Line
         return Arrays.stream(Line.class.getRecordComponents())
                 .map(RecordComponent::getName)
                 .collect(Collectors.joining(";"));

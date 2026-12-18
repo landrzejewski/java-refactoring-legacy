@@ -9,9 +9,14 @@ import java.util.TreeMap;
 import pl.training.workshop.m3.s07_srp.Sale;
 
 /**
- * Krok 2: rozdzielenie wspólnego helpera według aktora. Marketing dostaje własną
- * {@code popularity} - dziś liczoną tak samo jak {@code revenue}, ale to inna wiedza
- * z innym właścicielem. Świadome powtórzenie kodu, nie wiedzy.
+ * Krok 2: rozdzielenie wspólnego helpera według aktora. Marketing dostaje własną metodę
+ * {@link #popularity}, dziś liczoną tak samo jak {@link #revenue}, ale to inna wiedza z innym
+ * właścicielem.
+ * <p>To świadome powtórzenie kodu, a nie wiedzy (por. scena s02): formuły są dziś równe przypadkiem.
+ * Gdy marketing zechce liczyć popularność bez baru, zmieni tylko {@code popularity}. Zachowanie bez
+ * zmian.
+ * <p>Kolejność ma znaczenie: helper rozdzielamy przed wydzieleniem klas, inaczej trzeba by go było
+ * przenieść do wspólnej klasy pomocniczej i problem by wrócił.
  */
 public final class DailyReport {
     public String render(List<Sale> sales) {

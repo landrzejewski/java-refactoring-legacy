@@ -2,7 +2,10 @@ package pl.training.workshop.m6.s15_command.step3;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: gałąź REFUND jako obiekt komendy. */
+/**
+ * Krok 3: polecenie konkretne - gałąź REFUND jako obiekt. Kolejność sprawdzeń jak w start:
+ * najpierw znany film, potem liczba sprzedanych biletów.
+ */
 public final class RefundCommand implements ConsoleCommand {
     @Override
     public String execute(String args, Till till) {

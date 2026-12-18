@@ -5,9 +5,11 @@ import java.util.List;
 import pl.training.workshop.m3.s07_srp.Sale;
 
 /**
- * Krok 3 (rozwiązanie): Extract Class - każda sekcja w klasie swojego aktora.
- * DailyReport tylko składa dokument (koordynuje, nie zna polityk). Zmiana definicji
- * hitu dotyka wyłącznie {@link MarketingSection}.
+ * Krok 3 (rozwiązanie): Extract Class, po jednej klasie na aktora: {@link AccountingSection} i
+ * {@link MarketingSection}. {@code DailyReport} tylko składa dokument z dwóch sekcji. Koordynuje,
+ * ale nie zna żadnej polityki.
+ * <p>Efekt: zmiana definicji hitu dotyka wyłącznie {@code MarketingSection}, zmiana stawki VAT
+ * wyłącznie {@code AccountingSection}. Dokument identyczny co do znaku.
  */
 public final class DailyReport {
     private final AccountingSection accounting = new AccountingSection();

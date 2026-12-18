@@ -1,6 +1,8 @@
 package pl.training.workshop.m5.s07_collapsehierarchy.step1;
 
-/** Krok 1: bez zmian. */
+/**
+ * Krok 1 sceny s07: bez zmian.
+ */
 public class Hall {
     private final String name;
     private final int rows;

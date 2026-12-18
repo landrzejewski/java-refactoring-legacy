@@ -2,7 +2,7 @@ package pl.training.workshop.m9.s06_modularmonolith.step2.notifications;
 
 import pl.training.workshop.m9.s06_modularmonolith.step2.sales.Formats;
 
-/** Treść powiadomień i statyczny LegacyMailer. */
+/** Krok 2: bez zmian. Cykl ze sprzedażą przez {@code sales.Formats} nadal istnieje. */
 public final class NotificationService {
     public void bookingCreated(String email, String bookingId, String title, String[] seats, double total) {
         LegacyMailer.send(email, "Rezerwacja " + bookingId,

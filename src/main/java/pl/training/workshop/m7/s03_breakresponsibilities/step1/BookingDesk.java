@@ -7,7 +7,16 @@ import java.util.Optional;
 import pl.training.workshop.m7.s03_breakresponsibilities.BookingRequest;
 import pl.training.workshop.m7.s03_breakresponsibilities.Outbox;
 
-/** Krok 1: Extract Class dla walidacji - BookingDesk deleguje do BookingValidator. */
+/**
+ * Krok 1: Extract Class dla walidacji.
+ *
+ * Co się zmieniło: blok "walidacja" trafił do BookingValidator.firstError(), który zwraca
+ * Optional z komunikatem pierwszego błędu. book() zwraca ten komunikat bez zmian.
+ *
+ * Bez zmian: kolejność kontroli (e-mail, potem brak miejsc, potem format miejsca),
+ * treść błędów i to, że przy błędzie nic nie trafia do Outbox.
+ * Na następne kroki zostają wycena i powiadomienie.
+ */
 public final class BookingDesk {
     private final Outbox outbox;
     private final BookingValidator validator = new BookingValidator();

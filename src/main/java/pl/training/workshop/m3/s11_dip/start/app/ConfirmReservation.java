@@ -4,13 +4,19 @@ import pl.training.workshop.m3.s11_dip.Reservation;
 import pl.training.workshop.m3.s11_dip.start.infra.SmtpMailSender;
 
 /**
- * Start: polityka (potwierdzenie rezerwacji) sama tworzy szczegół techniczny,
- * składa nagłówki MIME i interpretuje kody SMTP. Zależność źródłowa i przepływ
- * sterowania biegną w tę samą stronę: app -&gt; infra. Nie da się jej przetestować
- * bez "wysłania maila" i nie da się zmienić kanału (SMS) bez edycji polityki.
+ * Start: przypadek użycia (polityka) "potwierdź rezerwację". Sam tworzy klienta SMTP w
+ * inicjalizatorze pola, składa nagłówki MIME i interpretuje kody odpowiedzi SMTP.
+ * <p>Problem: import i przepływ sterowania biegną w tę samą stronę, {@code app -> infra}. Polityka zna
+ * host, port, format MIME i znaczenie kodu "250". Zmiana kanału na SMS albo innej biblioteki
+ * pocztowej wymaga edycji reguły biznesowej.
+ * <p>Dlaczego to boli: tej klasy nie da się przetestować bez "wysłania maila", a jej testy psują się
+ * przy każdej zmianie technicznej, choć reguła (rezerwacja musi mieć miejsca, treść wiadomości) się
+ * nie zmieniła.
+ * <p>Gdzie patrzeć: narysuj strzałki importów i strzałki wywołań między {@code app} i {@code infra}.
+ * Czego ta polityka naprawdę potrzebuje, opisane jej językiem?
  */
 public final class ConfirmReservation {
-    private final SmtpMailSender mail = new SmtpMailSender("smtp.kino.pl", 25);
+    private final SmtpMailSender mail = new SmtpMailSender("smtp.kino.pl", 25); // polityka sama wybiera technologię
 
     public String confirm(Reservation reservation) {
         if (reservation.seats() < 1) {

@@ -3,8 +3,12 @@ package pl.training.workshop.m3.s12_cleanarchitecture.step2;
 import java.math.BigDecimal;
 
 /**
- * Krok 2: przypadek użycia zależy tylko od własnych portów. Protokół efektów jest
- * jawny: najpierw zapis, potem powiadomienie - błąd zapisu oznacza brak powiadomienia.
+ * Krok 2: przypadek użycia zależy tylko od własnych portów: {@link ReservationStore} i
+ * {@link BookingNotifier}. Mapowanie na {@code Object[]} i temat komunikatu przeszły do adapterów.
+ * <p>Protokół efektów jest jawny: najpierw zapis, potem powiadomienie. Błąd zapisu oznacza brak
+ * powiadomienia. Ta kolejność nie daje atomowości: gdyby powiadomienie się nie udało, zapis już
+ * istnieje. W systemie rozproszonym potrzebny byłby outbox transakcyjny.
+ * <p>Co zostaje: wszystkie klasy leżą w jednym pakiecie, więc granicy nie widać w strukturze kodu.
  */
 public final class BookSeats {
     private final ReservationStore store;
@@ -21,7 +25,7 @@ public final class BookSeats {
         }
         NewReservation reservation = new NewReservation(
                 command.email(), command.format(), command.rows().size(), price(command));
-        String id = store.save(reservation);
+        String id = store.save(reservation); // wyjątek tutaj: brak powiadomienia
         notifier.reservationCreated(id, reservation);
         return new Booking(id, reservation.total());
     }

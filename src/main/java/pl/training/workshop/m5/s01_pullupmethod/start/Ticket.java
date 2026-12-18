@@ -5,8 +5,17 @@ import java.util.Objects;
 import pl.training.workshop.shared.Money;
 
 /**
- * Start: wspólna nadklasa biletów istnieje, ale nie wie nic o cenie ani etykiecie.
- * Każda podklasa ma własne {@code price()} i własne {@code label()} - trzy teksty, jedno zachowanie.
+ * Stan wyjściowy sceny s01: wspólna nadklasa trzech biletów.
+ *
+ * Co jest nie tak: baza zna tytuł i cenę bazową, ale nie wie nic o cenie końcowej ani o etykiecie.
+ * Każda podklasa deklaruje własne {@code price()} i własne {@code label()}, więc trzy teksty opisują
+ * jedno zachowanie (etykieta to "tytuł: cena").
+ *
+ * Dlaczego to boli: zmiana formatu etykiety wymaga zmiany w trzech plikach, a pominięcie jednego
+ * sprawi, że bilety zaczną się różnić. Klient nie może wywołać {@code label()} na typie {@code Ticket}.
+ *
+ * Gdzie patrzeć: porównaj trzy metody {@code label()} w podklasach. Czy robią to samo, choć są napisane
+ * inaczej? I czego potrzebuje {@code label()}, czego ta klasa jeszcze nie deklaruje?
  */
 public abstract class Ticket {
     private final String title;

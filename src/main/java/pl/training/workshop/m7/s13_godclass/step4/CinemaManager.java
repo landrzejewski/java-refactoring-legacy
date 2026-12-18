@@ -10,10 +10,18 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 /**
- * Krok 4 (rozwiązanie): Extract Class ReportService - raport dzienny i rozliczenie z dystrybutorem
- * przeniesione (Move Function) do usługi czytającej z BookingRepository. CinemaManager
- * zostaje fasadą o niezmienionym publicznym API. Dalsze wycinki (zwroty, lojalność, repertuar)
- * robimy wtedy, gdy przyniosą wartość dla planowanej zmiany - kampania, nie przepisanie.
+ * Krok 4 (rozwiązanie): wycinek "raporty" - Extract Class ReportService.
+ *
+ * Co się zmieniło: dailyReport() i settlement() przeniesione do ReportService, który czyta
+ * rezerwacje przez BookingRepository. W CinemaManager zostały metody o tych samych
+ * sygnaturach, które tylko delegują.
+ *
+ * Stan po kampanii: CinemaManager jest fasadą o niezmienionym publicznym API, cztery
+ * wydzielone klasy mają po jednym powodzie zmiany. Świadomie zostają: double w kwotach,
+ * globalny LegacyDb, seanse w Object[], statusy jako liczby i brak atomowości
+ * (wyjątek przy wysyłce maila po zapisie zostawia rezerwację bez maila, jak w start).
+ * Dalsze wycinki (zwroty, lojalność, repertuar) robimy wtedy, gdy przyniosą wartość
+ * dla planowanej zmiany - to kampania, a nie przepisanie.
  * Krok 1: PricingService, krok 2: NotificationService, krok 3: BookingRepository.
  */
 public class CinemaManager {

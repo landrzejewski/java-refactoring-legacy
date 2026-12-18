@@ -2,7 +2,10 @@ package pl.training.workshop.m9.s06_modularmonolith.start;
 
 import java.util.Collection;
 
-/** Dostęp do tabeli rezerwacji we wspólnej bazie LegacyDb. */
+/**
+ * Dostęp do tabeli rezerwacji we wspólnej bazie {@code LegacyDb}. Pod spodem globalna mapa i globalny licznik
+ * numerów, wspólne dla wszystkich egzemplarzy {@code CinemaManager}.
+ */
 final class BookingRepository {
     String nextId() {
         return "B" + (LegacyDb.sequence++);

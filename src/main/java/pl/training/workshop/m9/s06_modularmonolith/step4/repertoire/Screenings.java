@@ -5,7 +5,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Publiczne API repertuaru. Klasa Screening z mutowalnym stanem nie wychodzi poza ten pakiet. */
+/**
+ * Krok 4: publiczne API repertuaru. Klasa {@code Screening} z mutowalnym stanem nie wychodzi poza ten pakiet,
+ * a zmiany miejsc idą przez operacje z identyfikatorem seansu.
+ *
+ * <p>Kompromis: {@code refusal} i {@code takeSeats} to dwa osobne wywołania, a {@code takeSeats} nie sprawdza
+ * reguł ponownie. W jednym wątku to bezpieczne. Przy równoległej sprzedaży sprawdzenie i zmiana muszą być jedną
+ * operacją na agregacie seansu, z kontrolą wersji (scena s04).
+ */
 public final class Screenings {
     private final Map<String, Screening> screenings = new LinkedHashMap<>();
 

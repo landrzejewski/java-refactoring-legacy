@@ -8,7 +8,16 @@ import pl.training.workshop.m6.s09_observer.Mailer;
 import pl.training.workshop.m6.s09_observer.Payment;
 import pl.training.workshop.m6.s09_observer.SmsGateway;
 
-/** Krok 1: Extract Method notifyPaid + obiekt zdarzenia. Powiadomienia nadal na sztywno. */
+/**
+ * Krok 1: obiekt zdarzenia i Extract Method {@code notifyPaid}.
+ *
+ * <p>Co się zmieniło: trzy powiadomienia wydzielono do {@link #notifyPaid(ReservationPaid)},
+ * a dane czytają one ze zdarzenia, nie z {@link Payment}. {@code confirm} najpierw zapisuje
+ * opłatę, potem tworzy zdarzenie i powiadamia.
+ *
+ * <p>Co bez zmian: odbiorcy, kolejność, fail-fast. Nic nie jest jeszcze dynamiczne - to
+ * przygotowanie, żeby każdy odbiorca dostawał ten sam obiekt zdarzenia.
+ */
 public final class PaymentService {
     private final Mailer mailer;
     private final SmsGateway sms;
@@ -30,6 +39,7 @@ public final class PaymentService {
                 payment.reservationId(), payment.email(), payment.phone(), payment.amount()));
     }
 
+    // Jedno miejsce powiadamiania - w kroku 2 zamieni się w pętlę po obserwatorach.
     private void notifyPaid(ReservationPaid event) {
         mailer.send(event.email(),
                 "Potwierdzenie platnosci " + event.reservationId() + ": " + event.amount());

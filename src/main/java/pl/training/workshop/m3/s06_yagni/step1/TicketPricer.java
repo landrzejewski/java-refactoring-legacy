@@ -9,9 +9,12 @@ import java.util.Map;
 import pl.training.workshop.m3.s06_yagni.TicketQuote;
 
 /**
- * Krok 1: Inline Class - rejestr pluginów i konfiguracja napisem znikają.
- * Reguły to zwykła lista tworzona przez new; priorytet (Safe Delete) był potrzebny
- * tylko do sortowania w rejestrze. Literówka w nazwie reguły już się nie skompiluje.
+ * Krok 1: Inline Class dla rejestru. Reguły to zwykła lista {@link #rules} tworzona przez
+ * {@code new}, a {@code RuleRegistry}, konfiguracja napisem i oba konstruktory zniknęły. Priorytet
+ * usunęliśmy z interfejsu i reguł (Safe Delete), bo służył tylko do sortowania w rejestrze.
+ * <p>Zachowanie bez zmian: lista ma tę samą kolejność co posortowany rejestr (poranek, potem VIP), a
+ * obie reguły i tak nie zależą od kolejności. Literówka w nazwie reguły już się nie skompiluje.
+ * <p>Co zostaje: mapa kontekstu z rzutowaniami. Zajmie się nią krok 2.
  */
 public final class TicketPricer {
     private final List<PricingRule> rules = List.of(new MorningRule(), new VipRule());

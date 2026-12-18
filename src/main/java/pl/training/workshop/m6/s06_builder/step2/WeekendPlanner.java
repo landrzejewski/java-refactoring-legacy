@@ -3,7 +3,10 @@ package pl.training.workshop.m6.s06_builder.step2;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 
-/** Krok 2: klient bez zmian - zmieniła się tylko reprezentacja drzewa pod builderem. */
+/**
+ * Krok 2: klient bez zmian względem kroku 1 - zmieniła się tylko reprezentacja drzewa
+ * pod builderem. To dowód, że builder dobrze ukrywa budowę: zmiana modelu nie dotknęła klienta.
+ */
 public final class WeekendPlanner {
     public DaySchedule plan(LocalDate date) {
         DayOfWeek dayOfWeek = date.getDayOfWeek();

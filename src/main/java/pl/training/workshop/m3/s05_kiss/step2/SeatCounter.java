@@ -5,9 +5,14 @@ import java.util.List;
 import pl.training.workshop.m3.s05_kiss.Hall;
 
 /**
- * Krok 2 (rozwiązanie): Substitute Algorithm - zwykłe pętle zamiast regex i strumieni
- * indeksów. Złożoność istotna (co to znaczy "wolne miejsce", od którego rzędu VIP)
- * zostaje, ale jest nazwana: {@link #FREE} i {@link #vipRows}.
+ * Krok 2 (rozwiązanie): Substitute Algorithm. Zwykłe pętle po rzędach i znakach zamiast wyrażenia
+ * regularnego, a rzędy VIP to fragment listy ({@code subList}) zamiast strumienia indeksów.
+ * <p>Złożoność istotna zostaje, ale jest nazwana: {@link #FREE} mówi, co znaczy wolne miejsce, a
+ * {@link #vipRows} mówi, od którego rzędu zaczyna się VIP. {@code Math.clamp} obcina
+ * {@code vipFromRow} do zakresu rzędów, tak jak filtr w poprzednich wersjach: za duża wartość daje
+ * pustą strefę VIP, za mała całą salę.
+ * <p>Zachowanie bez zmian, także dla zablokowanego miejsca, przejścia i pustej sali. Pętla jest
+ * dłuższa niż regex, ale prostsza w czytaniu: KISS nie znaczy "najmniej linii".
  */
 public final class SeatCounter {
     private static final char FREE = '.';
@@ -25,7 +30,7 @@ public final class SeatCounter {
         int free = 0;
         for (String row : rows) {
             for (char seat : row.toCharArray()) {
-                if (seat == FREE) {
+                if (seat == FREE) { // 'X', 'B' i przejście ' ' nie są wolne
                     free++;
                 }
             }

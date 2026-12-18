@@ -53,7 +53,7 @@ Różnice względem Javy (szczegóły w przewodniku, akapity "Różnica względe
 
 - Wartości enumów w PascalCase także w oczekiwanych tekstach testów (np. `cannot pay in New`); tam, gdzie Java wypisuje nazwę wyjątku, test oczekuje nazwy wyjątku .NET.
 - Testy dotykające statycznego stanu starego systemu działają w kolekcji `Legacy` (bez zrównoleglenia).
-- Sceny zależne od mechanizmów Javy mają odpowiedniki .NET: `sealed`/`permits` -> konstruktor `private protected` i test Roslyn, bridge methods -> ręczny "most" w interfejsie niegenerycznym, zgodność binarna i serializacja -> kompilacja Roslyn w pamięci i `System.Text.Json`, codemod -> `CSharpSyntaxRewriter`, bramka kompilatora `-Xlint` (m8/s08) -> Roslyn z ostrzeżeniami jako błędami, bramka jakości (m8/s10) -> kompilacja i uruchomienie testów w pamięci przez Roslyn.
-- Próbki kodu dla bramki jakości (m8/s10) są wyłączone z kompilacji projektu (`Compile Remove`), a scena m8/s08 ma własny `.editorconfig` wyciszający ostrzeżenia, które bramka ma wykrywać.
+- Sceny zależne od mechanizmów Javy mają odpowiedniki .NET: `sealed`/`permits` -> konstruktor `private protected` i test Roslyn, bridge methods -> ręczny "most" w interfejsie niegenerycznym, zgodność binarna i serializacja -> kompilacja Roslyn w pamięci i `System.Text.Json`, bramka jakości (m8/s08) -> kompilacja i uruchomienie testów w pamięci przez Roslyn.
+- Próbki kodu dla bramki jakości (m8/s08) są wyłączone z kompilacji projektu (`Compile Remove`), bo celowo zawierają ostrzeżenia, które bramka ma wykrywać.
 - Moduły w m9 leżą w jednym projekcie, więc `internal` nie chroni ich przed sobą nawzajem. Wnętrza są w przestrzeniach nazw `...Internal`, a granicy pilnuje test architektury. W prawdziwym systemie każdy moduł byłby osobnym projektem.
 - Pokrycie kodu mierzy coverlet, a testy mutacyjne uruchamia Stryker.NET (odpowiedniki JaCoCo i PIT).

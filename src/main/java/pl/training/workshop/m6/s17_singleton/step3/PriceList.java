@@ -6,8 +6,18 @@ import java.util.Map;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 3: enum singleton bez zmian, ale implementuje Tariff - to domyślna, nie jedyna
- * implementacja. Cykl życia (jedna instancja) to decyzja korzenia kompozycji.
+ * Krok 3: enum z kroku 2 bez zmian w logice, ale implementuje {@link Tariff}.
+ *
+ * <p>Cennik standardowy jest teraz domyślną, nie jedyną implementacją kontraktu. Jedna instancja
+ * zostaje (cennik dalej powstaje raz), ale {@code TicketDesk} już o tym nie wie - dostaje
+ * {@link Tariff} przez konstruktor.
+ *
+ * <p>Co zostaje na później (pełne Inline Singleton ze slajdu 6.14): pole {@code INSTANCE} jest
+ * nadal publiczne, a jedynym miejscem, które go używa, jest bezargumentowy konstruktor
+ * {@code TicketDesk}. W aplikacji z korzeniem kompozycji (miejscem, gdzie składa się obiekty)
+ * cennik tworzy się tam raz i przekazuje kasom; wtedy {@code INSTANCE} i stary konstruktor
+ * można usunąć. W tej scenie zostają, bo z bezargumentowego konstruktora korzystają dotychczasowi
+ * klienci i testy.
  */
 public enum PriceList implements Tariff {
     INSTANCE;

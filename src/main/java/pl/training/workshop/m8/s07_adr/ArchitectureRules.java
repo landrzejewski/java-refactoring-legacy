@@ -10,13 +10,22 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
- * Wykonywalny model decyzji z ADR-0007. Każda reguła ma identyfikator z ADR, więc naruszenie
- * w teście prowadzi wprost do uzasadnienia decyzji. Reguły działają na tekście źródeł
- * (świadome uproszczenie - patrz "Konsekwencje" w ADR).
+ * Wykonywalny model decyzji z ADR-0007 (fitness function). Wspólny dla start i kroków: dostaje
+ * katalog wariantu i sprawdza pliki {@code .java} w jego podkatalogu {@code pricing}.
+ * <p>
+ * Każda reguła ma identyfikator z ADR, więc naruszenie w teście, np.
+ * {@code "ADR-0007/R1 TicketPricing.java:3"}, prowadzi wprost do uzasadnienia decyzji.
+ * ADR mówi, dlaczego; ta klasa sprawdza, czy kod nadal przestrzega decyzji.
+ * <p>
+ * Reguły działają na tekście źródeł linia po linii i pomijają linie komentarzy. To świadome
+ * uproszczenie (patrz "Konsekwencje" w ADR): pełna nazwa klasy bez importu albo refleksja
+ * ominą regułę R1. W prawdziwym projekcie to samo robi ArchUnit na bajtkodzie.
  */
 public final class ArchitectureRules {
     public enum Rule {
+        // R1: import czegokolwiek z pakietu notification
         R1_PRICING_WITHOUT_NOTIFICATION("ADR-0007/R1", Pattern.compile("^import .*\\.notification\\.")),
+        // R2: słowo double albo Double w kodzie (nie w komentarzu)
         R2_PRICING_USES_MONEY("ADR-0007/R2", Pattern.compile("\\b(double|Double)\\b"));
 
         private final String id;
@@ -55,6 +64,7 @@ public final class ArchitectureRules {
         return violations;
     }
 
+    /** Przybliżenie: liczy się tylko początek linii, więc komentarz na końcu linii kodu jest sprawdzany. */
     private static boolean isComment(String line) {
         return line.startsWith("//") || line.startsWith("/*") || line.startsWith("*");
     }

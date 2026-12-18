@@ -3,7 +3,12 @@ package pl.training.workshop.m3.s03_falseabstraction.step1;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** Krok 1: Inline Method - karnet dostał własną kopię, wciąż z cudzymi flagami. */
+/**
+ * Krok 1: Inline Method. Karnet dostał własną kopię kodu, wciąż z cudzymi flagami: format, poranek
+ * i okulary są teraz zmiennymi lokalnymi o stałych wartościach.
+ * <p>Po co: widać czarno na białym, że dla karnetu wykonuje się tylko gałąź {@code if (pass)} i
+ * mnożenie. Reszta to martwy kod, który usuniemy w kroku 2.
+ */
 public final class PassCounter {
     public BigDecimal pass(int entries) {
         String format = "2D";

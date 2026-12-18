@@ -1,6 +1,6 @@
 package pl.training.workshop.m9.s05_domainevents.start.sales;
 
-/** Rezerwacja sprzedaży. */
+/** Rezerwacja sprzedaży. Status zmienia się z NEW na PAID dopiero na końcu płatności. */
 final class Booking {
     final String id;
     final String email;

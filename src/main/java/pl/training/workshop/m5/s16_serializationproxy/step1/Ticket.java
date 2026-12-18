@@ -4,8 +4,11 @@ import java.io.Serial;
 import java.io.Serializable;
 
 /**
- * Krok 1: Extract Superclass + Pull Up Field (title, seat) - poprawne dla kodu, groźne dla danych.
- * Pola przeszły do innego segmentu strumienia: stare bajty nie mają danych dla poziomu Ticket.
+ * Krok 1 sceny s16: Extract Superclass i Pull Up Field ({@code title}, {@code seat}).
+ *
+ * Poprawne dla kodu, groźne dla danych. Pola przeszły do segmentu strumienia należącego do poziomu
+ * {@code Ticket}, a w starych bajtach takiego segmentu nie ma. Przy odczycie starych danych te pola
+ * dostają wartość domyślną, czyli {@code null}, bez żadnego wyjątku.
  */
 public abstract class Ticket implements Serializable {
     @Serial

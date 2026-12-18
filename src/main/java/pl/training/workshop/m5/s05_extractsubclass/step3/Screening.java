@@ -2,7 +2,13 @@ package pl.training.workshop.m5.s05_extractsubclass.step3;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: pole guest zniknęło z bazy (Push Down Field) - razem z gałęzią premierową describe(). */
+/**
+ * Krok 3 sceny s05: Push Down Field dla {@code guest} i gałęzi premierowej z {@code describe()}.
+ *
+ * Co się zmieniło: baza opisuje tylko zwykły seans, a konstruktor nie przyjmuje gościa. Zwykły seans
+ * nie ma już pola, które zawsze było {@code null}. Flaga {@code premiere} zostaje do kroku 4, bo
+ * czyta ją jeszcze {@code price()}.
+ */
 public sealed class Screening permits PremiereScreening {
     private final String title;
     private final String format;

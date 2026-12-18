@@ -2,7 +2,14 @@ package pl.training.workshop.m9.s01_packagebymodule.step2.repertoire;
 
 import java.util.stream.Collectors;
 
-/** Publiczne API modułu repertuaru. Tylko ten moduł zmienia liczbę wolnych miejsc. */
+/**
+ * Krok 2: publiczne API repertuaru (dawny {@code RepertoireService}). Dochodzą operacje, których potrzebuje
+ * sprzedaż: {@code offer} (odczyt) i {@code takeSeats} (zmiana). Tylko ten moduł zmienia liczbę wolnych miejsc.
+ *
+ * <p>Kompromis: sprawdzenie „czy wystarczy miejsc” zostało w sprzedaży, a {@code takeSeats} ufa wołającemu.
+ * W jednym wątku to bezpieczne. Gdy sprzedaży będzie kilka naraz, sprawdzenie i zmiana powinny trafić do jednej
+ * operacji właściciela (zobacz agregat w scenie s04).
+ */
 public final class Repertoire {
     private final ScreeningRepository screenings;
 
@@ -23,6 +30,7 @@ public final class Repertoire {
                 : new ScreeningOffer(screening.title(), screening.price(), screening.freeSeats());
     }
 
+    /** Zajmuje miejsca. Nie sprawdza, czy wystarczy: robi to sprzedaż przed wywołaniem. */
     public void takeSeats(String screeningId, int seats) {
         Screening screening = screenings.find(screeningId);
         screenings.save(screening.withFreeSeats(screening.freeSeats() - seats));

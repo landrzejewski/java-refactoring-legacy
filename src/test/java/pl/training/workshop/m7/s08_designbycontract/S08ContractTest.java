@@ -1,6 +1,7 @@
 package pl.training.workshop.m7.s08_designbycontract;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 import java.util.function.Function;
@@ -51,6 +52,17 @@ final class S08ContractTest {
                 + "release 15 -> IllegalArgumentException: cannot release more seats than reserved, zostalo 90";
         assertEquals(tooMany, step1(List.of("reserve 10", "release 15")));
         assertEquals(tooMany, step2(List.of("reserve 10", "release 15")));
+    }
+
+    @Test
+    void constructorPreconditionRejectsEmptyHall() {
+        assertEquals(0, new pl.training.workshop.m7.s08_designbycontract.start.SeatPool(0).remaining());
+        IllegalArgumentException step1 = assertThrows(IllegalArgumentException.class,
+                () -> new pl.training.workshop.m7.s08_designbycontract.step1.SeatPool(0));
+        assertEquals("capacity must be positive", step1.getMessage());
+        IllegalArgumentException step2 = assertThrows(IllegalArgumentException.class,
+                () -> new pl.training.workshop.m7.s08_designbycontract.step2.SeatPool(-5));
+        assertEquals("capacity must be positive", step2.getMessage());
     }
 
     private static String start(List<String> ops) {

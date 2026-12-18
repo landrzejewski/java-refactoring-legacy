@@ -1,11 +1,16 @@
 package pl.training.workshop.m9.s01_packagebymodule.step1.sales;
 
+// dwa importy cudzych repozytoriów: tego układ warstwowy nie pokazywał
 import pl.training.workshop.m9.s01_packagebymodule.step1.loyalty.LoyaltyRepository;
 import pl.training.workshop.m9.s01_packagebymodule.step1.repertoire.Screening;
 import pl.training.workshop.m9.s01_packagebymodule.step1.repertoire.ScreeningRepository;
 import pl.training.workshop.shared.Money;
 
-/** Sprzedaż sama zmienia liczbę wolnych miejsc i sama nalicza punkty, bo każde repozytorium jest publiczne. */
+/**
+ * Krok 1: przeniesione do modułu {@code sales} bez zmiany treści. Importy pokazują problem: sprzedaż sięga
+ * do {@code ScreeningRepository} i {@code LoyaltyRepository}, czyli do wnętrza dwóch innych modułów.
+ * Każdy taki import to brakująca operacja w API sąsiada.
+ */
 public final class SalesService {
     private final ScreeningRepository screenings;
     private final SaleRepository sales;

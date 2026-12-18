@@ -2,7 +2,10 @@ package pl.training.workshop.m9.s06_modularmonolith.start;
 
 import java.time.LocalDateTime;
 
-/** Cennik wydzielony z CinemaManager w kampanii m7/s13. */
+/**
+ * Cennik wydzielony z {@code CinemaManager} w kampanii m7/s13. Liczy na {@code double}: to znany dług, którego
+ * ta scena świadomie nie spłaca.
+ */
 final class PricingService {
     // format: 1 = 2D, 2 = 3D, 3 = IMAX; typ biletu: N, S, E, C
 

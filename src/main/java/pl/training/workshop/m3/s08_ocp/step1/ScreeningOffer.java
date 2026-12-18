@@ -3,9 +3,13 @@ package pl.training.workshop.m3.s08_ocp.step1;
 import java.math.BigDecimal;
 
 /**
- * Krok 1: switch na enumie bez default. To jeszcze nie OCP, ale już bezpieczniejszy
- * zamknięty zbiór: nowa stała enuma = błąd kompilacji w każdym switchu, który jej nie obsłuży.
- * Dla małego, stabilnego zbioru to bywa wystarczający model.
+ * Krok 1: {@code switch} na enumie {@link Format} bez gałęzi {@code default}. Metody najpierw
+ * zamieniają kod na {@code Format}, potem rozgałęziają się po stałych.
+ * <p>To jeszcze nie OCP, ale już bezpieczniejszy zamknięty zbiór: nowa stała enuma to błąd kompilacji
+ * w każdym {@code switch}, który jej nie obsłuży (wyrażenie {@code switch} musi być wyczerpujące).
+ * Dla małego, stabilnego zbioru, do którego przybywa operacji, to bywa wystarczający model.
+ * <p>Co zostaje: dodanie formatu wciąż wymaga edycji tej klasy w trzech miejscach. Krok 2 przenosi
+ * wiedzę o formacie do samego formatu.
  */
 public final class ScreeningOffer {
     public BigDecimal price(String code, boolean ownGlasses) {

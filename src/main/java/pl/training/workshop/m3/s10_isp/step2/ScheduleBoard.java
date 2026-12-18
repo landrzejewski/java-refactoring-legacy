@@ -2,7 +2,10 @@ package pl.training.workshop.m3.s10_isp.step2;
 
 import java.time.LocalTime;
 
-/** Tablica zależy tylko od roli ScreeningSchedule. */
+/**
+ * Klient: tablica seansów. Od kroku 1 zależy tylko od roli {@link ScreeningSchedule}. Treść metod
+ * bez zmian.
+ */
 public final class ScheduleBoard {
     private final ScreeningSchedule backOffice;
 

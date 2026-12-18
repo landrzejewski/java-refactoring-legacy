@@ -7,8 +7,16 @@ import pl.training.workshop.m7.s02_methodobject.Quote;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: obiekt metody - jedno wykonanie wyceny. Nie jest usługą współdzieloną:
- * powstaje dla każdego wywołania. Ciało skopiowane 1:1 z GroupPricing.quote().
+ * Krok 1: Extract Method Object (Fowler, wyd. 2: Replace Function with Command).
+ *
+ * Co się zmieniło: ciało GroupPricing.quote() skopiowaliśmy do metody calculate() tej klasy
+ * bez żadnych poprawek, a parametr order stał się polem. GroupPricing tylko deleguje.
+ *
+ * Dlaczego bez upraszczania: gdyby przy kopiowaniu np. count zastąpić ticketTypes().size()
+ * albo pętlę strumieniem, czerwony test nie powie, który z dwóch ruchów zawinił.
+ *
+ * Bez zmian: wynik dla każdego zamówienia. Na następny krok zostają zmienne lokalne,
+ * które nadal blokują ekstrakcje wewnątrz calculate().
  */
 final class GroupQuoteCalculation {
     private final GroupOrder order;

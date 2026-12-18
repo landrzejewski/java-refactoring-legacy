@@ -3,7 +3,12 @@ package pl.training.workshop.m7.s11_middleman.step2;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-/** Klient 2: bez zmian w kroku 2 - nadal korzysta z pośrednika (migrujemy po jednym kliencie). */
+/**
+ * Klient 2: tablica seansów w holu. Korzysta z pośrednika CinemaFacade.
+ *
+ * Woła tylko screenings(), czyli metodę, która niczego nie dodaje do katalogu.
+ * Migrujemy go jako ostatniego (krok 3), po jednym kliencie na krok.
+ */
 public final class DailyBoard {
     private final CinemaFacade cinema;
 

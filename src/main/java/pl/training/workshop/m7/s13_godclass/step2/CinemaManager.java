@@ -12,10 +12,14 @@ import java.util.TreeMap;
 import java.util.function.Supplier;
 
 /**
- * Krok 2: Extract Class NotificationService - drugi pionowy wycinek.
- * Wszystkie maile i SMS-y idą przez jednego właściciela treści powiadomień;
- * CinemaManager decyduje KIEDY powiadomić, NotificationService - CO i JAK.
- * Kolejność efektów (mail przed SMS, powiadomienie po zapisie) bez zmian.
+ * Krok 2: wycinek "powiadomienia" - Extract Class NotificationService.
+ *
+ * Co się zmieniło: wszystkie maile i SMS-y idą przez NotificationService. CinemaManager
+ * decyduje, KIEDY powiadomić, a NotificationService - CO i JAK. Format kwot ma jednego
+ * właściciela (Formats).
+ *
+ * Bez zmian: treść i kolejność efektów (mail przed SMS-em, powiadomienie po zapisie
+ * rezerwacji). Golden master porówna każdą wiadomość co do znaku.
  * Krok 1: PricingService.
  */
 public class CinemaManager {

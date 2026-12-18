@@ -10,8 +10,14 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 /**
- * Start: wynik kampanii m7/s13. God Class jest już podzielona na klasy, ale system nadal jest monolitem
- * spaghetti: jeden płaski pakiet, globalna baza LegacyDb i reguły wielu obszarów w metodach book, pay i cancel.
+ * Start: wynik kampanii m7/s13 (ten sam kod co m7/s13/step4). God Class jest już podzielona na klasy
+ * ({@code PricingService}, {@code NotificationService}, {@code BookingRepository}, {@code ReportService}), ale system
+ * nadal jest monolitem spaghetti: jeden płaski pakiet, globalna baza {@code LegacyDb} i reguły kilku obszarów
+ * w metodach {@code book}, {@code pay} i {@code cancel}.
+ *
+ * <p>Gdzie patrzeć: kto czyta i zmienia trzy mapy {@code LegacyDb}. Seans to tablica {@code Object[]} z rzutowaniami
+ * po indeksach, punkty zmienia sprzedaż, a raport czyta seanse tak samo jak sprzedaż. Publiczne API tej klasy jest
+ * kontraktem: korzystają z niego klienci starego systemu i golden master.
  */
 public class CinemaManager {
     // format: 1 = 2D, 2 = 3D, 3 = IMAX
@@ -93,6 +99,7 @@ public class CinemaManager {
         }
         b.markPaid(card);
         String email = b.email();
+        // reguła programu lojalnościowego i zapis do jego mapy w środku płatności
         int points = (int) (b.ticketsSum() / 10);
         LegacyDb.LOYALTY.put(email, LegacyDb.LOYALTY.getOrDefault(email, 0) + points);
         notifications.ticketsPaid(email, b.phone(), bookingId, b.total(), points);
@@ -108,6 +115,7 @@ public class CinemaManager {
         if (status == 2 || status == 3 || status == 4) {
             return "ERROR: cannot cancel";
         }
+        // repertuar: zwolnienie miejsc w cudzej tablicy Object[]
         Object[] s = LegacyDb.SCREENINGS.get(b.screeningId());
         @SuppressWarnings("unchecked")
         Set<String> taken = (Set<String>) s[6];

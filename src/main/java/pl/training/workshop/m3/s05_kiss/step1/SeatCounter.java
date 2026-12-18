@@ -7,9 +7,14 @@ import java.util.stream.Stream;
 import pl.training.workshop.m3.s05_kiss.Hall;
 
 /**
- * Krok 1: Replace Parameter with Explicit Methods - zamiast stringa "all"/"vip"
- * i refleksji dwie jawne metody. Kompilator i IDE znów widzą przepływ,
- * literówka nie przejdzie kompilacji.
+ * Krok 1: Replace Parameter with Explicit Methods. Zamiast napisu "all"/"vip" i refleksji są dwie
+ * jawne metody: {@link #freeSeats} i {@link #freeVipSeats}. Wspólne liczenie trafiło do
+ * {@link #countFree}.
+ * <p>Co zniknęło: metoda {@code free}, refleksja, obsługa {@code ReflectiveOperationException} i
+ * wszystkie {@code @SuppressWarnings}. Kompilator i IDE znów widzą przepływ, literówka w nazwie
+ * metody nie przejdzie kompilacji.
+ * <p>Co zostało na krok 2: wyrażenie regularne i strumień indeksów. Działają, ale są trudniejsze, niż
+ * wymaga zadanie "policz kropki".
  */
 public final class SeatCounter {
     private static final Pattern FREE = Pattern.compile("(?<seat>\\.)");

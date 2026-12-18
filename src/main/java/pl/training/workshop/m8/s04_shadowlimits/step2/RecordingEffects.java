@@ -8,6 +8,10 @@ import pl.training.workshop.shared.Money;
 /**
  * Krok 2: przechwycenie efektów - nagrywa zamiary kandydata w formacie dziennika infrastruktury,
  * niczego nie wysyła, nie obciąża i nie zapisuje.
+ * <p>
+ * Ten sam format wpisów co w {@code Infrastructure} pozwala porównać zamiary kandydata wprost
+ * z efektami wykonanymi przez legacy. Słabość: bezpieczeństwo zależy od tego, czy ktoś podepnie
+ * nagrywarkę, a nie prawdziwy adapter - typ tego nie pilnuje.
  */
 public final class RecordingEffects implements Effects {
     private final List<String> recorded = new ArrayList<>();

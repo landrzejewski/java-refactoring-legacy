@@ -10,8 +10,15 @@ import pl.training.workshop.m8.s02_stranglerfig.CinemaApi;
 import pl.training.workshop.shared.Money;
 
 /**
- * Start: stary system wystawiony klientom wprost. Każda operacja (rezerwacja, raport) żyje
- * w tej klasie, a klienci są z nią związani - nie da się przenieść jednej ścieżki bez drugiej.
+ * Start: stary system wystawiony klientom wprost jako {@link CinemaApi}.
+ * <p>
+ * Co jest nie tak: obie operacje (rezerwacja i raport) żyją w tej jednej klasie, liczą w double
+ * i mają magiczne liczby, a klienci tworzą {@code new LegacyCinema(ledger)} bezpośrednio.
+ * Nie ma miejsca, w którym dałoby się zdecydować, kto obsłuży pojedyncze wywołanie.
+ * <p>
+ * Dlaczego to boli: zespół chce przepisać rezerwację, ale raport ma zostać na razie stary.
+ * Dziś da się wymienić tylko całą klasę naraz, czyli zrobić wielkie przepisanie z jednym
+ * momentem przełączenia. Zwróć uwagę, że obie operacje dzielą bazę {@link BookingLedger}.
  */
 public final class LegacyCinema implements CinemaApi {
     private final BookingLedger ledger;
@@ -25,13 +32,14 @@ public final class LegacyCinema implements CinemaApi {
         if (tickets <= 0) {
             return "ERROR: no seats";
         }
-        double p = format == 1 ? 25.00 : format == 2 ? 32.00 : 40.00;
+        double p = format == 1 ? 25.00 : format == 2 ? 32.00 : 40.00; // każdy inny kod to IMAX
         double sum = p * tickets;
         if (tickets >= 10) {
             sum = sum - sum * 0.10;
         }
         double fees = web ? 2.00 * tickets : 0;
         String id = ledger.nextId();
+        // format wiersza w BookingLedger jest wspólnym kontraktem z każdym, kto czyta tę bazę
         ledger.add(new BookingLedger.Booking(id, email, title, tickets,
                 new Money(BigDecimal.valueOf(sum)), new Money(BigDecimal.valueOf(fees))));
         return id;
@@ -39,7 +47,7 @@ public final class LegacyCinema implements CinemaApi {
 
     @Override
     public String report() {
-        Map<String, double[]> byTitle = new TreeMap<>();
+        Map<String, double[]> byTitle = new TreeMap<>(); // [0] = liczba biletów, [1] = wartość
         double fees = 0;
         int count = 0;
         for (BookingLedger.Booking b : ledger.all()) {

@@ -6,8 +6,13 @@ import java.util.Optional;
 import pl.training.workshop.m7.s12_returnasap.Seat;
 
 /**
- * Krok 1: guard clauses - w seatClass() przypadki kończące (brak, zajęte) zwracają od razu,
- * zmienna result zniknęła. W firstFree() guard dla null zamiast otaczającego if.
+ * Krok 1: guard clauses (Replace Nested Conditional with Guard Clauses).
+ *
+ * Co się zmieniło: w seatClass() przypadki kończące (brak miejsca, zajęte) zwracają od razu,
+ * a zmienna result zniknęła. W firstFree() otaczający if dla null zamienił się w strażnika
+ * na początku metody.
+ *
+ * Bez zmian: pętla z flagą found i wynik niesiony w result - to zostaje na krok 2.
  */
 public final class SeatFinder {
     private int inspected;

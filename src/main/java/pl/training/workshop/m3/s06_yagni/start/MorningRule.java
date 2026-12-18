@@ -4,7 +4,10 @@ import java.math.BigDecimal;
 import java.time.LocalTime;
 import java.util.Map;
 
-/** Start: plugin "seans poranny -5.00". */
+/**
+ * Start: plugin "seans poranny -5.00". Priorytet 10 i odczyt godziny z mapy kontekstu przez
+ * rzutowanie istnieją tylko dlatego, że wymaga tego silnik.
+ */
 public final class MorningRule implements PricingRule {
     @Override
     public int priority() {

@@ -14,7 +14,7 @@ public final class CandidatePriceCalculator {
 
     public Money price(TicketQuery query) {
         Money base = basePrice(query.format());
-        if (query.start().getHour() < 12) {
+        if (query.start().getHour() < 12) { // rabat poranny PRZED zniżką procentową
             base = base.minus(MORNING_DISCOUNT);
         }
         Money price = base.minus(base.percent(discountPercent(query.type())));

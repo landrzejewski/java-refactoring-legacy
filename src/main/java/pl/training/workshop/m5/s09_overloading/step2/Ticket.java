@@ -5,9 +5,16 @@ import java.util.Objects;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 2 (rozwiązanie): equals(Object) z @Override i hashCode (Generate equals() and hashCode()).
- * Adnotacja @Override zamienia cichy błąd przeciążenia w błąd kompilacji. Porównujemy getClass(),
- * bo bilet studencki i normalny na ten sam film to różne pozycje.
+ * Krok 2 sceny s09 (rozwiązanie): {@code equals(Object)} z {@code @Override} i {@code hashCode()}.
+ *
+ * Co się zmieniło: przeciążenie {@code equals(Ticket)} zastąpione prawdziwym nadpisaniem (Generate
+ * equals() and hashCode(), szablon z {@code getClass()}). Adnotacja {@code @Override} zamienia cichy błąd
+ * przeciążenia w błąd kompilacji. {@code hashCode()} liczony z tych samych pól, żeby równe bilety
+ * działały w {@code HashSet} i {@code HashMap}.
+ *
+ * Dlaczego {@code getClass()}, a nie {@code instanceof}: bilet studencki i normalny na ten sam film za
+ * tę samą cenę bazową to różne pozycje, a porównanie przez {@code instanceof} łamałoby symetrię
+ * {@code equals} między bazą a podklasą.
  */
 public class Ticket {
     private final String title;
@@ -31,6 +38,7 @@ public class Ticket {
     }
 
     @Override
+    // zmienione w kroku 2: nadpisanie Object.equals, kompilator to sprawdza
     public boolean equals(Object other) {
         return other != null && getClass() == other.getClass()
                 && title.equals(((Ticket) other).title) && basePrice.equals(((Ticket) other).basePrice);

@@ -6,6 +6,7 @@ import java.util.Map;
 
 import pl.training.workshop.shared.Money;
 
+/** Krok 1: przeniesione do modułu {@code repertoire} bez zmian. Sprzedaż nadal zapisuje tu wolne miejsca. */
 public final class ScreeningRepository {
     private final Map<String, Screening> rows = new LinkedHashMap<>();
 

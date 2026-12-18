@@ -4,9 +4,15 @@ import pl.training.workshop.shared.Money;
 import pl.training.workshop.m5.s15_compatibility.Column;
 
 /**
- * Krok 2: Pull Members Up - price() (z adnotacją @Column) w bazie, różnica w haku discountPercent().
- * Typ deklarujący metody zmienił się na Ticket: stare wywołania StudentTicket.price() dalej się linkują
- * (JVM szuka w nadklasach), ale getDeclaredMethods() na podklasie już jej nie widzi.
+ * Krok 2 sceny s15: Pull Up Method dla {@code price()} razem z adnotacją.
+ *
+ * Co się zmieniło: ciała {@code price()} w podklasach były różne, więc najpierw wydzieliliśmy procent
+ * zniżki do {@code discountPercent()} (Extract Method), a potem przenieśliśmy jedno {@code price()} tutaj
+ * jako {@code final}. {@code discountPercent()} jest abstrakcyjne.
+ *
+ * Co widzą klienci: stare wywołania {@code StudentTicket.price()} dalej działają, bo JVM szuka metody
+ * także w nadklasach (zgodność binarna). Ale {@code getDeclaredMethods()} na podklasie już tej metody
+ * nie widzi, więc eksporter ze start zgubiłby kolumnę (zgodność refleksyjna złamana).
  */
 public abstract class Ticket {
     private final String title;
@@ -26,6 +32,7 @@ public abstract class Ticket {
     }
 
     @Column("cena")
+    // przeniesione w kroku 2 z podklas razem z @Column; typ deklarujący to teraz Ticket
     public final Money price() {
         return basePrice.minus(basePrice.percent(discountPercent()));
     }

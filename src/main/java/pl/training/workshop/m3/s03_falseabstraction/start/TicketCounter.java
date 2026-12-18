@@ -2,7 +2,11 @@ package pl.training.workshop.m3.s03_falseabstraction.start;
 
 import java.math.BigDecimal;
 
-/** Sprzedaż pojedynczego biletu - "quantity" i "pass" nic tu nie znaczą. */
+/**
+ * Kasa biletowa: cena jednego biletu na seans danego formatu, z rabatem porannym i dopłatą za
+ * okulary 3D. Do wspólnej {@link Pricing} podaje {@code quantity = 1} i {@code pass = false}, czyli
+ * argumenty, które dla biletu nic nie znaczą.
+ */
 public final class TicketCounter {
     private final Pricing pricing = new Pricing();
 

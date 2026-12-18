@@ -6,8 +6,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Jedna wspólna baza aplikacji (stabilna część sceny). Każdy, kto ma do niej dostęp, może czytać
- * i zmieniać każdą tabelę - dokładnie tak działa wspólny schemat w prawdziwym monolicie.
+ * Jedna wspólna baza aplikacji, wspólna dla wszystkich wariantów sceny. Każdy, kto ma do niej referencję, może
+ * czytać i zmieniać każdą tabelę: dokładnie tak działa wspólny schemat w prawdziwym monolicie.
+ *
+ * <p>Tabele i kolumny są tu napisami ({@code table("bookings")}, {@code text("status")}), więc kompilator nie
+ * wie, kto zna którą tabelę. Tę wiedzę wydobywa z tekstu źródeł {@code ModuleMap} i pokazuje S02TableOwnershipTest.
  */
 public final class Database {
     /** Wiersz tabeli: nazwa kolumny i wartość. */

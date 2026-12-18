@@ -7,8 +7,14 @@ import java.time.LocalTime;
 import pl.training.workshop.m4.s02_extractvariable.TicketRequest;
 
 /**
- * Krok 1: Extract Variable dla ceny bazowej, procentu zniżki i ceny po zniżce.
- * Każda nazwa odpowiada pojęciu z cennika, a nie fragmentowi składni.
+ * Krok 1: Extract Variable (⌥⌘V) dla ceny bazowej (basePrice), procentu zniżki (discountPercent)
+ * i ceny po zniżce (discountedPrice).
+ *
+ * <p>Co się zmieniło: zagnieżdżone wybory zniknęły ze środka mnożenia, a każda wartość pośrednia
+ * ma nazwę z cennika. Bez zmian: kolejność działań, miejsce zaokrąglenia (divide z HALF_UP)
+ * i wynik. Te wyrażenia są czyste, więc policzenie ich linijkę wcześniej niczego nie zmienia.
+ *
+ * <p>Co zostaje: obniżka poranna, dopłata VIP i okulary nadal są zapisane wprost w return (krok 2 i 3).
  */
 public final class TicketPrice {
     public BigDecimal price(TicketRequest r) {
@@ -22,6 +28,7 @@ public final class TicketPrice {
         return discountedPrice
                 .subtract(r.start().isBefore(LocalTime.NOON)
                         ? new BigDecimal("5.00") : BigDecimal.ZERO)
+                // row to Integer: null oznacza wolną widownię bez numerowanych miejsc
                 .add(r.row() != null && r.row() >= 10 ? new BigDecimal("10.00") : BigDecimal.ZERO)
                 .add(r.format() == 2 && !r.ownGlasses() ? new BigDecimal("3.00") : BigDecimal.ZERO);
     }

@@ -7,7 +7,9 @@ import pl.training.workshop.m7.s11_middleman.ScreeningCatalog;
 
 /**
  * Krok 3 (rozwiązanie): ostatni klient zmigrowany, CinemaFacade usunięta (Safe Delete).
- * Odwrotny ruch to Hide Delegate - wrócimy do niego, gdy pośrednik zacznie coś wnosić.
+ *
+ * Tablica woła catalog.all() bezpośrednio. Odwrotny ruch to Hide Delegate: wrócimy do niego,
+ * gdy pośrednik zacznie coś wnosić (np. granica modułu, uprawnienia, cache).
  */
 public final class DailyBoard {
     private final ScreeningCatalog catalog;

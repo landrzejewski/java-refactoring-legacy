@@ -6,9 +6,16 @@ import java.math.RoundingMode;
 import pl.training.workshop.m4.s04_extractmethod.Order;
 
 /**
- * Krok 2: pętla miała DWA wyjścia (subtotal i vipSeats), więc IDE
- * nie wydzieli jej w jedną metodę. Najpierw Split Loop, potem dwa
- * razy Extract Method - każda metoda ma jedno wyjście.
+ * Krok 2: Split Loop, potem dwa razy Extract Method: subtotal(Order, BigDecimal) i vipSeats(Order).
+ *
+ * <p>Co się zmieniło: pętla liczyła dwie rzeczy naraz (subtotal i vipSeats), a obie były potrzebne
+ * dalej. Metoda w Javie zwraca jedną wartość, więc IDE odmówi wydzielenia całej pętli.
+ * Zamiast tablicy albo mutowalnego "holdera" rozdzielamy pętlę na dwie (Split Loop, test),
+ * a każdą wydzielamy osobno (test po każdej).
+ *
+ * <p>Koszt: dwa przejścia po liście rzędów zamiast jednego. Przy kilku miejscach w zamówieniu to
+ * nieistotne, a gdyby kiedyś miało znaczenie, mierzymy, a nie zgadujemy. Bez zmian: dokument.
+ * Co zostaje: składanie tekstu nadal jest w describe (krok 3).
  */
 public final class TicketSummary {
     public String describe(Order order) {

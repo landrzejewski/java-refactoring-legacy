@@ -7,7 +7,7 @@ import pl.training.workshop.m9.s02_tableownership.Database.Row;
 import pl.training.workshop.m9.s02_tableownership.step3.Schema;
 import pl.training.workshop.m9.s02_tableownership.step3.loyalty.Loyalty;
 
-/** Jedyny moduł, który zna tabelę bookings: i do zapisu, i do odczytu. */
+/** Krok 3: ta sama logika co w kroku 2, ale moduł widzi tylko swój {@link Schema} z tabelą {@code bookings}. */
 public final class Sales {
     private final Schema schema;
     private final Loyalty loyalty;

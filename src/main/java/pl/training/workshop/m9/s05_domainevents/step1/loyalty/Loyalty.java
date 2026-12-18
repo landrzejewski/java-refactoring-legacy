@@ -6,6 +6,10 @@ import java.util.Map;
 import pl.training.workshop.m9.s05_domainevents.Faults;
 import pl.training.workshop.m9.s05_domainevents.step1.sales.TicketsPaid;
 
+/**
+ * Krok 1: odbiorca zdarzenia. Wszystko, czego potrzebuje, ma w {@code TicketsPaid}, więc nie zna już sprzedaży
+ * jako obiektu (zależy tylko od typu zdarzenia).
+ */
 public final class Loyalty {
     private final Map<String, Integer> points = new HashMap<>();
     private final Faults faults;

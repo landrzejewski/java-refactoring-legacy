@@ -2,7 +2,11 @@ package pl.training.workshop.m4.s08_movefield.step3;
 
 import java.math.BigDecimal;
 
-/** Krok 3: wycena pyta seans "czy VIP" jeden raz, zamiast porównywać surowy próg. */
+/**
+ * Wycena miejsca po kroku 3: pyta seans "czy VIP" jeden raz (zmienna vip, Extract Variable)
+ * i używa odpowiedzi do ceny i do napisu "(VIP)". Nie zna już progu, więc zmiana układu sali
+ * nie dotyka wyceny.
+ */
 public final class SeatPricer {
     private static final BigDecimal VIP_SURCHARGE = new BigDecimal("10.00");
 

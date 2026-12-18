@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Świat zewnętrzny sceny (stabilny): "baza danych" z wierszami Object[].
- * Niedostępna baza rzuca {@link IllegalStateException} przy zapisie.
+ * Świat zewnętrzny sceny (stabilny): "baza danych" z wierszami {@code Object[]}. Niedostępna baza
+ * rzuca {@link IllegalStateException} przy zapisie.
+ * <p>To mechanizm, a nie polityka. Jest taki sam w start i każdym kroku. Scena zmienia tylko to, kto
+ * go zna: na początku przypadek użycia, na końcu wyłącznie adapter i composition root.
  */
 public final class RowStore {
     private final boolean available;

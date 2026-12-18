@@ -12,10 +12,26 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
- * Narzędzie modułu 9: najprostsza mapa modułów bez bibliotek. Moduł to podkatalog wariantu sceny
- * (np. step2/sales). Mapa powstaje z plików źródłowych: importy mówią, kto od kogo zależy,
- * a wywołania {@code table("...")} i pola {@code LegacyDb.TABELA} - kto dotyka której tabeli.
- * <p>W projekcie produkcyjnym to samo robią ArchUnit, Spring Modulith, moduły Maven albo JPMS.
+ * Narzędzie modułu 9: najprostsza mapa modułów bez bibliotek, około stu linii. Testy architektury scen
+ * (S01ArchitectureTest, S02TableOwnershipTest, S03ContextMapTest, S05DependencyTest, S06ArchitectureTest)
+ * budują ją dla jednego wariantu sceny i porównują wynik z listą zapisaną w teście.
+ *
+ * <p>Jak czyta kod:
+ * <ul>
+ *   <li>Moduł to bezpośredni podkatalog wariantu, np. {@code step2/sales}. Pliki leżące w samym wariancie
+ *       (np. {@code CinemaApp}, {@code CinemaManager}, {@code LegacyDb}) nie należą do żadnego modułu: składają
+ *       aplikację albo udają wspólną bazę.</li>
+ *   <li>Zależność to import typu z innego modułu tego samego wariantu, np. {@code import ...step2.loyalty.Loyalty}
+ *       w pliku z {@code sales} daje "sales -> loyalty". Import typu zagnieżdżonego liczy się jako użycie typu
+ *       zewnętrznego ({@code SalesEvent.TicketsPaid} to "sales.SalesEvent"), a import z gwiazdką jako "sales.*".</li>
+ *   <li>Dostęp do tabeli to tekst {@code table("nazwa")} (scena s02) albo pole wspólnej bazy {@code LegacyDb.NAZWA}
+ *       (scena s06).</li>
+ * </ul>
+ *
+ * <p>Ograniczenia, o których trzeba powiedzieć na sali: narzędzie czyta tekst, a nie skompilowany kod. Nie widzi
+ * nazw kwalifikowanych użytych bez importu, nie widzi tabel, do których dociera się inaczej niż przez wzorce wyżej,
+ * a tekst w komentarzu traktuje jak kod. Wystarcza do pokazania zasady, ale nie do pilnowania prawdziwego systemu.
+ * W projekcie produkcyjnym to samo robią ArchUnit, Spring Modulith, moduły Maven albo JPMS.
  */
 public final class ModuleMap {
     private static final Pattern TABLE = Pattern.compile("\\btable\\(\"(\\w+)\"\\)|\\bLegacyDb\\.([A-Z]+)\\b");
@@ -26,7 +42,7 @@ public final class ModuleMap {
     /** @param variant katalog wariantu, np. .../s01_packagebymodule/step1 */
     public ModuleMap(Path variant) {
         Pattern moduleImport = Pattern.compile(
-                "(?m)^import (?:static )?[\\w.]+\\." + variant.getFileName() + "\\.(\\w+)\\.(\\w+)");
+                "(?m)^import (?:static )?[\\w.]+\\." + variant.getFileName() + "\\.(\\w+)\\.(\\w+|\\*)");
         for (Path module : list(variant).filter(Files::isDirectory).toList()) {
             String name = module.getFileName().toString();
             var types = foreignTypes.computeIfAbsent(name, key -> new TreeSet<>());

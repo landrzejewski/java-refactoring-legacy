@@ -4,8 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Skrzynka nadawcza: tabela w tej samej bazie co rezerwacje. Wpis powstaje w tej samej transakcji,
- * co zmiana statusu, więc nie da się zapisać jednego bez drugiego.
+ * Skrzynka nadawcza: tabela w tej samej bazie co rezerwacje i własność sprzedaży. Wpis powstaje w tej samej
+ * transakcji co zmiana statusu, więc nie da się zapisać jednego bez drugiego. Odczyt i oznaczanie są publiczne,
+ * bo korzysta z nich {@code OutboxRelay}, a dopisywanie tylko w pakiecie.
  */
 public final class Outbox {
     private final List<TicketsPaid> pending = new ArrayList<>();

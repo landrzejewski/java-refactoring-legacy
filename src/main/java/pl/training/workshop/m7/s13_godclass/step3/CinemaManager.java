@@ -12,10 +12,15 @@ import java.util.TreeMap;
 import java.util.function.Supplier;
 
 /**
- * Krok 3: BookingRepository i typ Booking zamiast Object[] - trzeci pionowy wycinek.
- * Magiczne indeksy (b[7], b[10]...) zamienione na nazwane pola; dostęp do rezerwacji
- * ma jednego właściciela. Magazyn nadal jest globalny (LegacyDb), więc współdzielenie
- * stanu między instancjami CinemaManager się nie zmienia - to świadomie osobna decyzja.
+ * Krok 3: wycinek "rezerwacje" - typ Booking i BookingRepository zamiast Object[].
+ *
+ * Co się zmieniło: każdy odczyt b[7], b[10] i pozostałych indeksów zastąpiło nazwane pole
+ * Booking, a dostęp do mapy rezerwacji ma jednego właściciela (BookingRepository).
+ *
+ * Bez zmian: magazyn nadal jest globalny (LegacyDb), więc współdzielenie stanu między
+ * instancjami CinemaManager się nie zmienia - to świadomie osobna decyzja. Seanse zostają
+ * tablicami Object[]. Ścieżki statusów, których nie odwiedza golden master
+ * (wykorzystana, anulowana, nieopłacona), sprawdza S13StatusPathsTest.
  * Krok 1: PricingService, krok 2: NotificationService.
  */
 public class CinemaManager {

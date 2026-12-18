@@ -5,7 +5,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
-/** Stabilny kontrakt sceny: właściwy dostawca danych o seansach. Nieznany seans = wyjątek. */
+/**
+ * Stabilny kontrakt sceny: właściwy dostawca danych o seansach (delegat pośrednika).
+ *
+ * Dla nieznanego identyfikatora każda metoda rzuca NoSuchElementException("brak seansu ...").
+ * To zachowanie katalogu się nie zmienia; zmienia się tylko to, kto z niego korzysta.
+ */
 public final class ScreeningCatalog {
     private final Map<String, Screening> screenings = new LinkedHashMap<>();
 

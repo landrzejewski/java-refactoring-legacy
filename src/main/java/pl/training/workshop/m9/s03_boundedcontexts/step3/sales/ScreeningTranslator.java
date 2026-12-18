@@ -3,7 +3,11 @@ package pl.training.workshop.m9.s03_boundedcontexts.step3.sales;
 import pl.training.workshop.m9.s03_boundedcontexts.step3.repertoire.ScreeningDetails;
 import pl.training.workshop.shared.Money;
 
-/** Warstwa antykorupcyjna sprzedaży: jedyne miejsce, które zna kształt danych repertuaru. */
+/**
+ * Warstwa antykorupcyjna sprzedaży: jedyne miejsce w module, które zna kształt danych repertuaru.
+ * Tu zapada decyzja „pokaz z gościem ma dopłatę 5 zł”. Gdy repertuar zmieni nazwę pola, poprawia się tylko tę klasę,
+ * a reguła ceny w {@code PricedScreening} zostaje nietknięta.
+ */
 final class ScreeningTranslator {
     private ScreeningTranslator() {
     }

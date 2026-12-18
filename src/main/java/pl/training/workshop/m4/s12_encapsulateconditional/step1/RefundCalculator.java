@@ -6,9 +6,14 @@ import pl.training.workshop.m4.s12_encapsulateconditional.Booking;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: Extract Method dla najmniejszego fragmentu - {@code hasFreeTicketPromo}.
- * Osłona {@code promo() != null &&} idzie RAZEM z testem prefiksu:
- * krótkie spięcie jest zachowaniem.
+ * Krok 1: Extract Method (⌥⌘M) dla najmniejszego fragmentu warunku: hasFreeTicketPromo.
+ *
+ * <p>Co się zmieniło: sprawdzenie kodu promocji ma nazwę. Zaznaczamy całe wyrażenie w nawiasie razem
+ * z osłoną {@code promo() != null &&}, ale bez negacji, więc warunek czyta się
+ * "i nie ma promocji na darmowy bilet". Osłona idzie razem z testem prefiksu, bo krótkie spięcie
+ * jest zachowaniem: bez niej promo = null dałoby NullPointerException.
+ *
+ * <p>Bez zmian: kwoty zwrotu. Co zostaje: cały warunek (krok 2) i warunek gałęzi (krok 3).
  */
 public final class RefundCalculator {
     private static final Money CANCELLATION_FEE = Money.of("3.00");

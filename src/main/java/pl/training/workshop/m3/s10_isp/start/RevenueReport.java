@@ -1,6 +1,9 @@
 package pl.training.workshop.m3.s10_isp.start;
 
-/** Klient: raport. Używa dailyRevenue i ticketsSold. */
+/**
+ * Klient: raport sprzedaży. Używa tylko {@code dailyRevenue} i {@code ticketsSold}, a zależy od
+ * całego {@link CinemaAdminService}.
+ */
 public final class RevenueReport {
     private final CinemaAdminService backOffice;
 

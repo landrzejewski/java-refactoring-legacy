@@ -5,7 +5,12 @@ import java.math.RoundingMode;
 import java.util.List;
 
 /**
- * Krok 2: kasa bez zmian - zmienia się tylko WebShop (tryb zaokrąglenia rabatu).
+ * Kasa po ujednoliceniu zapisu (krok 1; w kroku 2 bez zmian).
+ *
+ * Co się zmieniło w kroku 1: stałe GROUP_SIZE i GROUP_DISCOUNT, warunek ">= GROUP_SIZE"
+ * zamiast "> 9", zmienna tickets zamiast sum. To ten sam kształt kodu co w WebShop.
+ *
+ * Bez zmian: wyniki dla każdego koszyka (">= 10" i "> 9" są równoważne dla liczb całkowitych).
  */
 public final class BoxOffice {
     private static final int GROUP_SIZE = 10;

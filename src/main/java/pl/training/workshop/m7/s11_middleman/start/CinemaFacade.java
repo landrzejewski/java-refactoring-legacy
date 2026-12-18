@@ -8,9 +8,15 @@ import pl.training.workshop.m7.s11_middleman.Screening;
 import pl.training.workshop.m7.s11_middleman.ScreeningCatalog;
 
 /**
- * Start: pośrednik - prawie każda metoda deleguje 1:1 do ScreeningCatalog.
- * Prawie: freeSeats() po cichu tłumaczy "brak seansu" na 0. Zanim usuniesz pośrednika,
- * sprawdź, co naprawdę robi (autoryzacja, logi, transakcje, translacja błędów).
+ * Start: pośrednik (Middle Man) między klientami a ScreeningCatalog.
+ *
+ * Co jest nie tak: trzy z czterech metod tylko przekazują wywołanie dalej z tymi samymi
+ * argumentami. Każda nowa operacja katalogu wymaga nowej metody tutaj, a czytelnik musi
+ * przejść przez dwie klasy, żeby zobaczyć, skąd biorą się dane.
+ *
+ * Pułapka: "prawie" każda. freeSeats() po cichu tłumaczy "brak seansu" na 0. Zanim usuniesz
+ * pośrednika, sprawdź, co naprawdę robi: autoryzacja, logi, transakcje, cache, tłumaczenie
+ * błędów. Takie zadanie trzeba przenieść albo świadomie porzucić w osobnej zmianie.
  */
 public final class CinemaFacade {
     private final ScreeningCatalog catalog;
@@ -31,7 +37,7 @@ public final class CinemaFacade {
         try {
             return catalog.freeSeats(id);
         } catch (NoSuchElementException e) {
-            return 0;
+            return 0; // jedyne zachowanie, które pośrednik wnosi: nieznany seans = 0 wolnych
         }
     }
 

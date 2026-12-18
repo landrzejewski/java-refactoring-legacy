@@ -4,6 +4,10 @@ import pl.training.workshop.m9.s03_boundedcontexts.ScreeningTable;
 import pl.training.workshop.m9.s03_boundedcontexts.step1.model.Screening;
 import pl.training.workshop.shared.Money;
 
+/**
+ * Krok 1: sprzedaż ma własny model. Metoda {@code priced} to mała metoda tłumacząca: jedyne miejsce w module,
+ * które wie, że dopłata wynika z flagi {@code special}.
+ */
 public final class Sales {
     public String ticketPrice(String screeningId, int row) {
         return priced(new Screening(ScreeningTable.find(screeningId))).priceFor(row).toString();

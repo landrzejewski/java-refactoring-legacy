@@ -3,9 +3,12 @@ package pl.training.workshop.m3.s12_cleanarchitecture.step3.app;
 import java.math.BigDecimal;
 
 /**
- * Krok 3: Move Class - przypadek użycia i jego porty w pakiecie app, adaptery w adapter.
- * Zależy tylko od własnych portów. Protokół efektów jest
- * jawny: najpierw zapis, potem powiadomienie - błąd zapisu oznacza brak powiadomienia.
+ * Przypadek użycia w pakiecie {@code app} (od kroku 3, Move Class). Zależy tylko od własnych portów
+ * {@link ReservationStore} i {@link BookingNotifier}, nie importuje niczego z {@code adapter} ani
+ * mechanizmów świata zewnętrznego. Pilnuje tego {@code S12DependencyRuleTest}.
+ * <p>Protokół efektów jest jawny: najpierw zapis, potem powiadomienie. Błąd zapisu oznacza brak
+ * powiadomienia. Ta kolejność nie daje atomowości: w systemie rozproszonym potrzebny byłby outbox
+ * transakcyjny.
  */
 public final class BookSeats {
     private final ReservationStore store;
@@ -22,7 +25,7 @@ public final class BookSeats {
         }
         NewReservation reservation = new NewReservation(
                 command.email(), command.format(), command.rows().size(), price(command));
-        String id = store.save(reservation);
+        String id = store.save(reservation); // wyjątek tutaj: brak powiadomienia
         notifier.reservationCreated(id, reservation);
         return new Booking(id, reservation.total());
     }

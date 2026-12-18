@@ -13,10 +13,15 @@ import java.util.TreeMap;
 import java.util.function.Supplier;
 
 /**
- * Krok 1: Extract Class PricingService - pierwszy pionowy wycinek kampanii.
- * Cennik (ceny formatów, zniżki, poranek, VIP, okulary, rabat grupowy, opłata online)
- * ma teraz jednego właściciela. PricingService nie zna układu Object[] - dostaje wartości.
- * Arytmetyka double przeniesiona dosłownie, więc kwoty są identyczne co do bitu.
+ * Krok 1: wycinek "cennik" - Extract Class PricingService.
+ *
+ * Co się zmieniło: pętla licząca ceny z rabatem grupowym i zaokrągleniem trafiła do
+ * PricingService.ticketsSum(), a opłata online do bookingFee(). book() woła je z nazwanymi
+ * wartościami zamiast przekazywać wiersz seansu.
+ *
+ * Bez zmian: publiczne API, kwoty co do bitu (double przeniesione dosłownie), kolejność
+ * efektów. Dlaczego cennik pierwszy: ma najmniej powiązań z resztą (czyste obliczenie,
+ * bez stanu i bez efektów), więc to najbezpieczniejszy pierwszy wycinek.
  */
 public class CinemaManager {
     // format: 1 = 2D, 2 = 3D, 3 = IMAX

@@ -7,17 +7,18 @@ import pl.training.workshop.m8.s01_branchbyabstraction.Screening;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 3 (bez zmian): stary cennik za abstrakcją TicketPricing. Wnętrze bez zmian,
- * jedynie na granicy zamieniamy double na Money (adapter do nowego kontraktu).
+ * Krok 3 (bez zmian od kroku 2): stary cennik za abstrakcją {@link TicketPricing}.
+ * Gałąź {@code PricingMode.LEGACY} przełącznika - obowiązuje domyślnie, dopóki ktoś nie przełączy
+ * konfiguracji. Zaokrągla dopiero sumę, a {@link ModernTicketPricing} każdy procent osobno.
  */
 public final class LegacyTicketPricing implements TicketPricing {
     @Override
     public Money total(BookingRequest request) {
         Screening s = request.screening();
-        double sum = 0;
+        double sum = 0; // kwoty w double - zaokrąglenie dopiero na samym końcu
         for (int i = 0; i < request.seats().size(); i++) {
             double p = 0;
-            int f = s.format();
+            int f = s.format(); // 1 = 2D, 2 = 3D, 3 = IMAX; nieznany kod daje cenę 0
             if (f == 1) {
                 p = 25.00;
             } else if (f == 2) {
@@ -47,11 +48,11 @@ public final class LegacyTicketPricing implements TicketPricing {
         if (request.seats().size() >= 10) {
             sum = sum - sum * 0.10;
         }
-        sum = Math.round(sum * 100) / 100.0;
+        sum = Math.round(sum * 100) / 100.0; // jedno zaokrąglenie dla całej sumy
         double total = sum;
         if (request.web()) {
             total = total + 2.00 * request.seats().size();
         }
-        return new Money(BigDecimal.valueOf(total));
+        return new Money(BigDecimal.valueOf(total)); // adapter double -> Money na granicy klasy
     }
 }

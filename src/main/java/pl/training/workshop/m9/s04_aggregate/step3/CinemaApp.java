@@ -6,8 +6,12 @@ import java.util.function.Consumer;
 import pl.training.workshop.m9.s04_aggregate.CinemaApi;
 
 /**
- * Krok 3 (rozwiązanie): jedna transakcja zmienia jeden agregat. Zapis seansu sprawdza wersję, a gdy ktoś
- * nas wyprzedził, wczytujemy seans ponownie. Dopiero po zajęciu miejsc powstaje osobny agregat Reservation.
+ * Krok 3 (rozwiązanie): jedna transakcja zmienia jeden agregat. Zapis seansu sprawdza wersję, a gdy ktoś nas
+ * wyprzedził, {@code changeScreening} wczytuje seans ponownie i powtarza zmianę na świeżych danych (najwyżej
+ * {@code MAX_ATTEMPTS} razy). Dopiero po zajęciu miejsc powstaje osobny agregat {@code Reservation}.
+ *
+ * <p>W tym jednowątkowym kodzie konflikt nie wystąpi. Odrzucony zapis pokazuje S04ConcurrencyTest na samym
+ * repozytorium.
  */
 public final class CinemaApp implements CinemaApi {
     private static final String SCREENING = "S1";
@@ -58,6 +62,7 @@ public final class CinemaApp implements CinemaApi {
     private void changeScreening(String screeningId, Consumer<Screening> change) {
         for (int attempt = 1; ; attempt++) {
             Screening screening = screenings.find(screeningId);
+            // reguły sprawdzane od nowa przy każdej próbie: druga osoba dostanie "seat taken"
             change.accept(screening);
             try {
                 screenings.save(screening);

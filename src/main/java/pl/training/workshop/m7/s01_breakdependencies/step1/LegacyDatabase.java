@@ -4,7 +4,13 @@ import java.util.List;
 
 import pl.training.workshop.m7.s01_breakdependencies.PaidBooking;
 
-/** Produkcyjna baza. Konstruktor otwiera połączenie - poza serwerownią kina to się nie uda. */
+/**
+ * Produkcyjna baza danych kina. Konstruktor otwiera połączenie z serwerem Oracle,
+ * więc poza serwerownią rzuca IllegalStateException.
+ *
+ * Od kroku 1 implementuje BookingStore (Extract Interface). Kod metod się nie zmienił,
+ * doszły tylko adnotacje @Override. Dzięki temu test może podać zamiast niej własny fake.
+ */
 public final class LegacyDatabase implements BookingStore {
     public LegacyDatabase() {
         throw new IllegalStateException("brak polaczenia z jdbc:oracle:thin:@prod-db:1521/CINEMA");

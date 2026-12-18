@@ -7,8 +7,14 @@ import java.time.LocalTime;
 import pl.training.workshop.m4.s02_extractvariable.TicketRequest;
 
 /**
- * Krok 2: Extract Variable dla warunków - morning, vipSeat, needsGlasses.
- * vipSeat wydzielamy RAZEM z osłoną {@code r.row() != null &&}: krótkie spięcie jest zachowaniem.
+ * Krok 2: Extract Variable dla warunków: morning, vipSeat, needsGlasses.
+ *
+ * <p>Co się zmieniło: return nie zawiera już porównań, tylko nazwy warunków. Kluczowa linia to vipSeat:
+ * wydzielamy CAŁE wyrażenie razem z osłoną {@code r.row() != null &&}. Gdyby wydzielić samo
+ * {@code r.row() >= 10}, porównanie wykonałoby się przed sprawdzeniem null i przy wolnej
+ * widowni poleciałby NullPointerException z rozpakowania Integer.
+ *
+ * <p>Bez zmian: wynik dla każdego biletu. Co zostaje: kwoty "warunek ? kwota : zero" w return (krok 3).
  */
 public final class TicketPrice {
     public BigDecimal price(TicketRequest r) {
@@ -20,7 +26,7 @@ public final class TicketPrice {
                 .multiply(BigDecimal.valueOf(100 - discountPercent))
                 .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
         boolean morning = r.start().isBefore(LocalTime.NOON);
-        boolean vipSeat = r.row() != null && r.row() >= 10;
+        boolean vipSeat = r.row() != null && r.row() >= 10; // osłona null razem z porównaniem
         boolean needsGlasses = r.format() == 2 && !r.ownGlasses();
         return discountedPrice
                 .subtract(morning ? new BigDecimal("5.00") : BigDecimal.ZERO)

@@ -8,8 +8,23 @@ import java.util.Set;
 import pl.training.workshop.m6.s18_collectingparameter.ReservationDraft;
 
 /**
- * Krok 2: Move Accumulation to Collecting Parameter - metody dopisują do przekazanej listy
- * zamiast zwracać fragmenty. Nowa reguła to nowa metoda check...(draft, warnings).
+ * Krok 2: Move Accumulation to Collecting Parameter (Kerievsky, za K. Beckiem).
+ *
+ * <p>Co się zmieniło: metody {@code check...} przyjmują listę {@code warnings} jako dodatkowy
+ * parametr i dopisują do niej, zamiast zwracać fragmenty. Zwracają {@code void}. Lokalna lista
+ * w {@code checkSeats} zniknęła. Warunek czasu seansu wydzielono do {@code checkShowTime}
+ * (Extract Method), żeby każda reguła miała tę samą postać.
+ *
+ * <p>Role: {@code warnings} to <b>parametr zbierający</b>. Jego właścicielem jest
+ * {@link #validate}: tworzy go, przekazuje kolejnym regułom i decyduje o formacie wyniku.
+ * Metody pomocnicze tylko dopisują.
+ *
+ * <p>Co zostało bez zmian: treść i kolejność ostrzeżeń. Kolejność wywołań {@code check...}
+ * w {@code validate} jest częścią kontraktu.
+ *
+ * <p>Koszt i co zostaje na krok 3: parametr ma typ {@code List<String>}, więc metoda pomocnicza
+ * może też wyczyścić listę, usunąć cudze ostrzeżenie albo je przestawić. Typ obiecuje więcej, niż
+ * reguły potrzebują.
  */
 public final class ReservationValidator {
     public String validate(ReservationDraft draft) {
@@ -20,6 +35,7 @@ public final class ReservationValidator {
         return warnings.isEmpty() ? "OK" : String.join("; ", warnings);
     }
 
+    // reguła dopisuje do akumulatora wywołującego - nie zna separatora ani formatu wyniku
     private void checkEmail(String email, List<String> warnings) {
         if (email == null || email.isBlank()) {
             warnings.add("brak e-maila");

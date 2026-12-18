@@ -2,7 +2,10 @@ package pl.training.workshop.m6.s02_polymorphism.step3;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: maraton jako rekord - pole films ma jedno znaczenie. */
+/**
+ * Krok 3: maraton jako rekord - komponent {@code films} ma jedno znaczenie. Etykieta zachowuje
+ * odmianę ze {@code start} ("1 filmy") - refaktoryzacja nie poprawia przy okazji tekstów.
+ */
 public record MarathonScreening(String title, int films) implements Screening {
     @Override
     public String label() {

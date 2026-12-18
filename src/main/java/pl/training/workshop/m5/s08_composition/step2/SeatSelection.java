@@ -6,9 +6,16 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Krok 2 (rozwiązanie): Encapsulate Collection - zamiast delegata klient dostaje niemodyfikowalną kopię
- * w kolejności wyboru. Wąska fasada: tylko operacje, których klienci naprawdę używają.
- * Świadomie tracimy: przypisywalność do Set, remove/clear/retainAll, equals/hashCode zbioru.
+ * Krok 2 sceny s08 (rozwiązanie): Encapsulate Collection i wąska, finalna fasada.
+ *
+ * Co się zmieniło: zamiast delegata klient dostaje {@code seats()}, czyli niemodyfikowalną kopię listy
+ * w kolejności wyboru. Klasa jest {@code final}, a {@code addAll} to pętla po własnym {@code add}, więc
+ * kliknięcia liczy jedno miejsce w kodzie. Wołanie własnej metody na {@code this} jest tu bezpieczne,
+ * bo klasa jest finalna i obie metody należą do nas.
+ *
+ * Kompromis (świadomy): to nie jest zgodny zamiennik {@code Set}. Klienci tracą przypisywalność do
+ * {@code Set}, operacje {@code remove}, {@code clear}, {@code retainAll} oraz {@code equals} i
+ * {@code hashCode} zbioru. Tę listę trzeba uzgodnić z klientami.
  */
 public final class SeatSelection {
     private final Set<String> seats = new LinkedHashSet<>();
@@ -22,6 +29,7 @@ public final class SeatSelection {
     public boolean addAll(Collection<? extends String> more) {
         boolean changed = false;
         for (String seat : more) {
+            // zmienione w kroku 2: jedna ścieżka liczenia kliknięć
             changed |= add(seat);
         }
         return changed;
@@ -40,6 +48,7 @@ public final class SeatSelection {
     }
 
     public List<String> seats() {
+        // zmienione w kroku 2: kopia zamiast delegata, klient nie zmieni stanu
         return List.copyOf(seats);
     }
 }

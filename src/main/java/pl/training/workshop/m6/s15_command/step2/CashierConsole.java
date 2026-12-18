@@ -3,8 +3,19 @@ package pl.training.workshop.m6.s15_command.step2;
 import java.util.Locale;
 
 /**
- * Krok 2: Extract Class dla każdej gałęzi - komendy jako obiekty, stan w Till.
- * Dyspozytor warunkowy jeszcze zostaje; zmieniamy jedną rzecz naraz.
+ * Krok 2: komendy jako obiekty, stan w {@link Till}. Dyspozytor warunkowy jeszcze zostaje;
+ * zmieniamy jedną rzecz naraz.
+ *
+ * <p>Ruchy: Extract Class dla stanu kasy i cennika ({@link Till}), Extract Interface
+ * ({@link ConsoleCommand}) oraz Move Method każdej metody gałęzi do osobnej klasy polecenia
+ * ({@link SellCommand}, {@link RefundCommand}, {@link ReportCommand}).
+ *
+ * <p>Role wzorca Polecenie: konsola to wywołujący (Invoker), {@code ConsoleCommand} to
+ * interfejs polecenia, trzy klasy to polecenia konkretne, a {@code Till} to odbiorca
+ * (Receiver), na którym polecenia wykonują pracę.
+ *
+ * <p>Bez zmian: odpowiedzi i stan kasy w całej sesji. Zostaje na następny krok: wybór
+ * polecenia to nadal {@code if} po nazwie, a zestaw poleceń jest zaszyty w polach.
  */
 public final class CashierConsole {
     private final Till till = new Till();

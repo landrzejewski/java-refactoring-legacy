@@ -7,8 +7,18 @@ import java.util.List;
 import pl.training.workshop.m7.s05_breakmethod.Screening;
 
 /**
- * Start: build() miesza trzy poziomy abstrakcji - kontrolę wejścia, porządkowanie
- * i renderowanie. Dane łatwo przechodzą między etapami (lista -> lista -> tekst).
+ * Start: build() składa tekst repertuaru dnia w jednej metodzie.
+ *
+ * Co jest nie tak: metoda miesza trzy poziomy szczegółowości. Najpierw kontroluje wejście
+ * (null w liście) i robi kopię, potem porządkuje seanse (pomija odwołane, sortuje po godzinie
+ * i tytule), na końcu skleja tekst znak po znaku. Żeby zobaczyć, CO robi metoda, trzeba
+ * przeczytać, JAK robi każdą z tych rzeczy.
+ *
+ * Dlaczego to boli: zmiana formatu wiersza wymaga czytania kodu walidacji i sortowania.
+ * Łatwo też "przy okazji" posortować listę klienta zamiast kopii albo zamienić pętlę
+ * kopiującą na List.copyOf i zmienić wyjątek dla null.
+ *
+ * Gdzie patrzeć: ile wartości przechodzi z jednego etapu do następnego?
  */
 public final class RepertoireBuilder {
     public String build(List<Screening> screenings) {

@@ -10,9 +10,15 @@ import pl.training.workshop.shared.Money;
 import pl.training.workshop.m5.s12_bridgemethods.Ticket;
 
 /**
- * Krok 1: jedyna zmiana to {@code !method.isBridge()}. Bez niej rejestr widział też apply(Ticket)
- * i zgłaszał obsługę "Ticket" - test równoważności zrobił się czerwony. Tak wygląda pułapka refleksji
- * po wprowadzeniu hierarchii generycznej.
+ * Krok 1 sceny s12: rejestr pomija metody bridge.
+ *
+ * Co się zmieniło: jedyna zmiana to warunek {@code !method.isBridge()}. Bez niego, po wprowadzeniu
+ * {@code PriceRule<T>}, rejestr widział też {@code apply(Ticket)} i zgłaszał obsługę typu "Ticket"
+ * (test równoważności robi się czerwony). Tak wygląda pułapka refleksji po zmianie hierarchii na
+ * generyczną.
+ *
+ * Co zostaje: zgadywanie typu z sygnatury i {@code NullPointerException} dla nieznanego biletu.
+ * Krok 2 zastępuje refleksję jawnym kontraktem.
  */
 public final class RuleRegistry {
     private final Map<Class<?>, Object> rules = new HashMap<>();
@@ -20,6 +26,7 @@ public final class RuleRegistry {
     public RuleRegistry(Object... rules) {
         for (Object rule : rules) {
             for (Method method : rule.getClass().getDeclaredMethods()) {
+                // zmienione w kroku 1: pomijamy syntetyczne apply(Ticket) dodane przez kompilator
                 if (method.getName().equals("apply") && !method.isBridge()) {
                     this.rules.put(method.getParameterTypes()[0], rule);
                 }

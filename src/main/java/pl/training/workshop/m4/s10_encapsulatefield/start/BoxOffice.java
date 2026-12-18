@@ -1,6 +1,12 @@
 package pl.training.workshop.m4.s10_encapsulatefield.start;
 
-/** Kasa - klient pola status. guestEntry łamie niezmiennik z zewnątrz. */
+/**
+ * Start: kasa, jedyny klient pola status. Każda operacja sama sprawdza status i sama go zapisuje.
+ *
+ * <p>guestEntry (wejście gościa kierownika) przypisuje "USED" bez żadnego warunku, więc wpuszcza
+ * gościa także na rezerwację anulowaną albo wygasłą. Dziś to zachowanie zastane, a nie błąd
+ * do naprawienia przy okazji.
+ */
 public final class BoxOffice {
     public void pay(Reservation r) {
         if (r.status.equals("NEW")) {

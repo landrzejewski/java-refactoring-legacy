@@ -1,6 +1,7 @@
 package pl.training.workshop.m6.s11_safecomposite;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -34,18 +35,24 @@ final class S11SolutionTest {
         }
     }
 
+    /** Safe Composite: add() i children() są tylko w węźle; liść i typ wspólny ich nie mają. */
     @Test
-    void safeCompositeHasNoAddOnLeafOrCommonType() {
+    void safeCompositeHasNoAddOnLeafOrCommonType() throws ReflectiveOperationException {
         String step1 = "pl.training.workshop.m6.s11_safecomposite.step1.";
+        Class<?> component = Class.forName(step1 + "MenuComponent");
         assertThrows(NoSuchMethodException.class, () -> Class.forName(step1 + "Product")
-                .getMethod("add", Class.forName(step1 + "MenuComponent")));
-        assertThrows(NoSuchMethodException.class, () -> Class.forName(step1 + "MenuComponent")
-                .getMethod("children"));
+                .getMethod("add", component));
+        assertThrows(NoSuchMethodException.class, () -> component.getMethod("add", component));
+        assertThrows(NoSuchMethodException.class, () -> component.getMethod("children"));
+        assertNotNull(Class.forName(step1 + "Combo").getMethod("add", component));
     }
 
+    /** Niezmienny Composite: add() nie ma nawet węzeł, a lista dzieci jest tylko do odczytu. */
     @Test
     void immutableCompositeHasNoAddAtAll() {
         var combo = pl.training.workshop.m6.s11_safecomposite.step2.Combo.of("Zestaw");
+        assertThrows(NoSuchMethodException.class, () -> combo.getClass()
+                .getMethod("add", pl.training.workshop.m6.s11_safecomposite.step2.MenuComponent.class));
         assertThrows(UnsupportedOperationException.class, () -> combo.children().add(null));
     }
 }

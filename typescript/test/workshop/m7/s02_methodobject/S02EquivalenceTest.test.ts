@@ -10,7 +10,11 @@ import { Money } from '../../../../src/workshop/shared/Money.js';
 import { LocalTime } from '../../../../src/workshop/shared/time.js';
 import { Scene } from '../../support/scene.js';
 
-/** Test równoważności: start i każdy krok wyceniają zamówienia identycznie. */
+/**
+ * Test równoważności: start i każdy krok wyceniają zamówienia identycznie.
+ * Przypadek "grupa 10 osob z VIP" pilnuje kolejności kroków w obiekcie metody:
+ * dopłata VIP jest doliczana PRZED rabatem grupowym (260.00 - 26.00 = 234.00).
+ */
 const EVENING = LocalTime.of(20, 0);
 const MORNING = LocalTime.of(11, 0);
 
@@ -41,6 +45,11 @@ describe('S02EquivalenceTest', () => {
           ['STUDENT', 'STUDENT', 'STUDENT', 'NORMAL', 'NORMAL', 'NORMAL', 'NORMAL',
             'NORMAL', 'NORMAL', 'NORMAL'], 0, false, false),
         quote('208.12', '0.00', '208.12', 20))
+      .expect('grupa 10 osob z VIP: rabat 10% liczony takze od doplaty VIP',
+        new GroupOrder('2D', EVENING,
+          ['NORMAL', 'NORMAL', 'NORMAL', 'NORMAL', 'NORMAL', 'NORMAL', 'NORMAL',
+            'NORMAL', 'NORMAL', 'NORMAL'], 1, false, false),
+        quote('234.00', '0.00', '234.00', 23))
       .expect('3D z wlasnymi okularami',
         new GroupOrder('3D', EVENING, ['NORMAL'], 0, true, false),
         quote('32.00', '0.00', '32.00', 3))

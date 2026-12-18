@@ -23,7 +23,7 @@ public static class SourceFiles
         return Path.Combine([CSharpRoot(), "src", "Training.Workshop", .. parts]);
     }
 
-    /// <summary>Ścieżka w projekcie testów, np. <c>Tests("M8", "S10QualityGate")</c>.</summary>
+    /// <summary>Ścieżka w projekcie testów, np. <c>Tests("M8", "S08QualityGate")</c>.</summary>
     public static string Tests(params string[] parts)
     {
         return Path.Combine([CSharpRoot(), "tests", "Training.Workshop.Tests", .. parts]);

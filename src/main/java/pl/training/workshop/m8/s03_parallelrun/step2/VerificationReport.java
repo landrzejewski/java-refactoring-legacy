@@ -8,7 +8,10 @@ import pl.training.workshop.shared.Money;
 
 /**
  * Krok 2: raport rozbieżności - zgodność, rozbieżność albo awaria kandydata.
- * Każde porównanie to typowane zdarzenie, a nie wpis w logu do parsowania.
+ * <p>
+ * Każde porównanie to typowane zdarzenie (zapieczętowany interfejs i trzy rekordy), a nie wpis
+ * w logu do parsowania. Dzięki temu {@link #problems()} może wypisać tylko to, co wymaga uwagi,
+ * a kompilator pilnuje, żeby {@code switch} obsłużył każdy rodzaj zdarzenia.
  */
 public final class VerificationReport {
     public sealed interface Verification {

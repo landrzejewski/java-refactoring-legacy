@@ -9,8 +9,13 @@ import pl.training.workshop.m9.s01_packagebymodule.step1.sales.SaleRepository;
 import pl.training.workshop.m9.s01_packagebymodule.step1.sales.SalesService;
 
 /**
- * Krok 1: te same klasy w pakietach nazwanych od obszarów biznesu (Move Class). Kod metod bez zmian.
- * Teraz widać prawdziwy problem: sprzedaż sięga do repozytoriów dwóch innych modułów.
+ * Krok 1 (Move Class): te same klasy w pakietach nazwanych od obszarów biznesu: {@code repertoire},
+ * {@code sales}, {@code loyalty}. Ciała metod i składanie aplikacji są takie same jak w start, zmieniły się tylko
+ * pakiety i importy.
+ *
+ * <p>Po co: teraz importy mówią prawdę. Moduł {@code sales} importuje repozytoria dwóch innych modułów, co
+ * S01ArchitectureTest pokazuje jako „sales uses loyalty.LoyaltyRepository”. W warstwach taki import był normą,
+ * w modułach jest sygnałem, że ktoś sięga do cudzego wnętrza. Naprawa przychodzi w kroku 2.
  */
 public final class CinemaApp implements CinemaApi {
     private final RepertoireService repertoire;

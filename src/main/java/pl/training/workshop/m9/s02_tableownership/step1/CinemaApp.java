@@ -7,8 +7,12 @@ import pl.training.workshop.m9.s02_tableownership.step1.reporting.Reports;
 import pl.training.workshop.m9.s02_tableownership.step1.sales.Sales;
 
 /**
- * Krok 1: do tabeli pisze tylko jej właściciel. Rezerwację opłaca zawsze sprzedaż, a punkty zmienia
- * zawsze program lojalnościowy. Zależność między modułami widać teraz w importach, a nie tylko w bazie.
+ * Krok 1: do tabeli pisze tylko jej właściciel. Rezerwację opłaca zawsze sprzedaż (także punktami), a punkty
+ * zmienia zawsze program lojalnościowy.
+ *
+ * <p>Co się zmieniło: {@code Sales} dostaje {@code Loyalty} w konstruktorze, więc ukryta zależność przez bazę stała
+ * się jawnym importem („sales -> loyalty”). Liczba zależności w kodzie wzrosła z zera do jednej i to jest postęp.
+ * Co zostaje: raport nadal czyta tabelę sprzedaży wprost. Tym zajmuje się krok 2.
  */
 public final class CinemaApp implements CinemaApi {
     private final Database database = new Database();

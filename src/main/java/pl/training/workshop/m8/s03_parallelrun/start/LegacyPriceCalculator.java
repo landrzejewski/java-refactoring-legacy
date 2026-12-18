@@ -5,10 +5,15 @@ import java.math.BigDecimal;
 import pl.training.workshop.m8.s03_parallelrun.TicketQuery;
 import pl.training.workshop.shared.Money;
 
-/** Start: stary kalkulator (double) - wynik autorytatywny, działa od lat na produkcji. */
+/**
+ * Start: stary kalkulator (double) - wynik autorytatywny, działa od lat na produkcji.
+ * <p>
+ * Nikt nie zna już wszystkich jego reguł, ale to on jest punktem odniesienia: klient płaci tyle,
+ * ile policzy ta klasa, a każdą różnicę kandydata trzeba wyjaśnić, zanim kandydat ją zastąpi.
+ */
 public final class LegacyPriceCalculator {
     public Money price(TicketQuery q) {
-        double p = 0;
+        double p = 0; // nieznany format (np. 4DX) zostaje z ceną 0.00 - nikt tego nie zgłasza
         if (q.format().equals("2D")) {
             p = 25.00;
         } else if (q.format().equals("3D")) {

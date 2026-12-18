@@ -6,7 +6,11 @@ import pl.training.workshop.m9.s03_boundedcontexts.start.sales.Sales;
 import pl.training.workshop.m9.s03_boundedcontexts.start.settlement.Settlements;
 import pl.training.workshop.shared.Money;
 
-/** Start: trzy moduły korzystają z jednej klasy Screening, więc każda jej zmiana dotyczy wszystkich naraz. */
+/**
+ * Start: trzy moduły korzystają z jednej klasy {@code model.Screening}, więc każda jej zmiana dotyczy wszystkich
+ * naraz. Gdzie patrzeć: metody {@code price}, {@code distributorPercent} i {@code isSpecial} we wspólnym modelu
+ * oraz to, kto ich używa.
+ */
 public final class CinemaApp implements CinemaApi {
     private final Repertoire repertoire = new Repertoire();
     private final Sales sales = new Sales();

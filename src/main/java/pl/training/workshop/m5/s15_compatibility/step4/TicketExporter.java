@@ -8,7 +8,7 @@ import java.util.Comparator;
 import pl.training.workshop.m5.s15_compatibility.Column;
 
 /**
- * Krok 4: bez zmian.
+ * Krok 4 sceny s15: bez zmian.
  */
 public final class TicketExporter {
     public String export(Ticket ticket) {

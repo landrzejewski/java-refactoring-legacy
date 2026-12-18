@@ -7,8 +7,12 @@ import java.time.LocalTime;
 import pl.training.workshop.m3.s01_dryknowledge.Ticket;
 
 /**
- * Krok 2: Extract Method po stronie sprzedaży - {@code ticketPrice}.
- * Teraz obie kopie reguły stoją obok siebie jako metody o jednym wejściu i wyjściu.
+ * Krok 2: Extract Method po stronie sprzedaży. Całe ciało {@code sell} trafiło do
+ * {@link #ticketPrice}, a {@code sell} tylko je wywołuje.
+ * <p>Co się zmieniło: {@code sell}. {@code refund} i {@code paidFor} bez zmian, zachowanie bez zmian.
+ * <p>Po co: teraz obie kopie reguły to dwie prywatne metody o identycznej sygnaturze
+ * {@code (Ticket) -> BigDecimal}. Jedną da się podstawić za drugą jednym ruchem, a test
+ * równoważności rozstrzygnie, czy naprawdę liczą to samo. To robimy w kroku 3.
  */
 public final class BoxOffice {
     public BigDecimal sell(Ticket ticket) {

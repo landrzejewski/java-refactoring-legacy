@@ -4,8 +4,12 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 /**
- * Krok 1: Inline Method (wszystkie wywołania, usuń Pricing). Kod wspólnej metody
- * wrócił do wywołującego razem z flagami - tymczasowo nieładnie, ale bezpiecznie.
+ * Krok 1: Inline Method (wszystkie wywołania, potem usunięcie {@code Pricing}). Kod wspólnej metody
+ * wrócił do kasy biletowej razem z flagami. Argument, który był stałą ({@code pass = false}), stał
+ * się zmienną lokalną, a {@code quantity} zastąpiła liczba 1.
+ * <p>Po co: widać, które części nigdy nie dotyczyły biletu (gałąź karnetu, warunek {@code !pass},
+ * mnożenie przez 1). Kod jest chwilowo nieładny, ale zachowanie się nie zmieniło. Sprzątanie w
+ * kroku 2.
  */
 public final class TicketCounter {
     public BigDecimal ticket(String format, boolean morning, boolean ownGlasses) {

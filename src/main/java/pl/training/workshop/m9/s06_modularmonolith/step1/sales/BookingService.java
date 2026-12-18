@@ -9,7 +9,11 @@ import pl.training.workshop.m9.s06_modularmonolith.step1.LegacyDb;
 import pl.training.workshop.m9.s06_modularmonolith.step1.notifications.NotificationService;
 import pl.training.workshop.m9.s06_modularmonolith.step1.payments.LegacyPaymentGateway;
 
-/** Sprzedaż: rezerwacje i ich cykl życia. Nadal zmienia miejsca repertuaru i punkty programu lojalnościowego. */
+/**
+ * Krok 1: sprzedaż, czyli rezerwacje i ich cykl życia, przeniesione z fasady bez zmiany treści.
+ * Importy pokazują, co jeszcze jest nie tak: sprzedaż zmienia miejsca repertuaru i punkty programu lojalnościowego
+ * w {@code LegacyDb} oraz woła powiadomienia wprost.
+ */
 public final class BookingService {
     private final PricingService pricing = new PricingService();
     private final BookingRepository bookings;

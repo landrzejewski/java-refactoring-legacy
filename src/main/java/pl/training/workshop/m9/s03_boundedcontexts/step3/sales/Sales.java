@@ -2,6 +2,7 @@ package pl.training.workshop.m9.s03_boundedcontexts.step3.sales;
 
 import pl.training.workshop.m9.s03_boundedcontexts.step3.repertoire.Repertoire;
 
+/** Krok 3: sprzedaż pyta repertuar o {@code details} i oddaje wynik tłumaczowi. Nie zna kolumn tabeli. */
 public final class Sales {
     private final Repertoire repertoire;
 

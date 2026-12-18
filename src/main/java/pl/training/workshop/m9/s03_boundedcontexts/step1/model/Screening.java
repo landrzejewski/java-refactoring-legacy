@@ -2,7 +2,10 @@ package pl.training.workshop.m9.s03_boundedcontexts.step1.model;
 
 import pl.training.workshop.m9.s03_boundedcontexts.ScreeningRow;
 
-/** Wspólny model bez reguł: cena i stawka dystrybutora mieszkają już w modułach, które ich używają. */
+/**
+ * Krok 1: wspólny model bez reguł. Cena i stawka dystrybutora mieszkają już w modułach, które ich używają.
+ * Zostały same gettery, więc w kroku 2 klasę da się usunąć.
+ */
 public final class Screening {
     private final ScreeningRow row;
 

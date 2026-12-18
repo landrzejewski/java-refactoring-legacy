@@ -6,7 +6,13 @@ import java.util.TreeMap;
 import pl.training.workshop.m8.s02_stranglerfig.BookingLedger;
 import pl.training.workshop.shared.Money;
 
-/** Krok 3: nowy moduł raportów - ten sam format wyjścia, sumy w Money zamiast double. */
+/**
+ * Krok 3: nowy moduł raportów - ten sam format wyjścia co {@code LegacyCinema.report}, ale sumy
+ * w Money, a wyniki dla tytułu w małym typie {@code TitleSales} zamiast tablicy {@code double[2]}.
+ * <p>
+ * Klienci nie wiedzą o migracji, więc każdy znak raportu (kolejność tytułów, "bil.", dwa miejsca
+ * po przecinku) musi zostać taki sam. Pilnuje tego test równoważności na scenariuszu klienta.
+ */
 public final class ReportModule {
     private final BookingLedger ledger;
 
@@ -15,7 +21,7 @@ public final class ReportModule {
     }
 
     public String report() {
-        Map<String, TitleSales> byTitle = new TreeMap<>();
+        Map<String, TitleSales> byTitle = new TreeMap<>(); // TreeMap: tytuły alfabetycznie, jak w legacy
         for (BookingLedger.Booking booking : ledger.all()) {
             byTitle.merge(booking.title(), new TitleSales(booking.tickets(), booking.ticketsValue()),
                     TitleSales::plus);

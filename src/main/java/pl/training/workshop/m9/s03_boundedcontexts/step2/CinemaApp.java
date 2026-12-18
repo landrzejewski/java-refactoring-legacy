@@ -8,7 +8,10 @@ import pl.training.workshop.shared.Money;
 
 /**
  * Krok 2: każdy moduł sam czyta ze wspólnej tabeli te kolumny, których potrzebuje, i od razu tworzy własny model.
- * Nikt nie używa już wspólnej klasy Screening, więc znika razem z pakietem model.
+ * Nikt nie używa już wspólnej klasy {@code Screening}, więc znika razem z pakietem {@code model} (Safe Delete).
+ *
+ * <p>Stan przejściowy: modele są niezależne, ale tabelę czytają wszystkie trzy moduły, czyli tabela nie ma
+ * właściciela (problem ze sceny s02). Krok 3 to naprawia.
  */
 public final class CinemaApp implements CinemaApi {
     private final Repertoire repertoire = new Repertoire();

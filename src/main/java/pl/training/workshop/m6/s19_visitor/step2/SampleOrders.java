@@ -4,7 +4,7 @@ import java.util.List;
 
 import pl.training.workshop.shared.Money;
 
-/** Krok 2: bez zmian - przykładowe zamówienia (bilety, bar, vouchery). */
+/** Krok 2: bez zmian w treści - przykładowe zamówienia, tylko na typach pozycji z tego kroku. */
 public final class SampleOrders {
     public List<OrderItem> find(String code) {
         return switch (code) {

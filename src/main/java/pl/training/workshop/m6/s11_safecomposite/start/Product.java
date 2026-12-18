@@ -2,7 +2,13 @@ package pl.training.workshop.m6.s11_safecomposite.start;
 
 import pl.training.workshop.shared.Money;
 
-/** Start: liść dziedziczy add(), który zawsze rzuca wyjątek. */
+/**
+ * Start: liść - pojedynczy produkt baru z ceną.
+ *
+ * <p>Klasa nie deklaruje {@code add}, ale go dziedziczy: wywołanie {@code product.add(...)}
+ * kompiluje się i zawsze kończy wyjątkiem "cannot add to ...". Liść ma więc w swoim API
+ * operację, której nigdy nie potrafi wykonać.
+ */
 public final class Product extends MenuComponent {
     private final String name;
     private final Money price;

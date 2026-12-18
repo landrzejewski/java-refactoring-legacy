@@ -5,7 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Właściciel danych o seansach. Nikt inny nie ma dostępu do tej mapy. */
+/** Krok 2: właściciel danych o seansach. Mapa jest prywatnym polem, a nie globalną tabelą. */
 public final class Screenings {
     private final Map<String, Screening> screenings = new LinkedHashMap<>();
 

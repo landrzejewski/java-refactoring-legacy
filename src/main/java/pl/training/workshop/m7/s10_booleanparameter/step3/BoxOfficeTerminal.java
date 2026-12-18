@@ -3,8 +3,10 @@ package pl.training.workshop.m7.s10_booleanparameter.step3;
 import java.util.Objects;
 
 /**
- * Krok 3: klient zmigrowany. customerHasGlasses zostaje booleanem - to dana z formularza,
- * tłumaczymy ją na Glasses na granicy.
+ * Klient 2 zmigrowany w kroku 3: woła bookAtBoxOffice(...).
+ *
+ * customerHasGlasses zostaje booleanem, bo to dana z formularza. Tłumaczymy ją na Glasses
+ * w jednym miejscu, na granicy, przez którą dane wchodzą do systemu.
  */
 public final class BoxOfficeTerminal {
     private final TicketService tickets;

@@ -3,7 +3,12 @@ package pl.training.workshop.m7.s13_godclass.step4;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Bramka płatności starego systemu. Karty kończące się na 0000 są odrzucane. */
+/**
+ * Bramka płatności starego systemu. Karty kończące się na 0000 są odrzucane.
+ *
+ * Rola w scenie: golden master czyta CHARGES, żeby porównać obciążenia, odmowy i zwroty.
+ * Klasa jest taka sama w start i każdym kroku.
+ */
 public final class LegacyPaymentGateway {
     public static final List<String> CHARGES = new ArrayList<>();
 

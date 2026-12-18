@@ -4,7 +4,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Krok 2: bez zmian - kompiluje się, bo akcesory hall()/start()/end() są teraz odziedziczone. */
+/**
+ * Krok 2 sceny s04: bez zmian w kodzie.
+ *
+ * Kompiluje się, bo {@code hall()}, {@code start()} i {@code end()} są teraz odziedziczone z
+ * {@link HallBooking}. Trzy kopie warunku jeszcze zostały.
+ */
 public final class HallPlanner {
     public List<String> conflicts(List<Screening> screenings, List<PrivateEvent> events) {
         List<String> result = new ArrayList<>();

@@ -7,8 +7,18 @@ import pl.training.workshop.m7.s03_breakresponsibilities.BookingRequest;
 import pl.training.workshop.m7.s03_breakresponsibilities.Outbox;
 
 /**
- * Krok 3 (rozwiązanie): BookingDesk tylko składa trzy kroki - waliduj, wyceń, powiadom.
- * Publiczne API (konstruktor z Outbox, book) bez zmian; szczegóły mają osobnych właścicieli.
+ * Krok 3 (rozwiązanie): Extract Class dla powiadomienia, BookingDesk jako koordynator.
+ *
+ * Co się zmieniło: treść i wysyłka wiadomości trafiły do BookingNotifier. book() już tylko
+ * składa trzy kroki: waliduj, wyceń, powiadom. Nie zawiera reguł żadnego z działów.
+ *
+ * Bez zmian: publiczny konstruktor BookingDesk(Outbox) i metoda book(), więc klienci
+ * niczego nie zauważą. Kolejność efektów też: wiadomość wychodzi dopiero po udanej
+ * walidacji i wycenie, dokładnie raz.
+ *
+ * Kompromis: drugi, pakietowy konstruktor przyjmuje gotowe części (np. dla testów jednostkowych).
+ * Każda z trzech klas ma dziś po kilka linii. Granica ma sens, bo zmienia się na niej
+ * źródło zmian (inny dział), a nie dlatego, że metoda była długa.
  */
 public final class BookingDesk {
     private final BookingValidator validator;

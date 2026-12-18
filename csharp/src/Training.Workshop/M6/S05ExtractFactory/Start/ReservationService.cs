@@ -36,8 +36,9 @@ public sealed class ReservationService
         DateTime? expiresAt = channel == "ONLINE"
             ? _clock.GetLocalNow().DateTime.AddMinutes(15)
             : null;
+        var reservation = new Reservation(id, channel, email, seats.ToList(), fee, expiresAt);
         _takenSeats.UnionWith(seats);
-        return new Reservation(id, channel, email, seats.ToList(), fee, expiresAt);
+        return reservation;
     }
 
     public Reservation ReserveGroup(string email, IReadOnlyList<string> seats)
@@ -57,7 +58,8 @@ public sealed class ReservationService
         var id = "R" + _sequence;
         var fee = Money.Of("2.00").Times(seats.Count);
         var expiresAt = _clock.GetLocalNow().DateTime.AddMinutes(15);
+        var reservation = new Reservation(id, "ONLINE", email, seats.ToList(), fee, expiresAt);
         _takenSeats.UnionWith(seats);
-        return new Reservation(id, "ONLINE", email, seats.ToList(), fee, expiresAt);
+        return reservation;
     }
 }

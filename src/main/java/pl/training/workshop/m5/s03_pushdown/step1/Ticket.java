@@ -3,7 +3,7 @@ package pl.training.workshop.m5.s03_pushdown.step1;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 1: bez zmian - baza nadal zna upgradeToVip().
+ * Krok 1 sceny s03: bez zmian. Baza nadal zna {@code upgradeToVip()}.
  */
 public abstract class Ticket {
     private final Money basePrice;

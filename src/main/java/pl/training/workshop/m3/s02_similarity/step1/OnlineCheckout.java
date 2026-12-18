@@ -5,8 +5,11 @@ import java.math.RoundingMode;
 import java.util.List;
 
 /**
- * Krok 1: Inline Method - wspólna metoda wróciła do obu wywołujących.
- * Tymczasowe powtórzenie kodu to bezpieczny etap rozdzielania reguł.
+ * Krok 1: Inline Method. Ciało {@code ServiceFee.of} wróciło do wywołującego, z argumentami
+ * podstawionymi wprost: rodzaj to {@code ONLINE_BOOKING}, liczba sztuk to liczba biletów.
+ * <p>Co widać: warunek porównuje stałą z nią samą, więc jest zawsze prawdziwy, a gałąź z 3.00 jest
+ * martwa. Kod jest chwilowo brzydszy i powtórzony w {@link RefundDesk}. To bezpieczny etap
+ * rozdzielania reguł, a nie cel. Zachowanie bez zmian, sprzątanie w kroku 2.
  */
 public final class OnlineCheckout {
     public BigDecimal total(List<BigDecimal> ticketPrices) {

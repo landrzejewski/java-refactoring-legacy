@@ -2,7 +2,9 @@ package pl.training.workshop.m5.s07_collapsehierarchy.step1;
 
 import java.util.List;
 
-/** Krok 1: bez zmian. */
+/**
+ * Krok 1 sceny s07: bez zmian.
+ */
 public final class HallCatalog {
     private final List<Hall> halls = List.of(
             new Hall("Sala 1", 12, 15, 10),

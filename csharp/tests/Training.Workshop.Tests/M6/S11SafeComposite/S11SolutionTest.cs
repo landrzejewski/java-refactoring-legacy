@@ -34,13 +34,16 @@ public sealed class S11SolutionTest
     {
         var component = TypeOf(Scene + "Step1.MenuComponent");
         Assert.Null(TypeOf(Scene + "Step1.Product").GetMethod("Add", [component]));
+        Assert.Null(component.GetMethod("Add", [component]));
         Assert.Null(component.GetProperty("Children"));
+        Assert.NotNull(TypeOf(Scene + "Step1.Combo").GetMethod("Add", [component]));
     }
 
     [Fact]
     public void ImmutableCompositeHasNoAddAtAll()
     {
         var combo = Training.Workshop.M6.S11SafeComposite.Step2.Combo.Of("Zestaw");
+        Assert.Null(combo.GetType().GetMethod("Add", [typeof(Training.Workshop.M6.S11SafeComposite.Step2.MenuComponent)]));
         var children = (ICollection<Training.Workshop.M6.S11SafeComposite.Step2.MenuComponent>)combo.Children;
         Assert.Throws<NotSupportedException>(() => children.Add(null!));
     }

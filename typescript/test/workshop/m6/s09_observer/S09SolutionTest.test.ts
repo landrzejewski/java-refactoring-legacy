@@ -20,16 +20,20 @@ describe('S09SolutionTest', () => {
     expect(log).toEqual(['R7', 'R7']);
   });
 
+  // Ten sam odbiorca A jest zapisany przed i po B. Zamykamy drugą rejestrację A (dwa razy).
+  // Usuwanie "po równości" zdjęłoby pierwszą pasującą rejestrację i dało kolejność B, A.
   it('closingSubscriptionIsIdempotentAndRemovesOnlyItsOwnRegistration', () => {
     const log: string[] = [];
-    const listener: PaymentListener = { onPaid: (event) => log.push(event.reservationId) };
+    const a: PaymentListener = { onPaid: () => log.push('A') };
+    const b: PaymentListener = { onPaid: () => log.push('B') };
     const service = new PaymentService();
-    const first: Subscription = service.subscribe(listener);
-    service.subscribe(listener);
-    first.close();
-    first.close();
+    service.subscribe(a);
+    service.subscribe(b);
+    const secondA: Subscription = service.subscribe(a);
+    secondA.close();
+    secondA.close();
     service.confirm(payment);
-    expect(log).toEqual(['R7']);
+    expect(log).toEqual(['A', 'B']);
   });
 
   it('newReceiverIsAnExtensionNotARefactoring', () => {

@@ -2,7 +2,10 @@ package pl.training.workshop.m9.s01_packagebymodule.step3.repertoire;
 
 import java.util.stream.Collectors;
 
-/** Publiczne API modułu repertuaru. Tylko ten moduł zmienia liczbę wolnych miejsc. */
+/**
+ * Krok 3: jedyna publiczna klasa repertuaru (poza opublikowanym {@link ScreeningOffer}). Sama tworzy
+ * swoje repozytorium. Kompromis z kroku 2 zostaje: {@code takeSeats} nie sprawdza, czy wystarczy miejsc.
+ */
 public final class Repertoire {
     private final ScreeningRepository screenings = new ScreeningRepository();
 
@@ -19,6 +22,7 @@ public final class Repertoire {
                 : new ScreeningOffer(screening.title(), screening.price(), screening.freeSeats());
     }
 
+    /** Zajmuje miejsca. Nie sprawdza, czy wystarczy: robi to sprzedaż przed wywołaniem. */
     public void takeSeats(String screeningId, int seats) {
         Screening screening = screenings.find(screeningId);
         screenings.save(screening.withFreeSeats(screening.freeSeats() - seats));

@@ -8,8 +8,19 @@ import pl.training.workshop.m6.s08_state.ReservationActions;
 import pl.training.workshop.m6.s08_state.Status;
 
 /**
- * Krok 2: pay i use przeniesione do stanów. Domyślna metoda rzuca wyjątek (nie jest pusta!),
- * a stan nadpisuje tylko dozwolone przejścia. Kolejność: obciążenie, zmiana stanu, efekt.
+ * Krok 2: Replace State-Altering Conditionals with State dla {@code pay} i {@code use}.
+ *
+ * <p>Co się zmieniło: {@link #pay()} i {@link #use()} tylko delegują do stanu. Interfejs stanu
+ * dostał metody domyślne, które rzucają ten sam wyjątek co start („cannot pay in PAID”).
+ * {@code NewState} nadpisuje {@code pay}, a {@code PaidState} nadpisuje {@code use}. Gałąź
+ * warunku przeszła do klasy stanu, którego dotyczy.
+ *
+ * <p>Ważne: domyślna metoda rzuca wyjątek, a nie jest pusta. Pusta metoda po cichu
+ * zmieniłaby niedozwolone przejście w „nic się nie dzieje”.
+ *
+ * <p>Co bez zmian: kolejność w {@code NewState.pay}: obciążenie, zmiana stanu, efekt. Przy
+ * awarii bramki rezerwacja nadal zostaje NEW. {@link #expire()} i {@link #cancel()} nadal
+ * mają warunki - przenosi je krok 3.
  */
 public final class Reservation implements ReservationActions {
     private final String id;
@@ -80,6 +91,7 @@ public final class Reservation implements ReservationActions {
     private sealed interface ReservationState permits NewState, PaidState, ClosedState {
         Status status();
 
+        // Domyślnie przejście jest niedozwolone - stan nadpisuje tylko to, na co pozwala.
         default void pay(Reservation reservation) {
             throw invalid("pay");
         }
@@ -103,7 +115,7 @@ public final class Reservation implements ReservationActions {
 
         @Override
         public void pay(Reservation reservation) {
-            reservation.charge();
+            reservation.charge(); // najpierw bramka: wyjątek przerywa przed zmianą stanu
             reservation.moveTo(PaidState.INSTANCE);
             reservation.record("charged");
         }

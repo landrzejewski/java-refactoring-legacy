@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Najprostsza szyna zdarzeń: w tym samym procesie i wątku, w kolejności zapisania odbiorców. */
+/** Szyna zdarzeń bez zmian względem kroku 1. */
 public final class EventBus<E> {
     private final List<Consumer<E>> subscribers = new ArrayList<>();
 

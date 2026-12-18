@@ -1,6 +1,10 @@
 package pl.training.workshop.m9.s06_modularmonolith.step3.sales;
 
-/** Zdarzenia sprzedaży dla innych modułów. Opisują fakty i zawierają wszystkie dane potrzebne odbiorcom. */
+/**
+ * Krok 3: zdarzenia sprzedaży dla innych modułów, zebrane w jednym zapieczętowanym typie. Opisują fakty
+ * (czas przeszły) i zawierają wszystkie dane potrzebne odbiorcom, więc nikt nie musi dopytywać sprzedaży.
+ * Są częścią API modułu: zmienia się je z zachowaniem zgodności.
+ */
 public sealed interface SalesEvent {
     String bookingId();
 

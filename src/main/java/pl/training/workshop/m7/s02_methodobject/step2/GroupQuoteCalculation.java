@@ -7,12 +7,21 @@ import pl.training.workshop.m7.s02_methodobject.Quote;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 2: wartości robocze (base, morning, glasses, tickets, count) stają się polami.
- * Kod metody się nie zmienia poza deklaracjami - teraz każdy blok da się wydzielić
- * bez przekazywania parametrów i bez wielu wyjść.
+ * Krok 2: zmienne robocze stają się polami obiektu metody.
+ *
+ * Co się zmieniło: base, morning, glasses, tickets i count są teraz polami. W calculate()
+ * zniknęły tylko ich deklaracje, instrukcje są te same i w tej samej kolejności.
+ *
+ * Co to daje: każdy blok metody czyta i zmienia pola, więc da się go wydzielić do metody
+ * bez parametrów i bez zwracania kilku wartości.
+ *
+ * Koszt: obiekt ma stan i nadaje się do jednego użycia. Drugie wywołanie calculate()
+ * na tym samym obiekcie doliczyłoby bilety drugi raz. Dlatego fasada tworzy nowy obiekt
+ * przy każdej wycenie.
  */
 final class GroupQuoteCalculation {
     private final GroupOrder order;
+    // dawne zmienne lokalne: stan JEDNEGO obliczenia, dlatego obiekt jest jednorazowy
     private Money base;
     private boolean morning;
     private boolean glasses;

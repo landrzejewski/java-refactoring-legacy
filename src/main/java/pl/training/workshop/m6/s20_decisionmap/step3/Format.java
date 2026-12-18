@@ -5,8 +5,15 @@ import java.time.DayOfWeek;
 import pl.training.workshop.shared.Money;
 
 /**
- * Krok 3 (ścieżka B - zmienia się zestaw formatów): format jako typ z zachowaniem.
- * Nowy format (4DX, ScreenX) to jedna stała; wyjątek od reguły dnia - nadpisanie priceOn.
+ * Krok 3 (ścieżka B - często dochodzą formaty): format jako typ z danymi i zachowaniem.
+ *
+ * <p>Każda stała zna swój kod i cenę bazową, a {@link #priceOn(DayOfWeek)} liczy cenę na dany
+ * dzień. {@link #of(String)} zamienia kod z zewnątrz na typ w jednym miejscu i rzuca ten sam
+ * wyjątek co start. Nowy format (4DX, ScreenX) to jedna nowa stała. Format z wyjątkiem od reguły
+ * dnia (np. "IMAX we wtorek bez zniżki") może nadpisać {@code priceOn} we własnym ciele stałej.
+ *
+ * <p>Koszt: reguła dnia jest teraz w typie formatu, więc zmiana reguły dnia dotyka tej klasy.
+ * Na tej ścieżce zakładamy, że reguły dnia są stabilne.
  */
 public enum Format {
     TWO_D("2D", "25.00"),
@@ -21,6 +28,7 @@ public enum Format {
         this.base = Money.of(base);
     }
 
+    // tu kod (String) zamienia się w typ - dalej nikt nie porównuje napisów
     public static Format of(String code) {
         for (Format format : values()) {
             if (format.code.equals(code)) {

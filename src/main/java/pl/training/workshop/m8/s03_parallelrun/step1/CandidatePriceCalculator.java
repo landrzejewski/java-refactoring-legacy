@@ -5,7 +5,7 @@ import pl.training.workshop.shared.Money;
 
 /**
  * Krok 1 (bez zmian): kandydat. Liczy w cieniu, jego wynik nie trafia do klienta.
- * Nieznany format zgłasza wyjątkiem - cień musi to przeżyć.
+ * Nieznany format zgłasza wyjątkiem - cień musi to przeżyć bez przerywania sprzedaży.
  */
 public final class CandidatePriceCalculator {
     private static final Money MORNING_DISCOUNT = Money.of("5.00");

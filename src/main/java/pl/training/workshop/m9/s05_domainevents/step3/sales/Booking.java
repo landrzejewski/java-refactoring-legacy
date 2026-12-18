@@ -1,6 +1,6 @@
 package pl.training.workshop.m9.s05_domainevents.step3.sales;
 
-/** Rezerwacja sprzedaży. */
+/** Rezerwacja sprzedaży. Bez zmian. */
 final class Booking {
     final String id;
     final String email;
